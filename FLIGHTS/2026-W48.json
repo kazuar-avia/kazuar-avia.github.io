@@ -13303,6 +13303,176 @@
                         "elev": 508
                     }
                 }
+            },
+            {
+                "_id": "6b0b62935516042e487dc03d",
+                "aircraft": {
+                    "_id": "696285163dc76275ba9ef60c",
+                    "name": "Boeing 737-800",
+                    "customName": "UCAA l 737-800 (pax) based in UKKK l UR-UCA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "5017",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 26,
+                    "weights": {
+                        "cargo": 1820
+                    }
+                },
+                "depTime": "2026-11-28T23:45:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-11-29T00:45:00.000Z",
+                "depTimeAct": "2026-11-28T23:57:22.229Z",
+                "delay": 23,
+                "takeoffTimeAct": "2026-11-29T00:01:09.222Z",
+                "durationAct": 67,
+                "arrTimeAct": "2026-11-29T01:08:02.217Z",
+                "open": "2026-11-28T23:35:52.064Z",
+                "close": "2026-11-29T01:19:08.824Z",
+                "rating": 7.49,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 257,
+                        "fuel": 2581,
+                        "expenses": 8319,
+                        "penalties": 0,
+                        "revenue": 26786,
+                        "balance": 18467,
+                        "prices": {
+                            "ticketPrice": 127,
+                            "cargoUnitPrice": 151,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 26,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 180
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2335,
+                        "aircraft": 4075,
+                        "handling": 1180,
+                        "landing": 729
+                    },
+                    "revenue": {
+                        "tickets": 22860,
+                        "cargo": 3926
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 14.43m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -88,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "weather": {
+                                        "windDir": 49.8,
+                                        "windSpd": 25.76,
+                                        "windX": 11.47
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.55G (413 ft/min, challenging  conditions)<br/>Distance from threshold: 213m (accepted range: 175-704m)<br/>Average centerline deviation: 3.59m<br/>Max centerline deviation: 6.65m",
+                            "penalty": {
+                                "points": -13,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.55,
+                                        "rate": 413
+                                    },
+                                    "weather": {
+                                        "windDir": 25.99,
+                                        "windSpd": 10.27,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Late landing configuration (at 470ft) below airline SOP altitude of 1000ft above airport level",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gear",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-11-28T23:24:03.261Z",
+                "updatedAt": "2026-11-29T01:19:09.354Z",
+                "dep": {
+                    "icao": "UKFF",
+                    "city": "Simferopol",
+                    "location": {
+                        "lat": 45.0522,
+                        "lon": 33.975101,
+                        "elev": 639
+                    },
+                    "name": "Simferopol International Airport"
+                },
+                "arr": {
+                    "icao": "UKDE",
+                    "name": "Zaporizhzhia International Airport",
+                    "city": "Zaporizhia",
+                    "location": {
+                        "lat": 47.866962,
+                        "lon": 35.314723,
+                        "elev": 373
+                    }
+                },
+                "actArr": {
+                    "icao": "UKDE",
+                    "name": "Zaporizhzhia International Airport",
+                    "city": "Zaporizhia",
+                    "location": {
+                        "lat": 47.866962,
+                        "lon": 35.314723,
+                        "elev": 373
+                    }
+                }
             }
         ]
     },
