@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global 6000 — CheckMate Checklist, Locations &amp; FMS Paths (iniBuilds MSFS)</title>
+<style>
+  :root {
+    --bg: #eef2f6;
+    --card-bg: #ffffff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --row-alt: #f8fafc;
+    --navy: #0f294a;
+    --teal: #114b5f;
+    --amber: #9a3412;
+    --crimson: #991b1b;
+    --green: #14532d;
+    --slate: #1e293b;
+    --accent-warn: #fef2f2;
+    --accent-warn-bd: #dc2626;
+    --accent-tip: #fffbeb;
+    --accent-tip-bd: #d97706;
+    --checked-bg: #ecfdf5;
+    --checked-ink: #64748b;
+    --cat-nav: #166534;
+    --cat-sim: #1d4ed8;
+    --loc-bg: #e2e8f0;
+    --loc-ink: #0f172a;
+  }
+  body.dark {
+    --bg: #070b12;
+    --card-bg: #0f172a;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #263449;
+    --row-alt: #131f33;
+    --accent-warn: #2c1215;
+    --accent-warn-bd: #ef4444;
+    --accent-tip: #261c0a;
+    --accent-tip-bd: #f59e0b;
+    --checked-bg: #0b241d;
+    --checked-ink: #64748b;
+    --cat-nav: #4ade80;
+    --cat-sim: #60a5fa;
+    --loc-bg: #1e293b;
+    --loc-ink: #f8fafc;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 11px;
+    line-height: 1.24;
+    padding: 10px;
+  }
+
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 10px auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  }
+  .toolbar-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 12px; }
+  .toolbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--row-alt);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .btn:hover { filter: brightness(0.95); }
+  .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .progress-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 99px;
+    background: #dbeafe;
+    color: #1e3a8a;
+  }
+  body.dark .progress-pill { background: #1e3a8a; color: #dbeafe; }
+
+  .card-page {
+    width: 210mm;
+    min-height: 285mm;
+    margin: 0 auto 14px auto;
+    background: var(--card-bg);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    padding: 4.5mm 4.8mm 4mm 4.8mm;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0b1f3a 0%, #163a66 100%);
+    color: #fff;
+    padding: 4.5px 9px;
+    border-radius: 3px;
+    border-bottom: 2.5px solid #f59e0b;
+  }
+  .cm-title { font-size: 14.5px; font-weight: 900; letter-spacing: 0.5px; }
+  .cm-sub { font-size: 9px; color: #cbd5e1; font-weight: 600; letter-spacing: 0.35px; }
+  .cm-badge {
+    background: #f59e0b;
+    color: #0b1f3a;
+    font-weight: 900;
+    font-size: 9.5px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  /* Legend strip (JayDee style) */
+  .legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    background: var(--row-alt);
+    border: 1px solid var(--border);
+    border-left: 3.5px solid #c2410c;
+    border-radius: 3px;
+    padding: 2.5px 6px;
+    font-size: 8.1px;
+    line-height: 1.2;
+  }
+  .legend-strip b { font-weight: 800; }
+  .c-nav { color: var(--cat-nav) !important; }
+  .c-sim { color: var(--cat-sim) !important; }
+
+  /* Panel location badge */
+  .loc {
+    display: inline-block;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 7.5px;
+    font-weight: 800;
+    padding: 0.5px 3px;
+    border-radius: 2px;
+    background: var(--loc-bg);
+    color: var(--loc-ink);
+    border: 0.7px solid var(--border);
+    min-width: 22px;
+    text-align: center;
+    line-height: 1.15;
+    flex-shrink: 0;
+  }
+  .loc-oh  { background: #e0f2fe; color: #075985; border-color: #7dd3fc; }
+  .loc-cp  { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+  .loc-gs  { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .loc-mp  { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+  .loc-lp  { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+  .loc-efb { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+  .loc-ext { background: #f1f5f9; color: #334155; border-color: #94a3b8; }
+  body.dark .loc-oh  { background: #0c4a6e; color: #bae6fd; border-color: #0284c7; }
+  body.dark .loc-cp  { background: #78350f; color: #fde68a; border-color: #d97706; }
+  body.dark .loc-gs  { background: #14532d; color: #bbf7d0; border-color: #16a34a; }
+  body.dark .loc-mp  { background: #581c87; color: #e9d5ff; border-color: #9333ea; }
+  body.dark .loc-lp  { background: #7f1d1d; color: #fecaca; border-color: #dc2626; }
+  body.dark .loc-efb { background: #1e3a8a; color: #bfdbfe; border-color: #2563eb; }
+  body.dark .loc-ext { background: #334155; color: #e2e8f0; border-color: #64748b; }
+
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    flex: 1;
+    align-items: start;
+  }
+  .col { display: flex; flex-direction: column; gap: 4px; }
+
+  .phase {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .phase-hdr {
+    color: #fff;
+    font-weight: 800;
+    font-size: 9.2px;
+    letter-spacing: 0.45px;
+    padding: 2.2px 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+  }
+  .bg-navy { background: var(--navy); }
+  .bg-teal { background: var(--teal); }
+  .bg-amber { background: var(--amber); }
+  .bg-crimson { background: var(--crimson); }
+  .bg-green { background: var(--green); }
+  .bg-slate { background: var(--slate); }
+  .bg-orange { background: #c2410c; }
+
+  .phase-hdr .tag {
+    font-size: 7.8px;
+    background: rgba(255,255,255,.18);
+    padding: 1px 4px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+
+  .cl-list { list-style: none; }
+  .cl-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 1.5px 4.5px;
+    border-bottom: 1px dotted var(--border);
+    cursor: pointer;
+    user-select: none;
+    font-size: 9px;
+    line-height: 1.18;
+  }
+  .cl-item:last-child { border-bottom: none; }
+  .cl-item:nth-child(even) { background: var(--row-alt); }
+  .cl-item.done {
+    background: var(--checked-bg) !important;
+    color: var(--checked-ink);
+    text-decoration: line-through;
+  }
+  .cl-left { display: flex; align-items: baseline; gap: 3.5px; flex: 1; min-width: 0; }
+  .chk {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    border: 1.2px solid #64748b;
+    border-radius: 1.5px;
+    transform: translateY(1px);
+    position: relative;
+  }
+  .cl-item.done .chk { background: #10b981; border-color: #059669; }
+  .cl-item.done .chk::after {
+    content: ""; position: absolute; left: 2px; top: 0px; width: 2.8px; height: 5px;
+    border: solid #fff; border-width: 0 1.4px 1.4px 0; transform: rotate(40deg);
+  }
+  .qs { font-weight: 800; } /* Quick Start bold */
+  .nm { font-weight: 500; }
+  .item-sub { color: var(--muted); font-weight: 400; font-size: 8.2px; }
+  .cl-val {
+    font-weight: 800;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 8.9px;
+    color: var(--navy);
+  }
+  body.dark .cl-val { color: #7dd3fc; }
+  .cl-val.crit { color: #dc2626; }
+  body.dark .cl-val.crit { color: #f87171; }
+  .cl-val.ok { color: #15803d; }
+  body.dark .cl-val.ok { color: #4ade80; }
+
+  .sub-hdr {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 8px;
+    padding: 1.4px 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    border-bottom: 1px solid var(--border);
+  }
+  body.dark .sub-hdr { background: #1e293b; color: #cbd5e1; }
+
+  .note-warn, .note-tip {
+    font-size: 8.1px;
+    padding: 2.2px 5px;
+    line-height: 1.2;
+    border-left: 3px solid;
+  }
+  .note-warn { background: var(--accent-warn); border-color: var(--accent-warn-bd); }
+  .note-tip { background: var(--accent-tip); border-color: var(--accent-tip-bd); }
+  .note-warn b { color: #dc2626; }
+  body.dark .note-warn b { color: #f87171; }
+  .note-tip b { color: #b45309; }
+  body.dark .note-tip b { color: #fbbf24; }
+
+  /* FMS Path Card Styling (Page 3) */
+  .fms-step {
+    padding: 3.5px 6px;
+    border-bottom: 1px dotted var(--border);
+    font-size: 9.2px;
+    line-height: 1.28;
+  }
+  .fms-step:last-child { border-bottom: none; }
+  .fms-step:nth-child(even) { background: var(--row-alt); }
+  .fms-path {
+    display: inline-block;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.6px;
+    font-weight: 800;
+    background: #e0f2fe;
+    color: #0c4a6e;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-bottom: 2px;
+  }
+  body.dark .fms-path { background: #0c4a6e; color: #bae6fd; }
+  .fms-btn {
+    font-family: Consolas, monospace;
+    font-weight: 800;
+    font-size: 8.4px;
+    background: var(--loc-bg);
+    padding: 0.5px 3.5px;
+    border-radius: 2px;
+    border: 0.7px solid var(--border);
+  }
+
+  .qref-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1.15fr;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .qref-box {
+    border: 1.3px solid var(--navy);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .qref-table { width: 100%; border-collapse: collapse; font-size: 8.4px; }
+  .qref-table td, .qref-table th {
+    padding: 1.5px 4px; border-bottom: 1px dotted var(--border); text-align: left;
+  }
+  .qref-table tr:last-child td { border-bottom: none; }
+  .qref-table td:last-child { text-align: right; font-weight: 800; }
+
+  .cm-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.8px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 2px;
+    margin-top: auto;
+  }
+
+  @page { size: A4 portrait; margin: 4.5mm; }
+  @media print {
+    body, body.dark {
+      background: #fff !important; color: #0f172a !important; padding: 0 !important;
+      -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+    }
+    .toolbar { display: none !important; }
+    .card-page {
+      width: 100% !important; min-height: 287mm !important; margin: 0 !important;
+      box-shadow: none !important; border-radius: 0 !important; page-break-after: always;
+      background: #fff !important;
+    }
+    .card-page:last-of-type { page-break-after: auto; }
+    .cl-item.done { background: transparent !important; color: #0f172a !important; text-decoration: none !important; }
+    .cl-item.done .chk { background: transparent !important; border-color: #64748b !important; }
+    .cl-item.done .chk::after { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-left">
+    <span>✈️ Bombardier Global 6000 — CheckMate + Locations + FMS Paths</span>
+    <span class="progress-pill" id="progPill">0 / 0</span>
+  </div>
+  <div class="toolbar-right">
+    <a class="btn btn-primary" href="global6000_flow_map.html">🗺️ Мапа кокпіту + Флоу</a>
+    <a class="btn" href="Global6000_Synoptics_Guide.html">📊 Синоптики (9)</a>
+    <a class="btn" href="Global6000_ECL_Viewer.html">🖥️ Повний ECL (281)</a>
+    <a class="btn" href="visual_guide.html">📸 29 скрінів</a>
+    <button class="btn" onclick="toggleTheme()">🌙 Нічний режим</button>
+    <button class="btn" onclick="resetChecks()">↺ Скинути чекбокси</button>
+    <button class="btn" onclick="window.print()">🖨️ Друк / PDF</button>
+  </div>
+</div>
+
+<!-- ==================== PAGE 1: GROUND OPS (EXTERIOR -> TAXI) ==================== -->
+<div class="card-page">
+  <div class="cm-header">
+    <div>
+      <div class="cm-title">BOMBARDIER GLOBAL 6000 (iniBuilds MSFS)</div>
+      <div class="cm-sub">CHECKMATE CHECKLIST + PANEL LOCATIONS + FLOW — PAGE 1: COLD &amp; DARK → TAXI</div>
+    </div>
+    <div class="cm-badge">PAGE 1 / 4</div>
+  </div>
+
+  <!-- JAYDEE-STYLE ABBREVIATIONS / LEGEND BAR -->
+  <div class="legend-strip">
+    <span><span class="loc loc-oh">OH</span> Overhead</span>
+    <span><span class="loc loc-gs">GS</span> Glareshield (FCP/CTP/BARO)</span>
+    <span><span class="loc loc-mp">MP</span> Main (DU1–3/EICAS/Gear)</span>
+    <span><span class="loc loc-cp">CP</span> Pedestal (DU4/MKP/РУДи/Flaps)</span>
+    <span><span class="loc loc-lp">LP</span>/<span class="loc loc-lp">RP</span> Side (EMS/O2)</span>
+    <span><span class="loc loc-efb">EFB</span> Tablet</span>
+    <span><span class="loc loc-ext">EXT</span>/<span class="loc loc-ext">AFT</span> Зовні/За кріслами</span>
+    <span>• <b>Bold</b> = Quick Start</span>
+    <span class="c-nav"><b>Зелений</b> = Nav/FMS/IFR/ATC</span>
+    <span class="c-sim"><b>Синій</b> = EFB/Sim UI</span>
+    <span>• <b>LIT/EXT</b> = горить/згасла</span>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN PAGE 1 -->
+    <div class="col">
+      <!-- 1. EXTERIOR & SAFETY CHECK -->
+      <div class="phase">
+        <div class="phase-hdr bg-navy"><span>1. Exterior &amp; Cockpit Safety Check</span><span class="tag">COLD &amp; DARK</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-ext">EXT</span><span class="qs">Nose Gear Torque Link</span> <span class="item-sub">(інакше NWS не працює!)</span></span><span class="cl-val crit">CONNECTED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-ext">EXT</span><span class="qs">Pitot / AoA / Engine Covers</span> <span class="item-sub">(ДО живлення — розплавляться!)</span></span><span class="cl-val crit">REMOVED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-ext">AFT</span><span class="nm">Circuit Breakers &amp; Oil Replenish Panel</span></span><span class="cl-val">IN / OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">Fire Discharge Handles</span></span><span class="cl-val">IN &amp; VERT</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">HYD Pumps (1B/3A/3B/2B)</span> + <span class="loc loc-mp">MP</span><span class="nm">NOSE STEER</span></span><span class="cl-val">OFF / OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">Gear DN</span> + <span class="loc loc-cp">CP</span><span class="nm">Spoiler RET / GLD AUTO</span></span><span class="cl-val">CHECKED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="nm">Throttles IDLE / ENG RUN OFF / Flaps IN-0</span></span><span class="cl-val">CHECKED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="nm">RAT &amp; Landing Gear Manual Release (лючок ззаду)</span></span><span class="cl-val">STOWED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">BATT MASTER</span> <span class="item-sub">(пропусти EMS → ON, чекай align!)</span></span><span class="cl-val ok">ON (≥22V)</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-efb">EFB</span><span class="c-sim">EXT AC / DC Power</span> <span class="item-sub">(опц. через EFB + [OH] ON)</span></span><span class="cl-val">AS REQ</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-lp">LP</span><span class="nm">EMS: STAT (перевір CB) → TEST: FIRE / AURAL / LAMP</span></span><span class="cl-val">"3-2-3-2-Many"</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="c-sim">ECL Reset (DU2: INDEX → NORMAL → FCN → RESET)</span></span><span class="cl-val">RESET</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">NAV Lights</span> + <span class="loc loc-cp">CP</span><span class="nm">Cockpit Lights</span></span><span class="cl-val">ON / SET</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">APU START</span> <span class="item-sub">(тримай 3 сек; контроль на [MP] STATUS)</span></span><span class="cl-val ok">START</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">EXT AC/DC OFF</span> (<span class="loc loc-efb">EFB</span> <span class="c-sim">Disconnect</span>, якщо були)</span><span class="cl-val">OFF / DISC</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">HYD 3A ON (3000)</span> + <span class="loc loc-cp">CP</span><span class="qs">Park Brake</span> + <span class="loc loc-oh">OH</span><span class="nm">Temp</span></span><span class="cl-val">ON / ON / 21°C</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 Про-тіп:</b> Після BATT ON не клікай нічого, поки екрани блимають («Slow is fast»). Min напруга для старту APU = <b>22V</b> (дивись на [MP] DU2 DC ELEC).</div>
+      </div>
+
+      <!-- 2. EFB, FUEL & FMS SETUP -->
+      <div class="phase">
+        <div class="phase-hdr bg-teal"><span>2. EFB, Refuel, Displays &amp; FMS Setup</span><span class="tag">ДЕТАЛІ FMS → PAGE 3</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-efb">EFB</span><span class="c-sim">Flight Info → Download SimBrief → Ground Ops → Load</span></span><span class="cl-val">LOAD PAX/FUEL</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-ext">EXT</span><span class="c-sim">Refuel Panel: REFUEL → START → <b>OFF!</b></span> <span class="item-sub">(інакше посадить APU batt!)</span></span><span class="cl-val">"BURP" CTR 5s</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="c-sim">MEM Presets (MFW: MEM 2/3/4/5)</span></span><span class="cl-val">RECALL</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">CABIN POWER &amp; OUTLETS</span> <span class="item-sub">(ТІЛЬКИ після IRS Align!)</span></span><span class="cl-val">ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">FMS INIT → FPLN SETUP → FPLN UPLINK (у SEC!)</span></span><span class="cl-val">IMPORT</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">DEP Circle (RWY/SID) → ACTIVATE SEC → EXEC</span></span><span class="cl-val ok">ACT + WIND</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="c-nav">VNAV-THRST: CLB 300/.80 | CRZ .85 | DES .85/330</span></span><span class="cl-val crit">VPA 2.5° / +7</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">FUEL MGMT (CALC/SENSED) → WT &amp; BAL CONFIRM</span></span><span class="cl-val">SYNC &amp; CONF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">DEP PERF: Wind, OAT, Dry/Wet → SEND</span> <span class="item-sub">(Stab Trim!)</span></span><span class="cl-val ok">SEND (V-SPD)</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">FCP: FD ON | SPD FMS (V2) | RWY HDG | ALT | CPL</span></span><span class="cl-val">SET</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">BARO (L, R)</span> + <span class="loc loc-mp">MP</span><span class="c-nav">ISI BARO</span></span><span class="cl-val">QNH × 3</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 Покрокові кліки FMS/CTP:</b> дивись окрему картку <b>PAGE 3 (FMS / Pro Line Fusion)</b>!</div>
+      </div>
+
+      <!-- 4. BEFORE START -->
+      <div class="phase">
+        <div class="phase-hdr bg-amber"><span>4. Before Start</span><span class="tag">DOORS CLOSED</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">Crew O2 Qty (STATUS)</span> + <span class="loc loc-lp">LP</span><span class="nm">Mask Test</span></span><span class="cl-val">100% / TEST</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">Passenger Signs (NO SMKG / SEAT BELTS)</span></span><span class="cl-val">ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="qs">Doors (Main / Cargo / Service на STATUS)</span></span><span class="cl-val crit">CLOSED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">HYD Pumps: 1B, 3B, 2B → AUTO | 3A → ON</span></span><span class="cl-val">AUTO / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Parking Brake ON</span> + <span class="loc loc-oh">OH</span><span class="qs">BEACON</span></span><span class="cl-val crit">ON / RED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">CAS Check</span> + <span class="loc loc-gs">GS</span><span class="c-nav">CTP XPDR/TCAS</span></span><span class="cl-val">CHK / AUTO</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 1 -->
+    <div class="col">
+      <!-- 3. COCKPIT PREPARATION (OVERHEAD FLOW) -->
+      <div class="phase">
+        <div class="phase-hdr bg-navy"><span>3. Cockpit Preparation (Originating Flow)</span><span class="tag">TOP → BOTTOM</span></div>
+        <div class="sub-hdr">[OH] Overhead Panel (зліва направо, зверху вниз — Dark &amp; 12 o'clock)</div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-lp">RP</span><span class="nm">Pass O2 NORM</span> + <span class="loc loc-oh">OH</span><span class="nm">ELT</span></span><span class="cl-val">NORM / ARM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">HYD Test</span> <span class="item-sub">([MP] HYD: 3A OFF→1B→2B→3B→3A ON)</span></span><span class="cl-val">3000 PSI</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">ELEC (усі EXT)</span> + <span class="loc loc-mp">MP</span><span class="nm">AC 115V/400Hz, DC норм</span></span><span class="cl-val">CHECKED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">CABIN OUTLETS/PWR ON | AURAL WARN CH1/2</span></span><span class="cl-val">ON / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">FUEL Panel</span> <span class="item-sub">(кнопки OUT; WING &amp; AFT XFER)</span></span><span class="cl-val">AUTO</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">ENGINE Panel</span> <span class="item-sub">(IGN OUT, START AUTO, MODE)</span></span><span class="cl-val">AUTO / EPR</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">BLEED / AIR COND</span> <span class="item-sub">(OUT/12:00, PACK NORM, BLEEDS)</span></span><span class="cl-val">NORM / AUTO</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">ANTI-ICE (COWL/WING OFF, XBLEED AUTO)</span></span><span class="cl-val">OFF / AUTO</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">PRESSURIZATION (OUT/guard, LDG ELEV, RATE)</span></span><span class="cl-val">FMS / NORM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">WINDSHIELD HEAT ON | EMER LTS (ON→ARM)</span></span><span class="cl-val">ON / ARM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">Stby Compass</span> + <span class="loc loc-gs">GS</span><span class="nm">HUD / CVS</span></span><span class="cl-val">CHK / AS REQ</span></li>
+        </ul>
+        <div class="sub-hdr">[LP] Side, [GS] Glareshield, [MP] Main &amp; [CP] Pedestal</div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-lp">LP</span><span class="nm">CVR Test (5с→зелена) | O2 Mask | STALL PUSHER ×2</span></span><span class="cl-val">TEST / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-lp">LP</span><span class="nm">EMS TEST: STALL TEST</span> <span class="item-sub">(ПІСЛЯ заправки!)</span> + <span class="nm">RAT TEST</span></span><span class="cl-val crit">PERFORM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="c-nav">CTP: SVS/HSI/MINS/RADAR/Squawk/Flight ID/TCAS</span></span><span class="cl-val">SET + TEST</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">ISI &amp; TAWS (all OUT)</span> + <span class="loc loc-cp">CP</span><span class="nm">ACP &amp; RSP</span></span><span class="cl-val">SET / NORM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">GND LIFT DUMP AUTO | Ail/Rud Trim 0 | STAB TRIM</span></span><span class="cl-val ok">SET FOR T/O</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">Engine Oil на STATUS</span> <span class="item-sub">(рейс &gt;3 год: ≥10.62 qt)</span></span><span class="cl-val">10.6–11.9 QT</span></li>
+        </ul>
+        <div class="note-warn"><b>⚠️ УВАГА:</b> <b>[LP] STALL TEST</b> активує ігнайтери двигунів — виконуй ТІЛЬКИ після заправки!</div>
+      </div>
+
+      <!-- 5. ENGINE START -->
+      <div class="phase">
+        <div class="phase-hdr bg-amber"><span>5. Engine Start</span><span class="tag">⏱ [LP] 3-MIN TIMER</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">ENG START</span> <span class="item-sub">(попутний вітер → dry crank 30с!)</span></span><span class="cl-val">AUTO</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">ENG RUN (1-й) → ON</span> + <span class="loc loc-lp">LP</span><span class="nm">Clock 3-min Timer</span></span><span class="cl-val ok">ON + TIMER</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="item-sub">EICAS: Start Vlv → 15% N2 → IGN → Oil → FF → 42% cutoff</span></span><span class="cl-val">"2-4-6"</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">ENG RUN (2-й) → ON</span> <span class="item-sub">(після стабілізації 1-го)</span></span><span class="cl-val ok">ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="qs">CAS: SPOILER / STAB IN TEST</span> <span class="item-sub">(НЕ чіпай штурвал!)</span></span><span class="cl-val crit">WAIT CLEAR</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 Правило "2-4-6":</b> Стабілізація на IDLE ≈ <b>20% N1 / 400°C ITT / 60% N2</b> (ліміт ITT 700→900°C).</div>
+      </div>
+
+      <!-- 6. AFTER START & TAXI -->
+      <div class="phase">
+        <div class="phase-hdr bg-teal"><span>6. After Start &amp; Taxi Flow</span><span class="tag">TOGA CONFIG CHK</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Slat/Flap Lever</span> <span class="item-sub">(чекай self-test 1B/3B/2B)</span></span><span class="cl-val ok">OUT / 6</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">APU OFF</span> + <span class="loc loc-mp">MP</span><span class="nm">AC/DC ELEC («no hockey sticks!»)</span></span><span class="cl-val">OFF / CHK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">CTP XPDR TA/RA</span> + <span class="loc loc-mp">MP</span><span class="qs">NOSE STEER</span></span><span class="cl-val">TA/RA / ARM</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="nm">GND LIFT DUMP (MAN ARM→6→AUTO) &amp; Spoilers</span></span><span class="cl-val">TEST → RET</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">Flight Controls (FLT CTRL)</span> + <span class="loc loc-oh">OH</span><span class="qs">TAXI Lights</span></span><span class="cl-val">FREE / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">TOGA Button (РУДи)</span> <span class="item-sub">(Config check → TO/NAV/VNAV)</span></span><span class="cl-val ok">PRESS</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="nm">Taxi: Brakes &amp; Reversers</span> <span class="item-sub">(1 правий реверс економить гальма!)</span></span><span class="cl-val">CHECK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">Wing &amp; Cowl Anti-Ice Test</span> <span class="item-sub">(НА РУЛІННІ, не на пероні!)</span></span><span class="cl-val">ON(GRN)→OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="c-nav">Radar ON</span> + <span class="loc loc-mp">MP</span><span class="nm">FMA / Fuel Bal / <b>XFEED Clsd</b> / Trims</span></span><span class="cl-val">CHECKED</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="cm-footer">
+    <span>Global 6000 (BR710A2-20) • Locations: [OH] [GS] [MP] [CP] [LP/RP] [EFB] [EXT/AFT]</span>
+    <span>PAGE 1 — GROUND OPS</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 2: FLIGHT & SHUTDOWN + LIMITS ==================== -->
+<div class="card-page">
+  <div class="cm-header">
+    <div>
+      <div class="cm-title">BOMBARDIER GLOBAL 6000 (iniBuilds MSFS)</div>
+      <div class="cm-sub">CHECKMATE CHECKLIST + PANEL LOCATIONS + LIMITS — PAGE 2: TAKEOFF → SECURING</div>
+    </div>
+    <div class="cm-badge">PAGE 2 / 4</div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN PAGE 2 -->
+    <div class="col">
+      <!-- 7. BEFORE TAKEOFF & TAKEOFF -->
+      <div class="phase">
+        <div class="phase-hdr bg-crimson"><span>7. Before Takeoff &amp; Takeoff</span><span class="tag">NO AUTO A/ICE!</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">BLEED / Packs (згідно DEP PERF)</span></span><span class="cl-val">SET T/O</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">Wing &amp; Cowl Anti-Ice</span> <span class="item-sub">(AUTO видалить V-spd!)</span></span><span class="cl-val crit">OFF або ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">External Lights (STROBE ON, Ldg STEADY)</span></span><span class="cl-val">ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="qs c-nav">V-Speeds (magenta) &amp; CAS Messages</span></span><span class="cl-val">CONF / CHK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Autothrottle ARM (кнопка на РУДах)</span></span><span class="cl-val ok">ARM (TO wht)</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Thrust: 1.2 EPR (~55% N1) → Advance &gt;23°</span></span><span class="cl-val">TO → HOLD 60kt</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="qs">At VR: Rotate (PTM 17.5°) → Pos Rate → GEAR</span></span><span class="cl-val ok">GEAR UP</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">Vertical Mode (FLC або V/S &lt;10k) + AP (&gt;400')</span></span><span class="cl-val">SET / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">VFTO - 30 → OUT/0 | VFTO - 10 → IN/0</span></span><span class="cl-val crit">RETRACT</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">Bleeds AUTO | Anti-Ice AS REQ | APU OFF</span></span><span class="cl-val">CHECKED</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 Про-тіп:</b> TO mode сам не перемикається! Нижче 10k краще <b>[GS] V/S</b> (плавніше для VIP). Синхронізуй HDG і MAN SPD!</div>
+      </div>
+
+      <!-- 8. CLIMB & CRUISE -->
+      <div class="phase">
+        <div class="phase-hdr bg-green"><span>8. Climb &amp; Cruise</span><span class="tag">FL430–FL510 • M0.85</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">10,000 ft: Ldg &amp; Taxi Lights OFF | Pax Signs</span></span><span class="cl-val">OFF / AS REQ</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">Transition Altitude: BARO (Push Center)</span></span><span class="cl-val ok">STD</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">Cruise (щогодини): MEM 2 Synoptics &amp; Fuel Bal</span></span><span class="cl-val">MONITOR</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="c-nav">RVSM Altimeters</span> <span class="item-sub">(земля ≤75 ft; круїз ≤200 ft)</span></span><span class="cl-val">≤75 / ≤200 FT</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 Про-тіп:</b> Над океаном вимкни <b>[GS] CTP → SVS OFF</b>. Half-Bank авто &gt;FL350.</div>
+      </div>
+
+      <!-- 9. DESCENT PREP & DESCENT -->
+      <div class="phase">
+        <div class="phase-hdr bg-amber"><span>9. Descent Prep (~250 NM) &amp; Descent</span><span class="tag">VPA 2.5° / 3:1</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">FMS: DEST Circle → STAR &amp; Approach → EXEC</span></span><span class="cl-val">LOAD</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs c-nav">FMS ARR PERF: Wind/QNH/OAT/Factor 1.67 → SEND</span></span><span class="cl-val ok">SEND</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="c-nav">CTP: Minimums</span> + <span class="loc loc-mp">MP</span><span class="nm">Autobrake (зазв. OFF)</span></span><span class="cl-val">SET / OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="nm">STATUS: Landing Elevation (magenta FMS/MAN)</span></span><span class="cl-val">CHECK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">FCP: Set Bottom STAR Alt + VNAV Armed</span></span><span class="cl-val">SET / VPATH</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-ext">AFT</span><span class="nm">Cabin Door (між кокпітом і салоном)</span></span><span class="cl-val">OPEN FOR LDG</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">Transition Level: BARO QNH</span> + <span class="loc loc-mp">MP</span><span class="nm">Pressurization</span></span><span class="cl-val ok">QNH / CHK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">L/R Wing Ldg Lights PULSE</span> <span class="item-sub">(ніс OFF до Cleared!)</span></span><span class="cl-val">PULSE</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">Below 10,000 ft: Seat Belts ON</span> | <span class="c-nav">250 kt</span></span><span class="cl-val">ON / 250 KT</span></li>
+        </ul>
+        <div class="note-tip"><b>💡 VNAV у голові:</b> 3 NM/1000 ft, VS = (GS÷2)×10. Без VNAV: <b>12,000 ft @ 300 kt → V/S -1200</b> = 250 kt на 10,000 ft. У польоті ніколи не переходь обмежувач спойлерів у MAX!</div>
+      </div>
+
+      <!-- MSFS KEYBINDS & SPECIAL -->
+      <div class="phase">
+        <div class="phase-hdr bg-slate"><span>MSFS Keybinds, Hidden Clickspots &amp; Special</span><span class="tag">FAQ → PAGE 4</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-mp">MP</span><span class="c-sim"><b>TAWS гвинти справа:</b> верхній = <b>A/T ARM/DISC</b> • нижній = <b>TOGA</b>!</span></span><span class="cl-val ok">CLICKSPOT</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-cp">CP</span><span class="c-sim">Keybinds: TOGA = ARM A/T • A/T DISC • AP DISC (×2) • R Rev</span></span><span class="cl-val">BIND</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-gs">GS</span><span class="nm">EDM (Emer Descent &gt;FL250, Cab &gt;14.5k: 90° L, 15k, 7700)</span></span><span class="cl-val">AP DISC=OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="nm">Overwater T/O &gt;MLW (78,600 lb): 1 Pack OFF + OFV 2 Clsd</span></span><span class="cl-val">LIMITATION</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 2 -->
+    <div class="col">
+      <!-- 10. APPROACH, LANDING & GO-AROUND -->
+      <div class="phase">
+        <div class="phase-hdr bg-crimson"><span>10. Approach, Landing &amp; Go-Around</span><span class="tag">VLO = 200 KT!</span></div>
+        <div class="sub-hdr">[CP] Config Schedule (FMS ARR SPD AREA або [GS] MAN SPD)</div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Clean 200 → &lt;225: OUT/0 (180) → &lt;210: OUT/6 (160)</span></span><span class="cl-val">SLATS / F6</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">&lt;210: OUT/16 (140)</span> → <span class="loc loc-mp">MP</span><span class="qs">&lt;200: GEAR DN</span> → <span class="loc loc-cp">CP</span><span class="qs">&lt;185: 30</span></span><span class="cl-val crit">F16 / DN / F30</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="qs c-nav">ILS Auto-tunes &lt;31 NM → APPR Mode (&lt;18 NM)</span></span><span class="cl-val ok">LOC/GS GRN</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">Cleared to Land: All 3 Ldg Lights (L/Nose/R)</span></span><span class="cl-val crit">STEADY ×3</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-mp">MP</span><span class="qs">Gear 3 Grn</span> + <span class="loc loc-oh">OH</span><span class="qs">A/Ice OFF/ON</span> + <span class="loc loc-cp">CP</span><span class="qs">Spoiler RET (рукою!)</span></span><span class="cl-val">CHECKED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Flaps OUT/30 (VREF+7)</span> + <span class="loc loc-gs">GS</span><span class="c-nav">Missed App ALT</span></span><span class="cl-val">SET</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Landing: A/T ON (OFF &gt;10kt gust) | 50' IDLE</span></span><span class="cl-val crit">30' FLARE 6–7°</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Touchdown: GLD Deployed → Reverse → Manual Brakes</span></span><span class="cl-val">STOW REV</span></li>
+        </ul>
+        <div class="sub-hdr">Go-Around</div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">TOGA (MAX) → +10° (≥VREF+10) → OUT/6</span> → <span class="loc loc-mp">MP</span><span class="qs">GEAR UP</span></span><span class="cl-val crit">GO-AROUND</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-gs">GS</span><span class="c-nav">Vert Mode</span> → <span class="loc loc-cp">CP</span><span class="nm">-30 kt: OUT/0 → -10 kt: IN/0</span></span><span class="cl-val">CLEAN UP</span></li>
+        </ul>
+      </div>
+
+      <!-- 11. AFTER LANDING & PARKING -->
+      <div class="phase">
+        <div class="phase-hdr bg-navy"><span>11. After Landing &amp; Parking</span><span class="tag">⏱ 3-MIN COOLDOWN</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-lp">LP</span><span class="qs">Clear of RWY: Mark Time (3-хв Cooldown!)</span></span><span class="cl-val crit">MARK TIME</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">APU START (3с)</span> + <span class="loc loc-cp">CP</span><span class="qs">Flaps IN/0</span> + <span class="loc loc-gs">GS</span><span class="c-nav">Radar OFF</span></span><span class="cl-val">START / IN-0</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">Strobe/Ldg OFF, Taxi ON | Anti-Ice OFF</span></span><span class="cl-val">SET / OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">Parking: Park Brake ON</span> + <span class="loc loc-oh">OH</span><span class="nm">Taxi OFF</span> + <span class="loc loc-mp">MP</span><span class="nm">APU Gen</span></span><span class="cl-val">ON / OFF / CHK</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-cp">CP</span><span class="qs">After 3-Min Cooldown: ENG RUN Switches</span></span><span class="cl-val crit">OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">Signs/Beacon/A-Ice OFF</span> + <span class="loc loc-mp">MP</span><span class="nm">NWS OFF</span> + <span class="loc loc-gs">GS</span><span class="c-nav">XPDR STBY</span></span><span class="cl-val">OFF / STBY</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-efb">EFB</span><span class="c-sim">Chocks IN</span> → <span class="loc loc-cp">CP</span><span class="nm">Park Brake OFF</span> + <span class="loc loc-oh">OH</span><span class="nm">HYD OFF</span></span><span class="cl-val">OFF / ALL OFF</span></li>
+        </ul>
+      </div>
+
+      <!-- 12. SECURING -->
+      <div class="phase">
+        <div class="phase-hdr bg-slate"><span>12. Securing Aircraft</span><span class="tag">WAIT APU DOOR!</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">APU BLEED → OFF FIRST!</span> <span class="item-sub">(чекай 15 сек!)</span></span><span class="cl-val crit">OFF (15s)</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">WSHLD HEAT / EMER LTS / NO SMKG</span> + <span class="loc loc-gs">GS</span><span class="nm">HUD Stow</span></span><span class="cl-val">OFF / STOW</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">CABIN PWR/OUTLETS OFF | WING XFER OFF</span></span><span class="cl-val">OFF / OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">APU OFF</span> <span class="item-sub">(ЧЕКАЙ поки зникне на [MP] EICAS!)</span></span><span class="cl-val crit">OFF &amp; WAIT</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="nm">HYD Pumps Verify OFF | NAV &amp; Ext Lights OFF</span></span><span class="cl-val">ALL OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="chk"></span><span class="loc loc-oh">OH</span><span class="qs">BATT MASTER OFF</span> | <span class="loc loc-ext">AFT</span><span class="nm">Area/Fuel/Oil OFF</span> | <span class="loc loc-oh">OH</span><span class="qs">APU BLD AUTO</span></span><span class="cl-val ok">SECURED</span></li>
+        </ul>
+        <div class="note-warn"><b>⚠️ ВАЖЛИВО:</b> Не вимикай BATT MASTER до зникнення APU з EICAS (заслінка APU залишиться відкритою)!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM QUICK-REFERENCE STRIP -->
+  <div class="qref-grid">
+    <div class="qref-box">
+      <div class="phase-hdr bg-crimson"><span>Speeds &amp; Placards</span><span class="tag">MAX FL180 FLAPS</span></div>
+      <table class="qref-table">
+        <tr><td>Slats OUT / Flaps 0 (SO)</td><td>225 kt</td></tr>
+        <tr><td>Slats OUT / Flaps 6 &amp; 16 (F)</td><td>210 kt</td></tr>
+        <tr><td><b>Gear Op (VLO — extend/retract)</b></td><td style="color:#dc2626">200 kt</td></tr>
+        <tr><td>Gear Locked Down (VLE)</td><td>250 kt</td></tr>
+        <tr><td>Slats OUT / Flaps 30 (F3)</td><td>185 kt</td></tr>
+        <tr><td>Cruise / MMO</td><td>M0.85 / M0.89</td></tr>
+        <tr><td>G-Limits Clean / Slats Out</td><td>+2.5/-1g | +2/0g</td></tr>
+      </table>
+    </div>
+    <div class="qref-box">
+      <div class="phase-hdr bg-navy"><span>Weights &amp; Limits</span><span class="tag">GLOBAL 6000</span></div>
+      <table class="qref-table">
+        <tr><td>MTOW</td><td>99,500 lb (45,132 kg)</td></tr>
+        <tr><td>MLW</td><td>78,600 lb (35,652 kg)</td></tr>
+        <tr><td>MZFW</td><td>58,000 lb (26,308 kg)</td></tr>
+        <tr><td>OEW / DOW</td><td>52,230 lb (23,691 kg)</td></tr>
+        <tr><td>Max Fuel</td><td>45,862 lb (20,803 kg)</td></tr>
+        <tr><td>Max Alt / Range</td><td>FL510 / 6,000 NM</td></tr>
+        <tr><td>Max Wind (Tail / Cross)</td><td>10 kt / 35 kt</td></tr>
+      </table>
+    </div>
+    <div class="qref-box">
+      <div class="phase-hdr bg-teal"><span>Real-Pilot &amp; SimBrief Numbers</span><span class="tag">CHEAT SHEET</span></div>
+      <table class="qref-table">
+        <tr><td>SimBrief Dest / Extra APU</td><td>5,000 lb / +440 lb</td></tr>
+        <tr><td>APU Burn / Limits (St/Bld/El)</td><td>220 lb/h • 37/30/45k</td></tr>
+        <tr><td>Min Batt Volts / Engine Oil</td><td>22V / 10.62–11.89 qt</td></tr>
+        <tr><td>Eng Start Stabilized ("2-4-6")</td><td>20% N1 • 400° • 60% N2</td></tr>
+        <tr><td>Eng Cooldown / APU Bleed Wait</td><td>3 min / 15 sec</td></tr>
+        <tr><td>Descent VPA / Approach Add</td><td>2.5° / VREF + 7 kt</td></tr>
+        <tr><td>Cabin Temp / Half-Bank Auto</td><td>21–22°C / &gt;FL350</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cm-footer">
+    <span>Global 6000 CheckMate Card • Print A4 • Click any row to check off</span>
+    <span>PAGE 2 — FLIGHT &amp; SHUTDOWN</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 3: FMS / PRO LINE FUSION & CTP PROGRAMMING PATHS ==================== -->
+<div class="card-page">
+  <div class="cm-header">
+    <div>
+      <div class="cm-title">GLOBAL 6000 — FMS (PRO LINE FUSION) &amp; CTP PROGRAMMING PATHS</div>
+      <div class="cm-sub">ПОКРОКОВІ ШЛЯХИ ПРОГРАМУВАННЯ FMS / MCDU (DU4 + MKP + CCP) ТА CTP — PAGE 3</div>
+    </div>
+    <div class="cm-badge">PAGE 3 / 4</div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN PAGE 3 -->
+    <div class="col">
+      <!-- A. HOW TO TYPE & NAVIGATE -->
+      <div class="phase">
+        <div class="phase-hdr bg-slate"><span>A. Як вводити дані в FMS (Клавіатура, MKP, CCP)</span><span class="tag">[CP] DU4 / MKP</span></div>
+        <div class="fms-step">
+          <div class="fms-path">Фізична клавіатура (найшвидше!)</div><br>
+          Наведи курсор на поле в DU4 → натисни <span class="fms-btn">Left Ctrl</span> (з'явиться біла рамка навколо курсора) → друкуй значення → <span class="fms-btn">Enter</span> або ЛКМ → якщо горить зелена лампа, натисни <span class="fms-btn">EXEC</span> на MKP.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Крутилка CCP з клавіатури</div><br>
+          Курсор над потрібним MFW + <span class="fms-btn">Left Ctrl</span> → <span class="fms-btn">PgUp / PgDn</span> (внутрішня крутилка) або <span class="fms-btn">Shift + PgUp / PgDn</span> (зовнішня — перемикання сторінок).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Швидкі клавіші MKP (QAK)</div><br>
+          <span class="fms-btn">FMS</span> (циклічно сторінки FMS) • <span class="fms-btn">ROUTE</span> (маршрут/точки) • <span class="fms-btn">D→</span> (Direct-To) • <span class="fms-btn">DEP/ARR</span> • <span class="fms-btn">EXEC</span> (підтвердити) • <span class="fms-btn">CNCL</span> (скасувати) • <span class="fms-btn">CAS</span> / <span class="fms-btn">ECL/SYS</span>.
+        </div>
+      </div>
+
+      <!-- B. PREFLIGHT FMS PATH -->
+      <div class="phase">
+        <div class="phase-hdr bg-navy"><span>B. Повний шлях програмування на землі (Preflight)</span><span class="tag">SIMBRIEF → SEND</span></div>
+        <div class="fms-step">
+          <div class="fms-path">1. [EFB] Flight Info → SimBrief Download → Ground Ops → Import &amp; Load</div><br>
+          Спочатку завантаж план, пасажирів і паливо в EFB (у SimBrief плануй <b>5,000 lb</b> на посадку + <b>440 lb</b> Extra на APU).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">2. [CP] MKP [FMS] → INIT</div><br>
+          Перевір актуальність <b>NAV DB</b> та статус сенсорів (GNSS/IRS активні). Натисни нижній soft key наступної сторінки → <b>FPLN SETUP</b>.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">3. [CP] FPLN SETUP → FPLN UPLINK (вантажиться у SEC!)</div><br>
+          Натисни <span class="fms-btn">FPLN UPLINK</span>. <b>Важливо:</b> SimBrief завжди приходить у <b>SEC</b> (як в Airbus A220)! Тут же натисни <span class="fms-btn">FPLN WIND REQ</span> для вітрів по маршруту.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">4. [CP] ROUTE / FPLN → Клік по кружечку DEP → DEPARTURES</div><br>
+          Обери злітну смугу (RWY) та схему виходу (SID / transition) → повернись у FPLN SETUP → натисни <span class="fms-btn">ACTIVATE SEC</span> → натисни <span class="fms-btn">EXEC</span> на MKP → за бажанням <span class="fms-btn">COPY TO SEC</span>.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">5. [CP] FMS → VNAV-THRST (вкладки CLB / CRZ / DES / ARR)</div><br>
+          • <b>CLB:</b> <code>300 / .80</code> &nbsp;|&nbsp; <b>CRZ:</b> <code>.85</code> &nbsp;|&nbsp; <b>DES:</b> <code>.85 / 330</code> + <b>зміни VPA з 3.0° на <code>2.5°</code></b>!<br>
+          • <b>ARR:</b> змінюй <b>VREF +</b> на <code>+7</code> kt (дефолт 0). За потреби скоригуй <code>ARR SPD AREA</code> (дефолт 15 NM до першої точки заходу; 250 kt на 31 NM фіксовано).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">6. [CP] FMS → FUEL MGMT → CALC/SENSED</div><br>
+          <b>Після завершення заправки</b> натисни <span class="fms-btn">CALC/SENSED</span>, щоб FMS підхопила реальний залишок палива з датчиків баків (зелені цифри = sensed).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">7. [CP] FMS → WT &amp; BAL → CONFIRM</div><br>
+          Перевір ZFW / TOW / Landing Weight та криву CG у зеленому конверті → натисни <span class="fms-btn">CONFIRM</span>.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">8. [CP] FMS → DEP PERF → Введи умови (+ опц. FLEX) → SEND</div><br>
+          Введи: <b>WIND</b> (<code>310/07</code>), <b>OAT</b> (°C), <b>RWY COND</b> (<code>DRY/WET</code>), перевір <b>OUT/6</b>, <b>BLEEDS / APU / A-ICE</b>.<br>
+          • <b>FLEX Takeoff (FAQ):</b> клік <span class="fms-btn">FLEX</span> під <code>THRUST MODE</code> → введи temp <b>≥ OAT + 7°C</b> (інакше відхилить!). <i>Заборонено при windshear, Anti-Ice ON або короткій смузі.</i><br>
+          • Натисни <span class="fms-btn">SEND</span> → V-швидкості стануть <b>magenta</b> на PFD; запам'ятай <b>STAB TRIM</b>.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 3 -->
+    <div class="col">
+      <!-- C. IN-FLIGHT EDITING & DIRECT-TO -->
+      <div class="phase">
+        <div class="phase-hdr bg-teal"><span>C. Direct-To, Step Climbs, Pilot WPTS &amp; Обмеження</span><span class="tag">[CP] ROUTE / MAP</span></div>
+        <div class="fms-step">
+          <div class="fms-path">Direct-To (3 способи — FAQ!)</div><br>
+          1) <b>Найшвидше:</b> клік по точці (або навіть пустому місцю = Lat/Lon!) на <b>MFW MAP/PLAN</b> → <code>DIRECT TO (D→)</code> → <span class="fms-btn">EXEC</span>.<br>
+          2) Кнопка <span class="fms-btn">D→</span> на MKP або поле <code>DIRECT TO</code> у <code>FPLN SETUP</code> → <span class="fms-btn">EXEC</span>.<br>
+          <b>⚠️ Увага:</b> вставка точки поверх активного рядка <code>TO</code> — <i>вставляє</i> її, а НЕ робить Direct-To!
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Step Climbs &amp; Обмеження в ROUTE (LEG)</div><br>
+          • <b>Step Climb формат:</b> <code>/F470S</code>, <code>/FL470S</code> або <code>/47000S</code> у ROUTE (оптимум у <code>VNAV → CRZ</code>; <b>Auto Step Climb</b> вмикається в <code>[EFB] Settings → Simulation</code>).<br>
+          • <b>Висота / Ешелон:</b> вводь висоту <b>повністю</b> (<code>7000</code>, НЕ <code>070</code> = 70 ft!), ешелони тільки з <b><code>FL</code></b> (<code>FL240</code>).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Pilot Stored Waypoints (LL / PBD / PB-PB)</div><br>
+          Клік у будь-якому місці на MAP або <code>FMS → IDX → PILOT WPTS... → DEF PILOT WPT</code> (Lat/Lon, Place/Bearing/Distance, Place/Bearing ×2).
+        </div>
+      </div>
+
+      <!-- D. DESCENT & APPROACH FMS PATH -->
+      <div class="phase">
+        <div class="phase-hdr bg-amber"><span>D. Підготовка до зниження та заходу (~250 NM до DEST)</span><span class="tag">STAR + ARR PERF</span></div>
+        <div class="fms-step">
+          <div class="fms-path">1. [CP] ROUTE → Клік по синьому кружечку DEST → ARRIVALS</div><br>
+          Обери <b>Approach</b> (напр. <code>ILS 16R Z</code>) → <b>Transition</b> → <b>STAR</b> → натисни <span class="fms-btn">EXEC</span>. Звір висотні обмеження з чартом (можна відкрити чарт прямо на MFW через <code>M → CHART</code>!).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">2. [CP] FMS → ARR PERF → Введи погоду → SEND</div><br>
+          Введи: <b>WIND</b>, <b>QNH</b> (altimeter), <b>OAT</b>, <b>RWY COND</b> (DRY/WET), <b>APU</b> (OFF), <b>AUTOBRAKE</b> (OFF або LO/MED/HI).<br>
+          <b>Про-тіп (Part 135):</b> вистав <b>LDG DIST FACTOR = <code>1.67</code></b> (перевір фактичну дистанцію посадки) → натисни <span class="fms-btn">SEND</span> (перекине VREF, VGA, VFTO на PFD; якщо міняв фактор — натисни SEND ще раз!).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">3. [GS] FCP + [MP] STATUS (перед TOD)</div><br>
+          На [GS] FCP вистав <b>нижню висоту STAR</b> і перевір, що горить <b>VNAV</b> (VPATH). На [MP] STATUS перевір, що <b>LDG ELEV</b> (magenta) збігається з висотою порога смуги. ILS автоналаштується за <b>31 NM</b> (бірюзовий Preview) — тисни <b>APPR</b> у межах 18 NM.
+        </div>
+      </div>
+
+      <!-- E. CTP, MEM PRESETS & ECL PATHS -->
+      <div class="phase">
+        <div class="phase-hdr bg-orange"><span>E. Шляхи [GS] CTP, [MP] MEM Presets та ECL</span><span class="tag">QUICK MENUS</span></div>
+        <div class="fms-step">
+          <div class="fms-path">[GS] CTP → TUNE/MENU (усі налаштування PFD / Радіо / XPDR)</div><br>
+          • <b>Мінімуми:</b> <code>TUNE/MENU → MINIMUMS → BARO/RAD</code> → введи значення.<br>
+          • <b>SVS (вимкнути над океаном):</b> <code>TUNE/MENU → PFD/HUD → PFD OVLY → SVS / OFF</code>.<br>
+          • <b>Стрілки BRG 1/2:</b> <code>TUNE/MENU → HSI FRMT → BRG1/BRG2 / MAG</code>.<br>
+          • <b>Squawk / Flight ID / TCAS:</b> клік LSK навпроти <code>ATC/TCAS</code> → введи код, <b>обов'язково Flight ID</b> (позивний), зроби <code>TEST</code> → перед рулінням <code>TA/RA</code>.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">[MP] MEM STORE &amp; RECALL (FAQ: збереження тримати 5 сек!)</div><br>
+          • <b>Зберегти (слоти 2–9):</b> налаштуй DU1–4 → <b>ЗАТИСНИ <span class="fms-btn">MEM</span> на MKP на 5 сек</b> (<code>MEM STORE 2-9</code>) → тисни цифру <code>2–9</code>. <i>(MEM 1 — заводський, не перезаписується; зберігається окремо для Classic/Futuristic салону).</i><br>
+          • <b>Викликати:</b> коротко тисни <span class="fms-btn">MEM</span> → цифра <code>1–9</code>. Рекомендовано: <b>MEM 2</b> Ramp/Synoptics • <b>MEM 3</b> Taxi/Charts • <b>MEM 4</b> T/O • <b>MEM 5</b> Cruise.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">[MP] DU2 ECL &amp; CPDLC / DATALINK (Hoppie / SayIntentions / BATC)</div><br>
+          • <b>ECL:</b> <code>ECL INDEX → NORMAL → ECL FCN → RESET INDEX</code> (також авто-черга <code>QUEUE</code> при CAS).<br>
+          • <b>CPDLC:</b> налаштуй код в <code>[EFB] Settings → 3rd Party</code> (або CNS RSK1) → <code>CPDLC → LOGON/STATUS</code> → <code>FLT ID</code> + <code>LOGON TO</code> (напр. <code>KUSA/LONS</code>) → <code>SEND LOGON</code>. У <code>DATALINK → ATS</code>: <code>ATIS</code> / <code>DEPART CLX</code> / <code>OCEANIC CLX</code>; <code>AOC → WEATHER</code> (до 6 ICAO).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cm-footer">
+    <span>Global 6000 FMS (Pro Line Fusion) &amp; CTP Quick Paths • iniBuilds Manual v1.0 &amp; Official FAQs</span>
+    <span>PAGE 3 — FMS / MCDU GUIDE</span>
+  </div>
+</div>
+
+<!-- ==================== PAGE 4: SPECIAL PROCEDURES & OFFICIAL INIBUILDS FAQ CHEAT SHEET ==================== -->
+<div class="card-page">
+  <div class="cm-header">
+    <div>
+      <div class="cm-title">GLOBAL 6000 — SPECIAL PROCEDURES &amp; OFFICIAL FAQ CHEAT SHEET</div>
+      <div class="cm-sub">ТЕ, ЧОГО НЕМАЄ В МАНУАЛІ: BLEEDS OFF T/O • NADP 1/2 • SPLR/STAB BIT RESET • CLICKSPOTS • SIM TIPS — PAGE 4</div>
+    </div>
+    <div class="cm-badge">PAGE 4 / 4</div>
+  </div>
+
+  <div class="cols">
+    <!-- LEFT COLUMN PAGE 4 -->
+    <div class="col">
+      <!-- BLEEDS OFF TAKEOFF -->
+      <div class="phase">
+        <div class="phase-hdr bg-crimson"><span>1. Bleeds OFF Takeoff (Жара / Коротка смуга)</span><span class="tag">NO ICING!</span></div>
+        <ul class="cl-list">
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="qs">L &amp; R ENG BLEED Switches</span></span><span class="cl-val crit">OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="qs">Wing &amp; Cowl Anti-Ice</span> <span class="item-sub">(заборонено в обмерзанні!)</span></span><span class="cl-val crit">OFF</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="qs">EMER DEPRESS (Pressurization Panel)</span></span><span class="cl-val">ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="nm">OUTFLOW VALVE 2</span> <span class="item-sub">(ТІЛЬКИ при зльоті над водою — плавучість!)</span></span><span class="cl-val">CLOSED</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-oh">OH</span><span class="qs">L PACK &amp; R PACK → OFF | RAM AIR → ON</span></span><span class="cl-val">OFF / ON</span></li>
+          <li class="cl-item"><span class="cl-left"><span class="loc loc-mp">MP</span><span class="nm">CAS Check → після зльоту повернути все в NORM/AUTO</span></span><span class="cl-val ok">RECONFIG</span></li>
+        </ul>
+      </div>
+
+      <!-- NADP 1 & NADP 2 -->
+      <div class="phase">
+        <div class="phase-hdr bg-navy"><span>2. Noise Abatement Departures (NADP 1 &amp; NADP 2)</span><span class="tag">USE FLC!</span></div>
+        <div class="fms-step">
+          <div class="fms-path">NADP 1 — Close-In (шум біля аеропорту, затримане прибирання закрилків)</div><br>
+          1) <code>[GS] MAN SPD = V2 + 20 kt</code> → після відриву обери <b><code>FLC</code></b> <i>(TO mode НЕ тримає обрану швидкість!)</i> → AP ≥400'.<br>
+          2) На <b>1,000 ft AAE</b>: перемкни в <b><code>V/S +2,100 fpm</code></b> (продовжуй V2+20).<br>
+          3) На <b>3,000 ft AAE</b>: нормальний набір та прибирання механізації за графіком.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">NADP 2 — Standard (шум далі від аеропорту, раннє прибирання закрилків)</div><br>
+          1) <code>[GS] MAN SPD = VFTO</code> → після відриву <b><code>FLC</code></b> → AP ≥400' → прибирай Slat/Flap за графіком рано.<br>
+          2) На <b>1,500 ft AAE</b>: перемкни в <b><code>V/S +1,500 fpm</code></b> (на VFTO).<br>
+          3) На <b>3,000 ft AAE</b>: перехід у нормальний набір (FMS SPD).
+        </div>
+      </div>
+
+      <!-- SPLR/STAB BIT RESET & FLOATING SPOILER -->
+      <div class="phase">
+        <div class="phase-hdr bg-amber"><span>3. Troubleshooting: SPLRS/STAB BIT &amp; Floating Spoiler</span><span class="tag">OFFICIAL FAQ</span></div>
+        <div class="fms-step">
+          <div class="fms-path">⚠️ Помилка CAS: SPLRS/STAB BIT (якщо зачепив штурвал на запуску!)</div><br>
+          <b>Як скинути без перезапуску польоту:</b><br>
+          1) На <code>[LP] EMS</code> витягни 4 CB: <code>FLT CTL 1 CH A</code>, <code>FLT CTL 1 CH B</code>, <code>FLT CTL 2 CH A</code>, <code>FLT CTL 2 CH B</code>.<br>
+          2) <b>Зачекай 30 сек</b> → увімкни всі 4 CB назад протягом 10 сек.<br>
+          3) <b>НЕ чіпай штурвал і тример ще 3 хвилини</b>, поки тест пройде і CAS зникне.<br>
+          <i>(Або вимкни <code>Realistic SPLR/STAB TEST</code> у <code>[EFB] Settings → Simulation</code>).</i>
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Чому піднятий 1 спойлер на правому крилі під час walkaround?</div><br>
+          <b>Це НЕ баг!</b> Реальна «болячка» Global (мікробульбашка повітря в актуаторі без тиску). Сам опуститься, щойно з'явиться тиск гідравліки. Дій не потрібно.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Не працює світло / звук / планшети в салоні?</div><br>
+          Перевір <code>[OH] CABIN POWER</code> і <code>CABIN OUTLETS</code> — вони живлять оголошення, музику, екрани та шторки.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 4 -->
+    <div class="col">
+      <!-- HIDDEN CLICKSPOTS & EXTERNAL FUEL PANEL -->
+      <div class="phase">
+        <div class="phase-hdr bg-teal"><span>4. Секретні клікспоти, Fuel Panel &amp; Weather/AMM</span><span class="tag">PRO TIPS</span></div>
+        <div class="fms-step">
+          <div class="fms-path">[MP] Секретні симуляторні клікспоти A/T &amp; TOGA (TAWS/SMS Panel)</div><br>
+          Справа на панелі <code>TAWS/SMS</code> біля кнопки <code>FLAPS</code> є 2 гвинти-клікспоти (зручніше ніж ловити кнопки на РУДах!):<br>
+          • <b>Верхній гвинт</b> (поруч з FLAPS) = <b>ARM / DISARM Autothrottle</b>.<br>
+          • <b>Нижній гвинт</b> (під FLAPS) = <b>Activate TOGA Mode</b>.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">[EXT] Зовнішня панель заправки (правий корінь крила) — підводні камені</div><br>
+          • Живиться від <b>APU Battery Direct Bus</b> — <b>ОБОВ'ЯЗКОВО вимикай перемикач в OFF</b> після заправки, інакше висадить батарею APU!<br>
+          • Після ввімкнення чекай ~5с (FMQGC BIT); після <code>START</code> блимає ~10с перед стартом потоку.<br>
+          • <b>PRESEL</b> = бажаний <b>ФІНАЛЬНИЙ</b> залишок (не дельта дозаправки). <code>INHIB</code> = PRESEL менший за поточне паливо або невірний режим. Порядок наповнення: Крила → Кормовий → Центр.
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">[MP] Weather / Terrain Radar &amp; Airport Moving Map (AMM)</div><br>
+          • На MFD <code>OVLY ▼</code> можна вмикати <b>TERRAIN і WX одночасно</b> (погода малюється поверх рельєфу). <b>VWX</b> (вертикальна погода) видно на VSD при масштабі &lt;300 NM.<br>
+          • На PFD HSI (<code>FRMT → HSI FORMAT → WX</code>) дальність радара обмежена <b>10 NM</b> (<code>WX RANGE 10 NM</code> amber).<br>
+          • <b>AMM</b> вмикається сам при зумі <code>6000/3000/2000/1000 ft</code> (мітки руліжок потребують Navigraph; при TCAS alert повертається на 10 NM). <i>EVS ІЧ-камера не моделюється (тільки HUD + SVS).</i>
+        </div>
+      </div>
+
+      <!-- SIMULATOR SETTINGS, FPS & CALIBRATION -->
+      <div class="phase">
+        <div class="phase-hdr bg-slate"><span>5. Налаштування симулятора, FPS, Popouts &amp; Обслуговування</span><span class="tag">[EFB] SETTINGS</span></div>
+        <div class="fms-step">
+          <div class="fms-path">Pop-out дисплеїв &amp; FPS (DU Refresh Rate)</div><br>
+          • <b>Винести будь-який DU на 2-й монітор (інтерактивний!):</b> затисни <span class="fms-btn">Right Alt (AltGr)</span> + <b>ЛКМ</b> у центр дисплея.<br>
+          • <b>Підняти FPS (CPU-limited):</b> <code>[EFB] Settings → Simulation → DU Refresh Rate</code> (<code>&lt;15 Hz</code> / <code>15 Hz</code> дефолт / <code>20–30 Hz</code> / <code>60 Hz</code> — працює миттєво без перезапуску!).
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">Одиниці ваги, Чарти, Руління (NWS) &amp; Калібрування РУДів</div><br>
+          • <b>KG / LBS:</b> <code>[EFB] Settings → EFB</code> (перший список).<br>
+          • <b>Чарти (Navigraph / FAA / LIDO):</b> <code>[EFB] Settings → 3rd Party</code>.<br>
+          • <b>NWS від педалей:</b> <code>Settings → Simulation → RUDDER CTRL TILLER = YES</code> + <code>AUTO TILLER DISCO = YES</code> (відключає тіллер &gt;70% N1 на розбігу!).<br>
+          • <b>РУДи:</b> <code>[EFB] Options → Throttle Calibration</code> (після зміни <code>REV ON AXIS</code> або <code>DZ %</code> обов'язково перекалібруй! Для TCA Airbus: <code>THROTTLE 1/2 AXIS 0–100%</code>).<br>
+          • <b>Не летить по маршруту?</b> Вимкни всі MSFS Assistance (Auto-Rudder/AI Trim/Piloting)!
+        </div>
+        <div class="fms-step">
+          <div class="fms-path">[EFB] Maintenance &amp; Walkaround (Shift+C)</div><br>
+          • <b>Maintenance (вкладка в EFB):</b> Engine Oil (5.75–11.5 qt), Oil Reservoir (6 qt) &amp; APU Oil (5.3 qt), знос шин/гальм, Lavatory Waste/Water, Hard Landing Inspection, Recharge Crew O2.<br>
+          • <b>Pause at TOD:</b> <code>Settings → Simulation</code> (задай дистанцію до TOD → тисни <code>RESUME FLIGHT</code> на EFB).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cm-footer">
+    <span>Global 6000 Official FAQ Supplement • Source: forum.inibuilds.com/forum/959-faqs/ (all 41 topics reviewed)</span>
+    <span>PAGE 4 — SPECIAL OPS &amp; FAQ</span>
+  </div>
+</div>
+
+<script>
+  const items = document.querySelectorAll('.cl-item');
+  const pill = document.getElementById('progPill');
+  function updateProgress() {
+    const done = document.querySelectorAll('.cl-item.done').length;
+    pill.textContent = `${done} / ${items.length}`;
+  }
+  items.forEach((el, idx) => {
+    const key = 'g6000_v3_chk_' + idx;
+    if (localStorage.getItem(key) === '1') el.classList.add('done');
+    el.addEventListener('click', () => {
+      el.classList.toggle('done');
+      localStorage.setItem(key, el.classList.contains('done') ? '1' : '0');
+      updateProgress();
+    });
+  });
+  function resetChecks() {
+    items.forEach((el, idx) => {
+      el.classList.remove('done');
+      localStorage.removeItem('g6000_v3_chk_' + idx);
+    });
+    updateProgress();
+  }
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('g6000_dark', document.body.classList.contains('dark') ? '1' : '0');
+  }
+  if (localStorage.getItem('g6000_dark') === '1') document.body.classList.add('dark');
+  updateProgress();
+</script>
+</body>
+</html>
