@@ -1070,5 +1070,186 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "67af93e134cf96eb9a5b249d",
+        "fullname": "Andy Crown",
+        "avatar": "67af93e134cf96eb9a5b249d1791736723609",
+        "flights": [
+            {
+                "_id": "6b0da4e9d962ff40f1fee282",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "941D",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 163,
+                    "cargo": 18,
+                    "weights": {
+                        "cargo": 1386
+                    }
+                },
+                "depTime": "2026-11-30T16:51:00.000Z",
+                "duration": 80,
+                "arrTime": "2026-11-30T18:11:00.000Z",
+                "depTimeAct": "2026-11-30T16:51:26.469Z",
+                "delay": 5,
+                "takeoffTimeAct": "2026-11-30T16:55:38.468Z",
+                "durationAct": 80,
+                "arrTimeAct": "2026-11-30T18:15:35.323Z",
+                "open": "2026-11-30T16:45:00.595Z",
+                "close": "2026-11-30T18:18:19.927Z",
+                "rating": 9.26,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 459,
+                        "fuel": 3804,
+                        "expenses": 10728,
+                        "penalties": 0,
+                        "revenue": 22587,
+                        "balance": 11859,
+                        "prices": {
+                            "ticketPrice": 123,
+                            "cargoUnitPrice": 141,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 163,
+                            "cargo": 18,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 163
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 3441,
+                        "aircraft": 4900,
+                        "handling": 1172,
+                        "landing": 1215
+                    },
+                    "revenue": {
+                        "tickets": 20049,
+                        "cargo": 2538
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 5.43m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -16,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (202m from threshold before 203m min accepted)",
+                            "penalty": {
+                                "points": -1,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.63,
+                                        "rate": 709
+                                    },
+                                    "weather": {
+                                        "windDir": 101.09,
+                                        "windSpd": 5.04,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.63G (709 ft/min, normal  conditions)<br/>Distance from threshold: 202m (accepted range: 203-815m)<br/>Average centerline deviation: 3.09m<br/>Max centerline deviation: 5.43m",
+                            "penalty": {
+                                "points": -57,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.63,
+                                        "rate": 709
+                                    },
+                                    "weather": {
+                                        "windDir": 101.09,
+                                        "windSpd": 5.04,
+                                        "windX": -3.87
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-11-30T16:31:37.784Z",
+                "updatedAt": "2026-11-30T18:18:20.010Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "actArr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                }
+            }
+        ]
     }
 ]
