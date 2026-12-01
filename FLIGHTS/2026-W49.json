@@ -1527,6 +1527,189 @@
                         "elev": 37
                     }
                 }
+            },
+            {
+                "_id": "6b0eb2d1d962ff40f10d06cc",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "21C",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 169,
+                    "cargo": 2,
+                    "weights": {
+                        "cargo": 166
+                    }
+                },
+                "depTime": "2026-12-01T11:55:00.000Z",
+                "duration": 65,
+                "arrTime": "2026-12-01T13:00:00.000Z",
+                "depTimeAct": "2026-12-01T11:50:35.596Z",
+                "delay": -37,
+                "takeoffTimeAct": "2026-12-01T11:55:03.594Z",
+                "durationAct": 28,
+                "arrTimeAct": "2026-12-01T12:23:24.577Z",
+                "open": "2026-12-01T11:50:25.602Z",
+                "close": "2026-12-01T12:23:50.605Z",
+                "rating": 9.5,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 288,
+                        "fuel": 2001,
+                        "expenses": 7227,
+                        "penalties": 0,
+                        "revenue": 11349,
+                        "balance": 4122,
+                        "prices": {
+                            "ticketPrice": 116,
+                            "cargoUnitPrice": 136,
+                            "costScalars": {
+                                "timeAcceleration": 0.571,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 169,
+                            "cargo": 2,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 169
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 1292,
+                        "aircraft": 3900,
+                        "handling": 1015,
+                        "landing": 1020
+                    },
+                    "revenue": {
+                        "tickets": 11194,
+                        "cargo": 155
+                    },
+                    "violations": [
+                        {
+                            "title": "Great touchdown: 1.39G (312 ft/min, normal  conditions)<br/>Distance from threshold: 653m (accepted range: 174-697m)<br/>Average centerline deviation: 0.97m<br/>Max centerline deviation: 1.86m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 60
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.39,
+                                        "rate": 312
+                                    },
+                                    "weather": {
+                                        "windDir": 99.99,
+                                        "windSpd": 9.11,
+                                        "windX": 9
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on landing: 1025mb instead of 1031mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 60
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.39,
+                                        "rate": 312
+                                    },
+                                    "weather": {
+                                        "windDir": 99.99,
+                                        "windSpd": 9.11,
+                                        "windX": 8.95
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (1.75x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 60
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.39,
+                                        "rate": 312
+                                    },
+                                    "weather": {
+                                        "windDir": 99.99,
+                                        "windSpd": 9.11,
+                                        "windX": 8.95
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-01T11:43:13.507Z",
+                "updatedAt": "2026-12-01T12:23:50.687Z",
+                "dep": {
+                    "icao": "LIEO",
+                    "name": "Olbia Costa Smeralda Airport",
+                    "city": "Olbia (SS)",
+                    "location": {
+                        "lat": 40.898953,
+                        "lon": 9.518457,
+                        "elev": 37
+                    }
+                },
+                "arr": {
+                    "icao": "LIML",
+                    "name": "Milano Linate Airport",
+                    "city": "Segrate (MI)",
+                    "location": {
+                        "lat": 45.445099,
+                        "lon": 9.27674,
+                        "elev": 353
+                    }
+                },
+                "actArr": {
+                    "icao": "LIML",
+                    "name": "Milano Linate Airport",
+                    "city": "Segrate (MI)",
+                    "location": {
+                        "lat": 45.445099,
+                        "lon": 9.27674,
+                        "elev": 353
+                    }
+                }
             }
         ]
     },
