@@ -1100,6 +1100,156 @@
                         "elev": 24
                     }
                 }
+            },
+            {
+                "_id": "6b0e4f49d962ff40f108f923",
+                "aircraft": {
+                    "_id": "6a4fa15e5760ec7cdb627803",
+                    "name": "Boeing 737-800",
+                    "customName": "Dry Lease l BOEING 737-800",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "788",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 144,
+                    "cargo": 25,
+                    "weights": {
+                        "cargo": 2025
+                    }
+                },
+                "depTime": "2026-12-01T05:15:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-12-01T06:15:00.000Z",
+                "depTimeAct": "2026-12-01T05:22:50.081Z",
+                "delay": 6,
+                "takeoffTimeAct": "2026-12-01T05:31:22.084Z",
+                "durationAct": 50,
+                "arrTimeAct": "2026-12-01T06:21:01.127Z",
+                "open": "2026-12-01T05:09:28.831Z",
+                "close": "2026-12-01T06:29:50.168Z",
+                "rating": 9.85,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 295,
+                        "fuel": 2420,
+                        "expenses": 10342,
+                        "penalties": 0,
+                        "revenue": 25947,
+                        "balance": 15605,
+                        "prices": {
+                            "ticketPrice": 114,
+                            "cargoUnitPrice": 135,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 144,
+                            "cargo": 25,
+                            "paxByClass": {
+                                "F": 12,
+                                "C": 18,
+                                "Y": 114
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2765,
+                        "aircraft": 4750,
+                        "handling": 1597,
+                        "landing": 1230
+                    },
+                    "revenue": {
+                        "tickets": 22572,
+                        "cargo": 3375
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 5.27m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -15,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.30G (322 ft/min, normal  conditions)<br/>Distance from threshold: 598m (accepted range: 193-776m)<br/>Average centerline deviation: 3.57m<br/>Max centerline deviation: 5.27m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.3,
+                                        "rate": 322
+                                    },
+                                    "weather": {
+                                        "windDir": 330.11,
+                                        "windSpd": 11.5,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-01T04:38:33.757Z",
+                "updatedAt": "2026-12-01T06:29:50.250Z",
+                "dep": {
+                    "icao": "RKPC",
+                    "name": "Jeju International Airport",
+                    "city": "Jeju City",
+                    "location": {
+                        "lat": 33.512058,
+                        "lon": 126.492548,
+                        "elev": 118
+                    }
+                },
+                "arr": {
+                    "icao": "RKSS",
+                    "name": "Seoul Gimpo International Airport",
+                    "city": "Seoul",
+                    "location": {
+                        "lat": 37.5583,
+                        "lon": 126.791,
+                        "elev": 59
+                    }
+                },
+                "actArr": {
+                    "icao": "RKSS",
+                    "name": "Seoul Gimpo International Airport",
+                    "city": "Seoul",
+                    "location": {
+                        "lat": 37.5583,
+                        "lon": 126.791,
+                        "elev": 59
+                    }
+                }
             }
         ]
     },
