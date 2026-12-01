@@ -2809,5 +2809,190 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "65c4b8e789b94c0b98d281bd",
+        "fullname": "Maryan Rch",
+        "avatar": "65c4b8e789b94c0b98d281bd1707397401669",
+        "flights": [
+            {
+                "_id": "6b0ee4d6d962ff40f1105f0f",
+                "aircraft": {
+                    "_id": "6a5e237a50c8a562fcb2e8d7",
+                    "name": "Airbus A330-300",
+                    "customName": "Dry Lease l A330-300 RR iniBuilds l 375 pax elite",
+                    "icao": "A333"
+                },
+                "type": "pax",
+                "flightNumber": "564S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 375,
+                    "cargo": 61,
+                    "weights": {
+                        "cargo": 5612
+                    }
+                },
+                "depTime": "2026-12-01T15:30:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-12-01T16:30:00.000Z",
+                "depTimeAct": "2026-12-01T15:38:54.375Z",
+                "delay": 0,
+                "takeoffTimeAct": "2026-12-01T15:42:40.267Z",
+                "durationAct": 48,
+                "arrTimeAct": "2026-12-01T16:30:25.522Z",
+                "open": "2026-12-01T15:28:34.763Z",
+                "close": "2026-12-01T16:31:06.655Z",
+                "rating": -0.2,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": true,
+                "result": {
+                    "totals": {
+                        "distance": 251,
+                        "fuel": 4698,
+                        "expenses": 0,
+                        "penalties": 0,
+                        "revenue": 0,
+                        "balance": 0,
+                        "prices": {
+                            "ticketPrice": 113,
+                            "cargoUnitPrice": 135,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 375,
+                            "cargo": 61,
+                            "paxByClass": {
+                                "F": 15,
+                                "C": 40,
+                                "Y": 320
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4249,
+                        "aircraft": 12990,
+                        "handling": 2470,
+                        "landing": 1435
+                    },
+                    "revenue": {
+                        "tickets": 51980,
+                        "cargo": 8235
+                    },
+                    "violations": [
+                        {
+                            "title": "Delayed gear retraction after takeoff more than 30s, actual: 32s)",
+                            "penalty": {
+                                "points": -25,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gear",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Emergency Declared",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "emergency",
+                                "payload": {
+                                    "system": {
+                                        "fps": 42
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Crashed on landing: Landing not on the runway",
+                            "penalty": {
+                                "points": -1000,
+                                "cash": 1000000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 45
+                                    },
+                                    "touchDown": {
+                                        "gForce": 6.86,
+                                        "rate": 3955
+                                    },
+                                    "weather": {
+                                        "windDir": 37.83,
+                                        "windSpd": 3.18,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Stall warning for 3 seconds",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-01T15:16:38.943Z",
+                "updatedAt": "2026-12-01T16:31:06.727Z",
+                "dep": {
+                    "icao": "UKFF",
+                    "city": "Simferopol",
+                    "location": {
+                        "lat": 45.0522,
+                        "lon": 33.975101,
+                        "elev": 639
+                    },
+                    "name": "Simferopol International Airport"
+                },
+                "arr": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                },
+                "actArr": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                }
+            }
+        ]
     }
 ]
