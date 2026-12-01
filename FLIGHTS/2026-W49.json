@@ -1573,6 +1573,176 @@
                         "elev": 362
                     }
                 }
+            },
+            {
+                "_id": "6b0e6598d962ff40f109ac1d",
+                "aircraft": {
+                    "_id": "6980e9459da57b990a02e1bd",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Ukraine Int l 737-MAX8 189 pax iFly l UR-MXA",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "102",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 38,
+                    "weights": {
+                        "cargo": 3458
+                    }
+                },
+                "depTime": "2026-12-01T06:45:00.000Z",
+                "duration": 195,
+                "arrTime": "2026-12-01T10:00:00.000Z",
+                "depTimeAct": "2026-12-01T07:05:51.268Z",
+                "delay": 27,
+                "takeoffTimeAct": "2026-12-01T07:11:27.209Z",
+                "durationAct": 195,
+                "arrTimeAct": "2026-12-01T10:26:51.832Z",
+                "open": "2026-12-01T06:57:44.901Z",
+                "close": "2026-12-01T10:30:06.909Z",
+                "rating": 9.17,
+                "simulator": "msfs",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1312,
+                        "fuel": 7449,
+                        "expenses": 19631,
+                        "penalties": 567,
+                        "revenue": 54330,
+                        "balance": 34132,
+                        "prices": {
+                            "ticketPrice": 238,
+                            "cargoUnitPrice": 246,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 38,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 189
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 8422,
+                        "aircraft": 7275,
+                        "handling": 2569,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 44982,
+                        "cargo": 9348
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 6 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 567
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline takeoff (deviation 12.00m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -83,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 22
+                                    },
+                                    "weather": {
+                                        "windDir": 200,
+                                        "windSpd": 12.15,
+                                        "windX": -9.46
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.27G (213 ft/min, challenging  conditions)<br/>Distance from threshold: 469m (accepted range: 209-838m)<br/>Average centerline deviation: 2.60m<br/>Max centerline deviation: 3.99m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 20
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.27,
+                                        "rate": 213
+                                    },
+                                    "weather": {
+                                        "windDir": 241.39,
+                                        "windSpd": 4.45,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-01T06:13:44.401Z",
+                "updatedAt": "2026-12-01T10:30:07.000Z",
+                "dep": {
+                    "icao": "EGKK",
+                    "name": "London Gatwick Airport",
+                    "city": "London",
+                    "location": {
+                        "lat": 51.148744,
+                        "lon": -0.185739,
+                        "elev": 202
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
