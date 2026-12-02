@@ -4396,5 +4396,162 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "6957b3673dc76275ba7e053e",
+        "fullname": "Kazuar Avia",
+        "avatar": "6957b3673dc76275ba7e053e1777215050804",
+        "flights": [
+            {
+                "_id": "6b1052d35516042e4882eb05",
+                "aircraft": {
+                    "_id": "6aa800e9ef75cc333072a8c2",
+                    "name": "Embraer ERJ-145 LR",
+                    "customName": "E145 ",
+                    "icao": "E145"
+                },
+                "type": "pax",
+                "flightNumber": "336",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 44,
+                    "cargo": 4,
+                    "weights": {
+                        "cargo": 528
+                    }
+                },
+                "depTime": "2026-12-02T17:40:00.000Z",
+                "duration": 30,
+                "arrTime": "2026-12-02T18:10:00.000Z",
+                "depTimeAct": "2026-12-02T19:34:58.179Z",
+                "delay": 114,
+                "takeoffTimeAct": "2026-12-02T19:44:10.182Z",
+                "durationAct": 19,
+                "arrTimeAct": "2026-12-02T20:03:35.187Z",
+                "open": "2026-12-02T17:18:35.862Z",
+                "close": "2026-12-02T20:08:55.310Z",
+                "rating": 10,
+                "simulator": "xp",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 73,
+                        "fuel": 421,
+                        "expenses": 2184,
+                        "penalties": 2200,
+                        "revenue": 2012,
+                        "balance": -2372,
+                        "prices": {
+                            "ticketPrice": 42,
+                            "cargoUnitPrice": 41,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 44,
+                            "cargo": 4,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 44
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 476,
+                        "aircraft": 1225,
+                        "handling": 240,
+                        "landing": 243
+                    },
+                    "revenue": {
+                        "tickets": 1848,
+                        "cargo": 164
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 100 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 2200
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.25G (126 ft/min, challenging  conditions)<br/>Distance from threshold: 361m (accepted range: 175-704m)<br/>Average centerline deviation: 3.27m<br/>Max centerline deviation: 5.34m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.25,
+                                        "rate": 126
+                                    },
+                                    "weather": {
+                                        "windDir": 26.75,
+                                        "windSpd": 4.2,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-02T17:18:11.276Z",
+                "updatedAt": "2026-12-02T20:08:55.434Z",
+                "dep": {
+                    "icao": "UKDD",
+                    "name": "Dnipro International Airport",
+                    "city": "Dnipro",
+                    "location": {
+                        "lat": 48.357201,
+                        "lon": 35.100601,
+                        "elev": 481
+                    }
+                },
+                "arr": {
+                    "icao": "UKDE",
+                    "name": "Zaporizhzhia International Airport",
+                    "city": "Zaporizhia",
+                    "location": {
+                        "lat": 47.866962,
+                        "lon": 35.314723,
+                        "elev": 373
+                    }
+                },
+                "actArr": {
+                    "icao": "UKDE",
+                    "name": "Zaporizhzhia International Airport",
+                    "city": "Zaporizhia",
+                    "location": {
+                        "lat": 47.866962,
+                        "lon": 35.314723,
+                        "elev": 373
+                    }
+                }
+            }
+        ]
     }
 ]
