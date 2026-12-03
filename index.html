@@ -10076,6 +10076,16 @@ function getAirportCoords(icao) {
   return null;
 }
 
+// Match VATSIM Radar's pressure-altitude display; keep raw track altitudes unchanged.
+function hasVatsimQnh(qnh) {
+  return Number.isFinite(qnh) && qnh > 0;
+}
+
+function getVatsimDisplayAltitude(altitude, qnh) {
+  if (!Number.isFinite(altitude) || altitude < 9500 || !hasVatsimQnh(qnh)) return altitude;
+  return Math.round(altitude - (qnh - 1013.25) * 29.53);
+}
+
 function formatFlightAltitude(value) {
   const altitude = Number(value);
   if (!Number.isFinite(altitude)) return "N/A";
@@ -11414,7 +11424,7 @@ function newestUkraineTrackPoint(points, live, receivedAt, source) {
   return null;
 }
 
-function syncUkraineTrackMarker(marker, point) {
+function syncUkraineTrackMarker(marker, point, source) {
   if (!marker || !point) return;
   const popup = marker.getPopup();
   const autoPan = popup?.options.autoPan;
@@ -11427,7 +11437,12 @@ function syncUkraineTrackMarker(marker, point) {
     }
     if (popup && typeof popup.getContent() === "string") {
       let content = popup.getContent();
-      if (Number.isFinite(point.alt)) content = content.replace(/ALT [^<]+/, "ALT " + formatFlightAltitude(point.alt));
+      // Older history points lack QNH. Do not replace corrected live altitude with raw high-altitude data.
+      if (source === "vatsim" && Number.isFinite(point.alt) &&
+          (point.alt < 9500 || hasVatsimQnh(point.qnh_mb))) {
+        const altitude = getVatsimDisplayAltitude(point.alt, point.qnh_mb);
+        content = content.replace(/ALT [^<]+/, "ALT " + formatFlightAltitude(altitude));
+      }
       if (Number.isFinite(point.heading)) content = content.replace(/HDG [^<]+/, "HDG " + formatFlightHeading(point.heading));
       if (content !== popup.getContent()) popup.setContent(content);
     }
@@ -11446,7 +11461,7 @@ function showUkraineActiveFlightRoute(depCoords, depIcao, aircraftCoords, arrCoo
   function paint(points) {
     const newer = newestUkraineTrackPoint(points, aircraftCoords,
       window.ukraineMapFlightReceivedAt?.[trackId?.source], trackId?.source);
-    if (newer) syncUkraineTrackMarker(marker, newer);
+    if (newer) syncUkraineTrackMarker(marker, newer, trackId?.source);
     const live = marker?.getLatLng();
     const currentCoords = live ? [live.lat, live.lng] : aircraftCoords;
     routeLayer.clearLayers();
@@ -11640,7 +11655,7 @@ if (isMilitaryCallsign(callsign)) {
       aircraftCode ||
       "Unknown";
     const logoPath = getVatsimLogoPath(callsign, dep, arr);
-    const altitudeText = formatFlightAltitude(pilot?.altitude);
+    const altitudeText = formatFlightAltitude(getVatsimDisplayAltitude(pilot?.altitude, pilot?.qnh_mb));
     const headingText = formatFlightHeading(heading);
     const airlineShort = trimInfoText(airlineName, 16);
     const aircraftShort = trimInfoText(aircraftType, 16);
