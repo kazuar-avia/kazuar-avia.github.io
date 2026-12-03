@@ -4592,6 +4592,233 @@
                     }
                 },
                 "actArr": null
+            },
+            {
+                "_id": "6b116dc2d962ff40f1340969",
+                "aircraft": {
+                    "_id": "695a7a463dc76275bad385fd",
+                    "name": "Boeing 737-800",
+                    "customName": "Bees l 737-800 based in UKKK UKLL UKOH l UR-UBA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "236Z",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 83,
+                    "cargo": 20,
+                    "weights": {
+                        "cargo": 2260
+                    }
+                },
+                "depTime": "2026-12-03T13:40:00.000Z",
+                "duration": 115,
+                "arrTime": "2026-12-03T15:35:00.000Z",
+                "depTimeAct": "2026-12-03T13:47:18.752Z",
+                "delay": -19,
+                "takeoffTimeAct": "2026-12-03T13:50:49.955Z",
+                "durationAct": 85,
+                "arrTimeAct": "2026-12-03T15:15:34.829Z",
+                "open": "2026-12-03T13:28:44.473Z",
+                "close": "2026-12-03T15:16:27.870Z",
+                "rating": 7.94,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 822,
+                        "fuel": 5169,
+                        "expenses": 10312,
+                        "penalties": 8221,
+                        "revenue": 10670,
+                        "balance": -7863,
+                        "prices": {
+                            "ticketPrice": 139,
+                            "cargoUnitPrice": 154,
+                            "costScalars": {
+                                "timeAcceleration": 0.73,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 83,
+                            "cargo": 20,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 83
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4266,
+                        "aircraft": 4752,
+                        "handling": 457,
+                        "landing": 837
+                    },
+                    "revenue": {
+                        "tickets": 8422,
+                        "cargo": 2248
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1013mb instead of 948mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "weather": {
+                                        "windDir": 270,
+                                        "windSpd": 2.51,
+                                        "windX": -2.13
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "MLW exceeded: 1364kg above maximum landing weight of 66361kg",
+                            "penalty": {
+                                "points": -123,
+                                "cash": 8221
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.09,
+                                        "rate": 130
+                                    },
+                                    "weather": {
+                                        "windDir": 269.98,
+                                        "windSpd": 2.05,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (852m from threshold beyond 758m max accepted)",
+                            "penalty": {
+                                "points": -33,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.09,
+                                        "rate": 130
+                                    },
+                                    "weather": {
+                                        "windDir": 269.98,
+                                        "windSpd": 2.05,
+                                        "windX": 1.49
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.09G (130 ft/min, normal  conditions)<br/>Distance from threshold: 852m (accepted range: 189-758m)<br/>Average centerline deviation: 1.71m<br/>Max centerline deviation: 3.25m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.09,
+                                        "rate": 130
+                                    },
+                                    "weather": {
+                                        "windDir": 269.98,
+                                        "windSpd": 2.05,
+                                        "windX": 1.49
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (1.37x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.09,
+                                        "rate": 130
+                                    },
+                                    "weather": {
+                                        "windDir": 269.98,
+                                        "windSpd": 2.05,
+                                        "windX": 1.49
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-03T13:25:22.714Z",
+                "updatedAt": "2026-12-03T15:16:27.954Z",
+                "dep": {
+                    "icao": "UKOH",
+                    "name": "Kherson International Airport",
+                    "city": "Kherson",
+                    "location": {
+                        "lat": 46.6758,
+                        "lon": 32.506401,
+                        "elev": 148
+                    }
+                },
+                "arr": {
+                    "icao": "UGTB",
+                    "name": "Tbilisi International Airport",
+                    "city": "Tbilisi",
+                    "location": {
+                        "lat": 41.669201,
+                        "lon": 44.9547,
+                        "elev": 1624
+                    }
+                },
+                "actArr": {
+                    "icao": "UGTB",
+                    "name": "Tbilisi International Airport",
+                    "city": "Tbilisi",
+                    "location": {
+                        "lat": 41.669201,
+                        "lon": 44.9547,
+                        "elev": 1624
+                    }
+                }
             }
         ]
     },
