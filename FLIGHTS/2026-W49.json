@@ -7788,6 +7788,165 @@
                     },
                     "name": "Donetsk Sergei Prokofiev International Airport"
                 }
+            },
+            {
+                "_id": "6b12ed04d962ff40f14d0d1e",
+                "aircraft": {
+                    "_id": "6a5e237a50c8a562fcb2e8d7",
+                    "name": "Airbus A330-300",
+                    "customName": "Dry Lease l A330-300 RR iniBuilds l 375 pax elite",
+                    "icao": "A333"
+                },
+                "type": "pax",
+                "flightNumber": "80X",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 375,
+                    "cargo": 50,
+                    "weights": {
+                        "cargo": 3350
+                    }
+                },
+                "depTime": "2026-12-04T16:55:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-12-04T17:55:00.000Z",
+                "depTimeAct": "2026-12-04T17:02:06.610Z",
+                "delay": 2,
+                "takeoffTimeAct": "2026-12-04T17:09:38.621Z",
+                "durationAct": 47,
+                "arrTimeAct": "2026-12-04T17:56:46.808Z",
+                "open": "2026-12-04T16:58:55.359Z",
+                "close": "2026-12-04T18:04:29.358Z",
+                "rating": 9.81,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 246,
+                        "fuel": 4657,
+                        "expenses": 21033,
+                        "penalties": 0,
+                        "revenue": 58730,
+                        "balance": 37697,
+                        "prices": {
+                            "ticketPrice": 113,
+                            "cargoUnitPrice": 135,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 375,
+                            "cargo": 50,
+                            "paxByClass": {
+                                "F": 15,
+                                "C": 40,
+                                "Y": 320
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4212,
+                        "aircraft": 12935,
+                        "handling": 2451,
+                        "landing": 1435
+                    },
+                    "revenue": {
+                        "tickets": 51980,
+                        "cargo": 6750
+                    },
+                    "violations": [
+                        {
+                            "title": "Short landing (183m from threshold before 209m min accepted)",
+                            "penalty": {
+                                "points": -19,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.33,
+                                        "rate": 670
+                                    },
+                                    "weather": {
+                                        "windDir": 31.23,
+                                        "windSpd": 5.05,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.33G (670 ft/min, challenging  conditions)<br/>Distance from threshold: 183m (accepted range: 209-838m)<br/>Average centerline deviation: 1.18m<br/>Max centerline deviation: 2.14m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.33,
+                                        "rate": 670
+                                    },
+                                    "weather": {
+                                        "windDir": 31.23,
+                                        "windSpd": 5.05,
+                                        "windX": -4.28
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-04T16:40:36.692Z",
+                "updatedAt": "2026-12-04T18:04:29.437Z",
+                "dep": {
+                    "icao": "UKFF",
+                    "city": "Simferopol",
+                    "location": {
+                        "lat": 45.0522,
+                        "lon": 33.975101,
+                        "elev": 639
+                    },
+                    "name": "Simferopol International Airport"
+                },
+                "arr": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                },
+                "actArr": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                }
             }
         ]
     },
