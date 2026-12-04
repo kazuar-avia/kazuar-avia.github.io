@@ -6280,6 +6280,193 @@
                         "elev": 1624
                     }
                 }
+            },
+            {
+                "_id": "6b129e94d962ff40f146ed90",
+                "aircraft": {
+                    "_id": "6980e9459da57b990a02e1bd",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Ukraine Int l 737-MAX8 189 pax iFly l UR-MXA",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "31W",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 3,
+                    "weights": {
+                        "cargo": 369
+                    }
+                },
+                "depTime": "2026-12-04T11:30:00.000Z",
+                "duration": 215,
+                "arrTime": "2026-12-04T15:05:00.000Z",
+                "depTimeAct": "2026-12-04T11:34:44.144Z",
+                "delay": -11,
+                "takeoffTimeAct": "2026-12-04T11:39:07.140Z",
+                "durationAct": 194,
+                "arrTimeAct": "2026-12-04T14:53:36.652Z",
+                "open": "2026-12-04T11:15:08.418Z",
+                "close": "2026-12-04T14:57:55.875Z",
+                "rating": 9.41,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1354,
+                        "fuel": 7372,
+                        "expenses": 21112,
+                        "penalties": 0,
+                        "revenue": 38610,
+                        "balance": 17498,
+                        "prices": {
+                            "ticketPrice": 201,
+                            "cargoUnitPrice": 207,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 3,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 189
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 8335,
+                        "aircraft": 7900,
+                        "handling": 3596,
+                        "landing": 1281
+                    },
+                    "revenue": {
+                        "tickets": 37989,
+                        "cargo": 621
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 7.37m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -48,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 20
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.37G (285 ft/min, normal  conditions)<br/>Distance from threshold: 281m (accepted range: 197-790m)<br/>Average centerline deviation: 3.55m<br/>Max centerline deviation: 7.37m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.37,
+                                        "rate": 285
+                                    },
+                                    "weather": {
+                                        "windDir": 294.61,
+                                        "windSpd": 8.55,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No NAV lights for 73s when required",
+                            "penalty": {
+                                "points": -11,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 7030 kg is lower than estimated minimum 7372 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.37,
+                                        "rate": 285
+                                    },
+                                    "weather": {
+                                        "windDir": 294.61,
+                                        "windSpd": 8.55,
+                                        "windX": -2.88
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-04T11:05:56.964Z",
+                "updatedAt": "2026-12-04T14:57:55.957Z",
+                "dep": {
+                    "icao": "LEMD",
+                    "name": "Adolfo Suárez Madrid–Barajas Airport",
+                    "city": "Madrid",
+                    "location": {
+                        "lat": 40.493407,
+                        "lon": -3.572249,
+                        "elev": 1998
+                    }
+                },
+                "arr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                }
             }
         ]
     },
