@@ -5706,6 +5706,165 @@
                         "elev": 20
                     }
                 }
+            },
+            {
+                "_id": "6b13a750d962ff40f159543d",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "139",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 27,
+                    "weights": {
+                        "cargo": 3078
+                    }
+                },
+                "depTime": "2026-12-05T06:15:00.000Z",
+                "duration": 155,
+                "arrTime": "2026-12-05T08:50:00.000Z",
+                "depTimeAct": "2026-12-05T06:17:29.753Z",
+                "delay": -21,
+                "takeoffTimeAct": "2026-12-05T06:24:04.743Z",
+                "durationAct": 125,
+                "arrTimeAct": "2026-12-05T08:29:09.154Z",
+                "open": "2026-12-05T06:00:43.056Z",
+                "close": "2026-12-05T09:17:53.116Z",
+                "rating": 0,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 905,
+                        "fuel": 6122,
+                        "expenses": 14868,
+                        "penalties": 1000000,
+                        "revenue": 40950,
+                        "balance": -973918,
+                        "prices": {
+                            "ticketPrice": 196,
+                            "cargoUnitPrice": 210,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 27,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 180
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6994,
+                        "aircraft": 5525,
+                        "handling": 984,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 35280,
+                        "cargo": 5670
+                    },
+                    "violations": [
+                        {
+                            "title": "Crashed on landing: Landing not on the runway",
+                            "penalty": {
+                                "points": -1000,
+                                "cash": 1000000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.65,
+                                        "rate": 1359
+                                    },
+                                    "weather": {
+                                        "windDir": 10.41,
+                                        "windSpd": 6.85,
+                                        "windX": 6
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on landing: 1013mb instead of 1030.96mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.65,
+                                        "rate": 1359
+                                    },
+                                    "weather": {
+                                        "windDir": 10.41,
+                                        "windSpd": 6.85,
+                                        "windX": 6
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-05T05:55:28.812Z",
+                "updatedAt": "2026-12-05T09:17:53.532Z",
+                "dep": {
+                    "icao": "LTBS",
+                    "name": "Dalaman International Airport",
+                    "city": "Dalaman",
+                    "location": {
+                        "lat": 36.7131,
+                        "lon": 28.7925,
+                        "elev": 20
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "LTBS",
+                    "name": "Dalaman International Airport",
+                    "city": "Dalaman",
+                    "location": {
+                        "lat": 36.7131,
+                        "lon": 28.7925,
+                        "elev": 20
+                    }
+                }
             }
         ]
     },
