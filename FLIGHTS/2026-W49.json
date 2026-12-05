@@ -10114,6 +10114,185 @@
                     },
                     "name": "Simferopol International Airport"
                 }
+            },
+            {
+                "_id": "6b1444a1d962ff40f167c60a",
+                "aircraft": {
+                    "_id": "6afa30efd962ff40f1c2268f",
+                    "name": "Antonov An-28",
+                    "customName": "An-28 pax",
+                    "icao": "AN28"
+                },
+                "type": "pax",
+                "flightNumber": "68S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 15,
+                    "cargo": 2,
+                    "weights": {
+                        "cargo": 254
+                    }
+                },
+                "depTime": "2026-12-05T17:20:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-12-05T18:20:00.000Z",
+                "depTimeAct": "2026-12-05T17:16:32.968Z",
+                "delay": -4,
+                "takeoffTimeAct": "2026-12-05T17:19:00.930Z",
+                "durationAct": 57,
+                "arrTimeAct": "2026-12-05T18:15:57.903Z",
+                "open": "2026-12-05T17:09:39.001Z",
+                "close": "2026-12-05T18:19:30.848Z",
+                "rating": 9.5,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 168,
+                        "fuel": 300,
+                        "expenses": 2156,
+                        "penalties": 0,
+                        "revenue": 1403,
+                        "balance": -753,
+                        "prices": {
+                            "ticketPrice": 81,
+                            "cargoUnitPrice": 94,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 15,
+                            "cargo": 2,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 15
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 340,
+                        "aircraft": 1525,
+                        "handling": 121,
+                        "landing": 170
+                    },
+                    "revenue": {
+                        "tickets": 1215,
+                        "cargo": 188
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1013mb instead of 1037mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 44
+                                    },
+                                    "weather": {
+                                        "windDir": 210,
+                                        "windSpd": 3.02,
+                                        "windX": -2.24
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.41G (240 ft/min, challenging  conditions)<br/>Distance from threshold: 286m (accepted range: 159-638m)<br/>Average centerline deviation: 1.70m<br/>Max centerline deviation: 2.84m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 38
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.41,
+                                        "rate": 240
+                                    },
+                                    "weather": {
+                                        "windDir": 360,
+                                        "windSpd": 1.41,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 271 kg is lower than estimated minimum 300 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 38
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.41,
+                                        "rate": 240
+                                    },
+                                    "weather": {
+                                        "windDir": 360,
+                                        "windSpd": 1.41,
+                                        "windX": 1.36
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-05T17:06:41.698Z",
+                "updatedAt": "2026-12-05T18:19:30.931Z",
+                "dep": {
+                    "icao": "EPKK",
+                    "name": "Kraków John Paul II International Airport",
+                    "city": "Balice",
+                    "location": {
+                        "lat": 50.077702,
+                        "lon": 19.7848,
+                        "elev": 791
+                    }
+                },
+                "arr": {
+                    "icao": "UKLU",
+                    "name": "Uzhhorod International Airport",
+                    "city": "Uzhhorod",
+                    "location": {
+                        "lat": 48.6343,
+                        "lon": 22.263399,
+                        "elev": 383
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLU",
+                    "name": "Uzhhorod International Airport",
+                    "city": "Uzhhorod",
+                    "location": {
+                        "lat": 48.6343,
+                        "lon": 22.263399,
+                        "elev": 383
+                    }
+                }
             }
         ]
     },
