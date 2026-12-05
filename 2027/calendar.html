@@ -62,9 +62,9 @@ main>section{min-height:0}
 
 /* ---------- права частина: гортання ---------- */
 .right{position:relative;background:var(--dark);color:#fff;display:flex;flex-direction:column;min-width:0;min-height:0}
-.rhead{flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:10px 22px 4px;gap:10px}
-.rhead h2{font-size:22px}
-.rhead .info{font-size:13px;opacity:.75;text-align:right}
+.rhead{position:relative;flex:none;display:flex;align-items:center;justify-content:center;padding:12px 22px 4px;min-height:44px}
+.rhead h2{font-size:22px;text-align:center}
+.rhead .info{position:absolute;right:22px;top:10px;font-size:13px;opacity:.75;text-align:right}
 .stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:46px 66px;touch-action:pan-y;overflow:hidden}
 .frame-wrap{position:relative;display:flex;align-items:center;justify-content:center}
 /* кадр картинки з накладкою (пропорція √2, розмір рахує fitFrames) */
@@ -408,9 +408,9 @@ function renderHeadStatus(){
   const box = $('headStatus');
   if (!box) return;
   if (isDefaultCal()) {
-    box.innerHTML = '<span style="opacity:.92">Нижче вибрані переможці голосування</span>';
+    box.innerHTML = '<span style="opacity:.92">Нижче вибрані переможці голосування на діскорд сервері <a href="https://discord.gg/7tSkgz2BUv" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:underline">Kazuar Avia Club</a></span>';
   } else {
-    box.innerHTML = '<button class="btn light" id="btnResetWinners" title="Скинути всі зміни та повернути переможців голосування">↺ Показати переможців голосування</button>';
+    box.innerHTML = '<button class="btn light" id="btnResetWinners" title="Скинути всі зміни та повернути переможців голосування">↺ Скинути мій вибір і показати переможців голосування</button>';
     $('btnResetWinners').onclick = resetToWinners;
   }
 }
