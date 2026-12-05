@@ -185,7 +185,8 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
 <body>
 
 <header>
-  <h1>✈ Створи і скачай свій авіасіммерський календар на 2027! ✈</h1>
+  <h1>✈ Створи і скачай свій авіасіммерський календар на 2027!</h1>
+  <div id="headStatus" style="display:flex;align-items:center;gap:10px;font-size:13px"></div>
   <span class="sp"></span>
 </header>
 
@@ -378,6 +379,42 @@ function build(files){
 function cur(){ return data[m][o]; }
 function chosenItem(mm){ return data[mm].find(x => x.file === chosen[mm]); }
 
+function isDefaultCal(){
+  for (let i = 1; i <= 13; i++) {
+    if (!data[i] || !data[i].length) continue;
+    const defFile = data[i][0].file;
+    if (chosen[i] !== defFile) return false;
+    if (ovl[ovKey(i, defFile)]) return false;
+  }
+  return true;
+}
+
+function resetToWinners(){
+  chosen = {};
+  ovl = {};
+  for (const k in dirtyOvl) delete dirtyOvl[k];
+  for (let i = 1; i <= 13; i++) {
+    if (data[i] && data[i].length) chosen[i] = data[i][0].file;
+  }
+  localStorage.setItem(KEY, JSON.stringify(chosen));
+  localStorage.removeItem(KEY + '_ovl');
+  const idx = data[m] ? data[m].findIndex(x => x.file === chosen[m]) : 0;
+  o = idx > -1 ? idx : 0;
+  toast('Повернуто переможців голосування ✓');
+  render();
+}
+
+function renderHeadStatus(){
+  const box = $('headStatus');
+  if (!box) return;
+  if (isDefaultCal()) {
+    box.innerHTML = '<span style="opacity:.92">Нижче вибрані переможці голосування</span>';
+  } else {
+    box.innerHTML = '<button class="btn light" id="btnResetWinners" title="Скинути всі зміни та повернути переможців голосування">↺ Показати переможців голосування</button>';
+    $('btnResetWinners').onclick = resetToWinners;
+  }
+}
+
 function render(dir){
   pv = m;
   const list = data[m], it = list[o];
@@ -427,7 +464,7 @@ function render(dir){
   const dl = $('btnDlOne');
   if (it) { dl.href = it.url; dl.setAttribute('download', it.file); dl.classList.remove('off'); }
   else { dl.removeAttribute('href'); dl.classList.add('off'); }
-  renderCal(); renderMonths();
+renderCal(); renderMonths(); renderHeadStatus();
   const pos = ORDER.indexOf(m);
   $('nL').disabled = $('nR').disabled = list.length < 2;
   $('nU').disabled = pos <= 0; $('nD').disabled = pos >= ORDER.length - 1;
