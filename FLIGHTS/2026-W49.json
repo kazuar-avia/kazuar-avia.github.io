@@ -6420,6 +6420,165 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b14518bd962ff40f1692f72",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "173",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 184,
+                    "cargo": 24,
+                    "weights": {
+                        "cargo": 2784
+                    }
+                },
+                "depTime": "2026-12-05T18:20:00.000Z",
+                "duration": 175,
+                "arrTime": "2026-12-05T21:15:00.000Z",
+                "depTimeAct": "2026-12-05T18:24:23.553Z",
+                "delay": -7,
+                "takeoffTimeAct": "2026-12-05T18:29:37.748Z",
+                "durationAct": 158,
+                "arrTimeAct": "2026-12-05T21:07:50.672Z",
+                "open": "2026-12-05T18:13:08.696Z",
+                "close": "2026-12-05T21:08:37.016Z",
+                "rating": 8.13,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 998,
+                        "fuel": 6791,
+                        "expenses": 14526,
+                        "penalties": 8500,
+                        "revenue": 43760,
+                        "balance": 20734,
+                        "prices": {
+                            "ticketPrice": 209,
+                            "cargoUnitPrice": 221,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 184,
+                            "cargo": 24,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 184
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6142,
+                        "aircraft": 6325,
+                        "handling": 1330,
+                        "landing": 729
+                    },
+                    "revenue": {
+                        "tickets": 38456,
+                        "cargo": 5304
+                    },
+                    "violations": [
+                        {
+                            "title": "Short landing (158m from threshold before 182m min accepted)",
+                            "penalty": {
+                                "points": -20,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.17,
+                                        "rate": 706
+                                    },
+                                    "weather": {
+                                        "windDir": 310,
+                                        "windSpd": 18.99,
+                                        "windX": 10
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Hard touchdown: 2.17G (706 ft/min, challenging  conditions)<br/>Distance from threshold: 158m (accepted range: 182-729m)<br/>Average centerline deviation: 3.27m<br/>Max centerline deviation: 5.84m",
+                            "penalty": {
+                                "points": -167,
+                                "cash": 8500
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.17,
+                                        "rate": 706
+                                    },
+                                    "weather": {
+                                        "windDir": 310,
+                                        "windSpd": 18.99,
+                                        "windX": 11.08
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-05T18:01:47.334Z",
+                "updatedAt": "2026-12-05T21:08:37.131Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "LGIR",
+                    "name": "Heraklion International Nikos Kazantzakis Airport",
+                    "city": "Heraklion",
+                    "location": {
+                        "lat": 35.339699,
+                        "lon": 25.1803,
+                        "elev": 115
+                    }
+                },
+                "actArr": {
+                    "icao": "LGIR",
+                    "name": "Heraklion International Nikos Kazantzakis Airport",
+                    "city": "Heraklion",
+                    "location": {
+                        "lat": 35.339699,
+                        "lon": 25.1803,
+                        "elev": 115
+                    }
+                }
             }
         ]
     },
