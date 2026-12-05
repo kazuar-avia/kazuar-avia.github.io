@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Календар 2027 — Kazuar Avia</title>
-<script src="manifest.js" onerror="void 0"></script>
+<script>
+  const _v = Date.now();
+  document.write('<script src="manifest.js?v=' + _v + '"><\/script>');
+  document.write('<script src="authors.js?v=' + _v + '"><\/script>');
+</script>
 <style>
 :root{
   --brand:#0F758A; --brand-d:#0a5566; --ink:#16232a; --muted:#6b7b83;
@@ -181,7 +185,7 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
 <body>
 
 <header>
-  <h1>✈ Kazuar Avia · Створи і скачай свій авіасіммерський календар на 2027!</h1>
+  <h1>✈ Створи і скачай свій авіасіммерський календар на 2027! ✈</h1>
   <span class="sp"></span>
 </header>
 
@@ -235,8 +239,8 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
     <footer class="months" id="months"></footer>
     <div class="bottombar">
       <div class="cnt" id="cnt"></div>
-      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>13 сторінок, щоб надрукувати самому</small></button>
-      <button class="big-btn or" id="btnOrder">🛒 Замовити<small>друкований календар з доставкою (Україна або ЄС)</small></button>
+      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>14 сторінок, щоб надрукувати самому</small></button>
+      <button class="big-btn or" id="btnOrder">🛒 Замовити (ПОКИ НЕ ПРАЦЮЄ)<small>друкований календар з доставкою (Україна або ЄС)</small></button>
     </div>
   </section>
 </main>
@@ -258,13 +262,34 @@ const CFG = {
   bmc:      'https://www.buymeacoffee.com/XXXXXXXX',   // сторінка buymeacoffee — ЗАГЛУШКА
   bmcStep: 5                                   // донат кратний 5 $
 };
-const MONTHS = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень','Титульна сторінка'];
-const SHORT  = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру','Титул'];
+
+const MONTHS = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень','Титульна сторінка','Автори'];
+const MONTHS_EN = ['January','February','March','April','May','June','July','August','September','October','November','December','Cover'];
+const SHORT  = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру','Титул','Автори'];
 const RX = /^(\d{1,2})_(\d{1,2})(?:_(.+))?\.(jpe?g|png|webp)$/i;
 const KEY = 'kazuar_cal_' + CFG.year;
 
+/* ================= парсинг авторів з authors.js ================= */
+const AUTHORS_MAP = {};
+let TEXT_BELOW = '', TEXT_BOTTOM = '';
+(function parseAuthors(){
+  const raw = window.CAL_AUTHORS_RAW || '';
+  raw.split(/\r?\n/).forEach(line => {
+    line = line.trim();
+    if (!line) return;
+    let m1 = line.match(/^(\d{2}_\d{2})\s+(.+)$/);
+    if (m1) { AUTHORS_MAP[m1[1]] = m1[2].trim(); return; }
+    let m2 = line.match(/^TEXT_BELOW:\s*"(.*)"$/);
+    if (m2) { TEXT_BELOW = m2[1]; return; }
+    let m3 = line.match(/^TEXT_BOTTOM:\s*"(.*)"$/);
+    if (m3) { TEXT_BOTTOM = m3[1]; return; }
+  });
+})();
+
 /* ================= стан ================= */
 const ORDER = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const CAL_PAGES = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14];
+
 let data = {};                    // {1:[{file,url,opt,place}],...,13:[...]}
 let m = 13, o = 0, pv = 13;               // поточний розділ (починаємо з титулки) і індекс варіанта
 let chosen = JSON.parse(localStorage.getItem(KEY) || '{}');   // {місяць: ім'я файлу}
@@ -410,20 +435,33 @@ function render(dir){
   $('nD').textContent = pos < ORDER.length - 1 ? `▼  ${MONTHS[ORDER[pos+1]-1]}` : '▼';
 }
 
+
 function renderCal(){
+  const img = $('calImg'), tag = $('calTag');
+  const ppos = CAL_PAGES.indexOf(pv);
+  $('cLabel').innerHTML = `<b>${SHORT[pv-1]}</b>${ppos + 1} / ${CAL_PAGES.length}`;
+  $('cU').disabled = ppos <= 0;
+  $('cD').disabled = ppos >= CAL_PAGES.length - 1;
+
+  if (pv === 14) {
+    img.style.display = '';
+    img.src = getAuthorsPreviewUrl();
+    setOv('calOv', 0);
+    $('calBlank').style.display = 'none';
+    tag.className = 'tag ok';
+    tag.style.display = '';
+    tag.textContent = 'автоматично';
+    return;
+  }
+
   // сторінка календаря pv: вибрана картинка; якщо це поточний місяць без вибору — те, що на екрані (з позначкою)
   const sel = chosenItem(pv), shown = sel || (pv === m ? cur() : null);
-  const img = $('calImg');
   if (shown) { img.style.display = ''; img.src = shown.url; setOv('calOv', pv, shown.file); }
   else { img.style.display = 'none'; setOv('calOv', 0); }
   $('calBlank').style.display = shown ? 'none' : 'flex';
-  const tag = $('calTag');
   tag.className = 'tag' + (sel ? ' ok' : '');
   tag.style.display = '';
   tag.textContent = sel ? '✓ вибрано' : shown ? 'попередній перегляд' : 'не вибрано';
-  const ppos = ORDER.indexOf(pv);
-  $('cLabel').innerHTML = `<b>${pv === 13 ? 'Титул' : SHORT[pv-1]}</b>${ppos + 1} / 13`;
-  $('cU').disabled = ppos <= 0; $('cD').disabled = ppos >= ORDER.length - 1;
 }
 function flipCal(s){
   const pic = document.querySelector('#cal .pic');
@@ -431,24 +469,40 @@ function flipCal(s){
   pic.animate([{transform:`perspective(900px) rotateX(${s>0?-75:75}deg)`,opacity:.15},{transform:'none',opacity:1}],{duration:380,easing:'ease-out'});
 }
 function nextPage(s){
-  const ppos = ORDER.indexOf(pv) + s; if (ppos < 0 || ppos >= ORDER.length) return;
-  const nm = ORDER[ppos], idx = data[nm].findIndex(x => x.file === chosen[nm]);
+  const ppos = CAL_PAGES.indexOf(pv) + s; if (ppos < 0 || ppos >= CAL_PAGES.length) return;
+  const nm = CAL_PAGES[ppos];
+  if (nm === 14) {
+    pv = 14;
+    renderCal();
+    flipCal(s);
+    return;
+  }
+  const idx = data[nm].findIndex(x => x.file === chosen[nm]);
   go(nm, idx > -1 ? idx : 0, [0, s]);
   flipCal(s);
 }
 $('cU').onclick = () => nextPage(-1); $('cD').onclick = () => nextPage(1);
-$('desk').onclick = () => { if (pv !== m) { const idx = data[pv].findIndex(x => x.file === chosen[pv]); go(pv, idx > -1 ? idx : 0, [0, ORDER.indexOf(pv) > ORDER.indexOf(m) ? 1 : -1]); } };
+$('desk').onclick = () => {
+  if (pv === 14) { openAuthorsLb(); return; }
+  if (pv !== m) { const idx = data[pv].findIndex(x => x.file === chosen[pv]); go(pv, idx > -1 ? idx : 0, [0, ORDER.indexOf(pv) > ORDER.indexOf(m) ? 1 : -1]); }
+};
+
 let wheelLock2 = 0;
 $('calarea').addEventListener('wheel', e => { e.preventDefault(); if (Date.now() < wheelLock2) return; wheelLock2 = Date.now() + 350; nextPage(e.deltaY > 0 ? 1 : -1); }, {passive:false});
 
 function renderMonths(){
-  $('months').innerHTML = ORDER.map(mm => {
+  const authUrl = getAuthorsPreviewUrl();
+  $('months').innerHTML = CAL_PAGES.map(mm => {
+    if (mm === 14) {
+      return `<button class="chip ${pv===14?'cur':''} done" data-m="14">
+        <div class="th"><img src="${authUrl}" alt="Автори"></div><b>${SHORT[13]}</b></button>`;
+    }
     const n = data[mm].length, it = chosenItem(mm);
-    return `<button class="chip ${mm===m?'cur':''} ${it?'done':''} ${n?'':'none'}" data-m="${mm}">
+    return `<button class="chip ${mm===m && pv!==14?'cur':''} ${it?'done':''} ${n?'':'none'}" data-m="${mm}">
       <div class="th">${it ? `<img src="${it.url}" alt="">` : '＋'}</div><b>${SHORT[mm-1]} <small>${n}</small></b></button>`;
   }).join('');
   const total = Object.keys(data).filter(k => data[k].length).length;
-  $('cnt').innerHTML = `Вибрано <b>${Object.keys(chosen).length}</b> з ${total}`;
+  $('cnt').innerHTML = `Вибрано <b>${Object.keys(chosen).length}</b> з ${total} <span style="opacity:.85">+ автори</span>`;
 }
 
 /* ================= навігація ================= */
@@ -468,9 +522,17 @@ $('nL').onclick = () => nextOpt(-1);  $('nR').onclick = () => nextOpt(1);
 $('nU').onclick = () => nextMonth(-1); $('nD').onclick = () => nextMonth(1);
 $('dots').onclick = e => { const i = e.target.dataset.i; if (i != null) go(m, +i, [+i > o ? 1 : -1, 0]); };
 $('months').onclick = e => { const b = e.target.closest('.chip'); if (!b) return;
-  const nm = +b.dataset.m, idx = data[nm].findIndex(x => x.file === chosen[nm]);
+  const nm = +b.dataset.m;
+  if (nm === 14) {
+    const dir = pv !== 14 ? 1 : 0;
+    pv = 14;
+    renderCal();
+    renderMonths();
+    if (dir) flipCal(dir);
+    return;
+  }
+  const idx = data[nm].findIndex(x => x.file === chosen[nm]);
   go(nm, idx > -1 ? idx : 0, [0, ORDER.indexOf(nm) > ORDER.indexOf(m) ? 1 : -1]); };
-
 document.addEventListener('keydown', e => {
   if ($('md').classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if ($('lb').classList.contains('on')) { if (e.key === 'Escape') closeLb(); }
@@ -530,7 +592,10 @@ $('ovbtns').onchange = e => { const t = e.target;
 
 /* ================= збільшення ================= */
 function openLb(){ const it = cur(); if (!it) return;
-  $('lbImg').src = it.url; setOv('lbOv', m, it.file); $('lbCap').textContent = it.file; $('lb').classList.add('on'); fitFrames(); syncLbBtn(); }
+  $('lbImg').src = it.url; setOv('lbOv', m, it.file); $('lbCap').textContent = it.file; $('lbPick').style.display = ''; $('lb').classList.add('on'); fitFrames(); syncLbBtn(); }
+function openAuthorsLb(){
+  $('lbImg').src = getAuthorsPreviewUrl(); setOv('lbOv', 0); $('lbCap').textContent = 'Автори скріншотів (сторінка 14)'; $('lbPick').style.display = 'none'; $('lb').classList.add('on'); fitFrames();
+}
 function closeLb(){ $('lb').classList.remove('on'); }
 function syncLbBtn(){ const it = cur(), p = it && chosen[m] === it.file;
   const b = $('lbPick'); b.textContent = p ? '✓ Вибрано (зняти)' : '＋ Додати до календаря'; b.className = 'btn ' + (p ? 'ok' : 'main'); }
@@ -649,33 +714,124 @@ function pdfFromJpegs(jpgs){
 }
 
 // намалювати сторінку: картинка (як object-fit: cover) + шари накладки місяця k
-async function drawPage(g, k, it){
+async function drawPage(g, k, it, w = PDF_W, h = PDF_H){
   const img = await loadImg(it.url);
-  g.fillStyle = '#fff'; g.fillRect(0, 0, PDF_W, PDF_H);
-  const sc = Math.max(PDF_W / img.naturalWidth, PDF_H / img.naturalHeight);
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  const sc = Math.max(w / img.naturalWidth, h / img.naturalHeight);
   const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-  g.drawImage(img, (PDF_W - dw) / 2, (PDF_H - dh) / 2, dw, dh);
+  g.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
   // кожен трафарет фарбуємо у свій колір на окремому полотні і кладемо зверху
-  const t = document.createElement('canvas'); t.width = PDF_W; t.height = PDF_H;
+  const t = document.createElement('canvas'); t.width = w; t.height = h;
   const tg = t.getContext('2d');
   for (const l of ovLayers(k, it.file)){
     const mask = await loadImg(l.url);
-    tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, PDF_W, PDF_H);
-    tg.drawImage(mask, 0, 0, PDF_W, PDF_H);
-    tg.globalCompositeOperation = 'source-in'; tg.fillStyle = l.col; tg.fillRect(0, 0, PDF_W, PDF_H);
+    tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, w, h);
+    tg.drawImage(mask, 0, 0, w, h);
+    tg.globalCompositeOperation = 'source-in'; tg.fillStyle = l.col; tg.fillRect(0, 0, w, h);
     g.drawImage(t, 0, 0);
   }
 }
 
-// «⬇ Завантажити» — готова сторінка з накладкою (JPEG 2480×1754), а не оригінал
+// згенерувати сторінку авторів (14-та сторінка) на полотні 2480×1754
+function drawAuthorsPage(g){
+  g.fillStyle = '#ffffff';
+  g.fillRect(0, 0, PDF_W, PDF_H);
+
+  // декоративна верхня смуга у фірмовому кольорі
+  g.fillStyle = '#0F758A';
+  g.fillRect(0, 0, PDF_W, 24);
+
+  // заголовок
+  g.textAlign = 'center';
+  g.fillStyle = '#0F758A';
+  g.font = 'bold 54px Arial, sans-serif';
+  g.fillText(`CALENDAR ${CFG.year}`, PDF_W / 2, 145);
+
+  g.fillStyle = '#6b7b83';
+  g.font = 'bold 30px Arial, sans-serif';
+  g.fillText('SCREENSHOT AUTHORS & CREDITS', PDF_W / 2, 200);
+
+  // тонка лінія під заголовком
+  g.strokeStyle = '#dde5e8';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(420, 238);
+  g.lineTo(PDF_W - 420, 238);
+  g.stroke();
+
+  // збираємо список: спочатку Cover (13), потім January..December (1..12)
+  const seq = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  const entries = [];
+  for (const mm of seq) {
+    const it = chosenItem(mm) || (data[mm] && data[mm][0]);
+    if (!it) continue;
+    const gMatch = RX.exec(it.file);
+    const code = gMatch ? `${gMatch[1].padStart(2,'0')}_${gMatch[2].padStart(2,'0')}` : '';
+    const author = AUTHORS_MAP[code] || '—';
+    entries.push({ label: MONTHS_EN[mm - 1], author });
+  }
+
+  // виводимо список у 2 колонки по центру
+  const startY = 335;
+  const rowH = 128;
+  const leftX = 330;
+  const rightX = 1310;
+  g.textAlign = 'left';
+
+  entries.forEach((item, idx) => {
+    const isRight = idx >= 7;
+    const colX = isRight ? rightX : leftX;
+    const rowY = startY + (idx % 7) * rowH;
+
+    g.fillStyle = '#0F758A';
+    g.font = 'bold 34px Arial, sans-serif';
+    const prefix = `${item.label}: `;
+    g.fillText(prefix, colX, rowY);
+
+    const prefixW = g.measureText(prefix).width;
+    g.fillStyle = '#16232a';
+    g.font = '34px Arial, sans-serif';
+    g.fillText(item.author, colX + prefixW, rowY);
+  });
+
+  // нижня лінія розділювача
+  g.strokeStyle = '#dde5e8';
+  g.beginPath();
+  g.moveTo(300, PDF_H - 210);
+  g.lineTo(PDF_W - 300, PDF_H - 210);
+  g.stroke();
+
+  // нижні приписки по центру
+  g.textAlign = 'center';
+  g.fillStyle = '#4a5a62';
+  g.font = '27px Arial, sans-serif';
+  if (TEXT_BELOW) g.fillText(TEXT_BELOW, PDF_W / 2, PDF_H - 140);
+
+  g.fillStyle = '#16232a';
+  g.font = 'bold 28px Arial, sans-serif';
+  if (TEXT_BOTTOM) g.fillText(TEXT_BOTTOM, PDF_W / 2, PDF_H - 85);
+}
+
+let _authorsPreviewUrl = null;
+function getAuthorsPreviewUrl(){
+  const cv = document.createElement('canvas');
+  cv.width = PDF_W; cv.height = PDF_H;
+  drawAuthorsPage(cv.getContext('2d'));
+  _authorsPreviewUrl = cv.toDataURL('image/jpeg', 0.85);
+  return _authorsPreviewUrl;
+}
+
+// «⬇ Завантажити» — готова сторінка з накладкою у рідній роздільній здатності оригіналу
 $('btnDlOne').onclick = async e => {
   e.preventDefault();
   const it = cur(), a = $('btnDlOne'); if (!it || a.dataset.busy) return;
   a.dataset.busy = 1; const label = a.textContent; a.textContent = '⏳ Готуємо…';
   try {
-    const cv = document.createElement('canvas'); cv.width = PDF_W; cv.height = PDF_H;
-    await drawPage(cv.getContext('2d'), m, it);
-    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.92));
+    const srcImg = await loadImg(it.url);
+    const w = srcImg.naturalWidth || 1700, h = srcImg.naturalHeight || 1200;
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    await drawPage(cv.getContext('2d'), m, it, w, h);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.95));
     const url = URL.createObjectURL(blob), dl = document.createElement('a');
     dl.href = url; dl.download = `Kazuar-Avia-${CFG.year}-${it.file.replace(/\.[^.]+$/, '')}.jpg`;
     document.body.appendChild(dl); dl.click(); dl.remove();
@@ -697,13 +853,19 @@ $('btnPdf').onclick = async () => {
   try {
     const cv = document.createElement('canvas'); cv.width = PDF_W; cv.height = PDF_H;
     const g = cv.getContext('2d'), jpgs = [];
+const totalPages = order13.length + 1;
     for (let n = 0; n < order13.length; n++){
       const k = order13[n], it = chosenItem(k) || data[k][0];
-      btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${n + 1} з ${order13.length}</small>`;
+      btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${n + 1} з ${totalPages}</small>`;
       await drawPage(g, k, it);
       const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
       jpgs.push(new Uint8Array(await blob.arrayBuffer()));
     }
+    btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${totalPages} з ${totalPages}</small>`;
+    drawAuthorsPage(g);
+    const authorsBlob = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
+    jpgs.push(new Uint8Array(await authorsBlob.arrayBuffer()));
+
     const url = URL.createObjectURL(pdfFromJpegs(jpgs));
     const a = document.createElement('a'); a.href = url; a.download = `Kazuar-Avia-calendar-${CFG.year}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();

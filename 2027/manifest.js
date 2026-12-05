@@ -33,12 +33,15 @@ window.CAL_FILES = [
   "02_02_Odesa.webp",
   "02_03_Varna.webp",
   "02_04_Rivne.webp",
+  "02_05_Lviv.webp",
 
   // ---------- 03 · Березень ----------
   "03_01_Boryspil.webp",
   "03_02_Luhansk.webp",
   "03_03_Vinnytsia.webp",
   "03_04_Boryslpil.webp",
+  "03_05_Austria.webp",
+  "03_06_Vilnus.webp",
 
   // ---------- 04 · Квітень ----------
   "04_01_Madeira.webp",
@@ -77,7 +80,7 @@ window.CAL_FILES = [
   "09_02_Odesa.webp",
   "09_03_Boryspil.webp",
   "09_04_Kyiv-oblast.webp",
-
+  "09_05_Odesa.webp",
   // ---------- 10 · Жовтень ----------
   "10_01_Kyiv.webp",
   "10_02_Ukraine.webp",
@@ -102,8 +105,8 @@ window.CAL_FILES = [
   "12_04_Lviv.webp",
 
   // ---------- 13 · Титульна сторінка ----------
-  "13_01_Karpaty.webp",
-  "13_02_Lviv.webp",
-  "13_03_Krakow.webp",
+  "13_01_Lviv.webp",
+  "13_02_Krakow.webp",
+  "13_03_Karpaty.webp",
   "13_04_Vatsim-event.webp",
 ];
