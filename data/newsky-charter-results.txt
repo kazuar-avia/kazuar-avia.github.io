@@ -22,8 +22,8 @@ Inbound logic:
 📦 з UKCC 🇺🇦 до LTBJ 🇹🇷 >99т (750nm)
 👨‍💼 з UKHH 🇺🇦 до LTAC 🇹🇷 401 pax (610nm)
 📦 з UKBB 🇺🇦 до LEIB 🇪🇸 >99т (1430nm)
+👨‍💼 з UKKM 🇺🇦 до UGKO 🇬🇪 301 pax (720nm)
 👨‍💼 з UKLR 🇺🇦 до EPKK 🇵🇱 282 pax (250nm)
-👨‍💼 з UKLH 🇺🇦 до LDDU 🇭🇷 270 pax (550nm)
 
 ТОП-5 міжнародних на приліт
 📦 32т з EHBK 🇳🇱 до UKBB 🇺🇦 (960nm)
@@ -51,12 +51,12 @@ Inbound logic:
 UKBB (Boryspil)
 out pax UKBB-NONE
 out cargo UKBB-LEIB (1430nm) >99t | UKBB_cargo_240 1317 / +0% | LEIB_cargo_60 24 / -55%
-in pax UKKV-UKBB (90nm) ~269 pax | UKKV_pax_90 940 / -2% | UKBB_pax_270 1263 / -47%
+in pax UKKV-UKBB (90nm) ~269 pax | UKKV_pax_90 940 / -2% | UKBB_pax_270 1102 / -54%
 in cargo EHBK-UKBB (960nm) ~32 t | EHBK_cargo_90 111 / +67% | UKBB_cargo_270 1244 / -5%
 
 UKCC (Donetsk)
 out pax UKCC-NONE
-out cargo UKCC-LTBJ (750nm) >99t | UKCC_cargo_210 1374 / +0% | LTBJ_cargo_30 25 / -61%
+out cargo UKCC-LTBJ (750nm) >99t | UKCC_cargo_210 1374 / +0% | LTBJ_cargo_30 25 / -60%
 in pax UKDE-UKCC (100nm) ~208 pax | UKDE_pax_90 727 / +22% | UKCC_pax_0 4403 / -5%
 in cargo NONE-UKCC
 
@@ -97,14 +97,14 @@ in pax UKON-UKFF (150nm) ~281 pax | UKON_pax_150 985 / -1% | UKFF_pax_30 3708 / 
 in cargo UKCC-UKFF (240nm) >99t | UKCC_cargo_210 1374 / +0% | UKFF_cargo_30 701 / -2%
 
 UKHH (Kharkiv)
-out pax UKHH-LTAC (610nm) ~401 pax | UKHH_pax_180 1236 / +20% | LTAC_pax_240 1781 / -24%
+out pax UKHH-LTAC (610nm) ~401 pax | UKHH_pax_180 1236 / +20% | LTAC_pax_240 1798 / -23%
 out cargo UKHH-EETN (700nm) ~50 t | UKHH_cargo_330 184 / +0% | EETN_cargo_150 56 / -15%
 in pax UKHP-UKHH (80nm) ~197 pax | UKHP_pax_60 690 / +0% | UKHH_pax_270 753 / -25%
 in cargo EHBK-UKHH (1170nm) ~32 t | EHBK_cargo_90 111 / +67% | UKHH_cargo_270 123 / -4%
 
 UKHP (Poltava)
-out pax UKHP-LTAC (570nm) ~261 pax | UKHP_pax_180 967 / +0% | LTAC_pax_240 1781 / -24%
-out cargo UKHP-EPKT (600nm) ~54 t | UKHP_cargo_270 196 / +2% | EPKT_cargo_90 24 / -28%
+out pax UKHP-LTAC (570nm) ~261 pax | UKHP_pax_180 967 / +0% | LTAC_pax_240 1798 / -23%
+out cargo UKHP-EPKT (600nm) ~54 t | UKHP_cargo_270 196 / +2% | EPKT_cargo_90 24 / -27%
 in pax UKKE-UKHP (100nm) ~269 pax | UKKE_pax_90 943 / +1% | UKHP_pax_300 577 / -1%
 in cargo NONE-UKHP
 
@@ -133,7 +133,7 @@ in pax UKKV-UKKK (70nm) ~269 pax | UKKV_pax_90 940 / -2% | UKKK_pax_150 367 / -1
 in cargo LTAU-UKKK (740nm) ~15 t | LTAU_cargo_330 51 / +4% | UKKK_cargo_150 104 / -3%
 
 UKKM (Kiev)
-out pax UKKM-UKDE (260nm) ~301 pax | UKKM_pax_120 1060 / +5% | UKDE_pax_300 357 / -18%
+out pax UKKM-UGKO (720nm) ~301 pax | UKKM_pax_120 1060 / +5% | UGKO_pax_270 808 / -32%
 out cargo UKKM-LGSA (950nm) ~59 t | UKKM_cargo_210 196 / +11% | LGSA_cargo_0 43 / -1%
 in pax NONE-UKKM
 in cargo NONE-UKKM
@@ -151,15 +151,15 @@ in pax NONE-UKLH
 in cargo NONE-UKLH
 
 UKLI (Ivano-Frankivsk)
-out pax UKLI-EPKK (210nm) ~238 pax | UKLI_pax_300 855 / +3% | EPKK_pax_270 378 / -92%
+out pax UKLI-LTAC (640nm) ~298 pax | UKLI_pax_150 1070 / +3% | LTAC_pax_240 1798 / -23%
 out cargo UKLI-LROP (270nm) ~58 t | UKLI_cargo_180 202 / +6% | LROP_cargo_0 18 / -67%
-in pax UKLL-UKLI (70nm) >450 pax | UKLL_pax_150 2204 / +3% | UKLI_pax_60 891 / -9%
+in pax UKLL-UKLI (70nm) >450 pax | UKLL_pax_150 2204 / +3% | UKLI_pax_60 893 / -9%
 in cargo NONE-UKLI
 
 UKLL (Lviv)
 out pax UKLL-UKLR (100nm) >450 pax | UKLL_pax_60 3140 / +6% | UKLR_pax_180 770 / -1%
 out cargo UKLL-LEIB (1170nm) >99t | UKLL_cargo_240 1184 / +0% | LEIB_cargo_60 24 / -55%
-in pax UKLI-UKLL (70nm) ~265 pax | UKLI_pax_330 929 / +2% | UKLL_pax_0 2014 / -6%
+in pax UKLI-UKLL (70nm) ~266 pax | UKLI_pax_330 930 / +3% | UKLL_pax_90 1994 / -12%
 in cargo EGCC-UKLL (1000nm) ~13 t | EGCC_cargo_90 46 / +16% | UKLL_cargo_300 635 / -1%
 
 UKLN (Chernivtsi)
@@ -169,7 +169,7 @@ in pax NONE-UKLN
 in cargo NONE-UKLN
 
 UKLR (Rivne)
-out pax UKLR-EPKK (250nm) ~282 pax | UKLR_pax_270 1034 / +1% | EPKK_pax_270 378 / -92%
+out pax UKLR-EPKK (250nm) ~282 pax | UKLR_pax_270 1034 / +1% | EPKK_pax_270 471 / -90%
 out cargo UKLR-LCLK (1000nm) ~19 t | UKLR_cargo_150 69 / +1% | LCLK_cargo_330 191 / -19%
 in pax UKLL-UKLR (100nm) >450 pax | UKLL_pax_60 3140 / +6% | UKLR_pax_180 770 / -1%
 in cargo NONE-UKLR
@@ -181,9 +181,9 @@ in pax NONE-UKLT
 in cargo NONE-UKLT
 
 UKLU (Uzhhorod)
-out pax UKLU-LTAC (690nm) ~203 pax | UKLU_pax_120 743 / +1% | LTAC_pax_240 1781 / -24%
+out pax UKLU-UGKO (940nm) ~203 pax | UKLU_pax_120 744 / +1% | UGKO_pax_270 808 / -32%
 out cargo UKLU-UKBB (360nm) ~47 t | UKLU_cargo_60 173 / +1% | UKBB_cargo_270 1244 / -5%
-in pax UKLL-UKLU (100nm) >450 pax | UKLL_pax_210 2766 / +6% | UKLU_pax_180 487 / -1%
+in pax UKLL-UKLU (100nm) >450 pax | UKLL_pax_210 2766 / +6% | UKLU_pax_240 913 / -1%
 in cargo NONE-UKLU
 
 UKOH (Kherson)
@@ -205,7 +205,7 @@ in pax LUKK-UKOO (80nm) ~297 pax | LUKK_pax_120 1040 / -4% | UKOO_pax_180 4751 /
 in cargo UKKM-UKOO (260nm) ~23 t | UKKM_cargo_180 81 / +11% | UKOO_cargo_0 495 / -2%
 
 UKWW (Vinnitsa)
-out pax UKWW-EPWA (340nm) ~133 pax | UKWW_pax_300 492 / +0% | EPWA_pax_240 3056 / -67%
+out pax UKWW-EPWA (340nm) ~133 pax | UKWW_pax_300 492 / +0% | EPWA_pax_240 3185 / -65%
 out cargo UKWW-EYVI (350nm) ~22 t | UKWW_cargo_330 80 / +1% | EYVI_cargo_150 43 / -7%
 in pax UKLH-UKWW (70nm) ~204 pax | UKLH_pax_90 715 / +0% | UKWW_pax_270 780 / -1%
 in cargo NONE-UKWW
