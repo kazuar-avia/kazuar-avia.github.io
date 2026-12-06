@@ -11113,6 +11113,210 @@
                         "elev": 373
                     }
                 }
+            },
+            {
+                "_id": "6b156a1e5516042e488a67f7",
+                "aircraft": {
+                    "_id": "6aa800e9ef75cc333072a8c2",
+                    "name": "Embraer ERJ-145 LR",
+                    "customName": "E145 ",
+                    "icao": "E145"
+                },
+                "type": "pax",
+                "flightNumber": "336",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 47,
+                    "cargo": 5,
+                    "weights": {
+                        "cargo": 685
+                    }
+                },
+                "depTime": "2026-12-06T14:15:00.000Z",
+                "duration": 30,
+                "arrTime": "2026-12-06T14:45:00.000Z",
+                "depTimeAct": "2026-12-06T14:35:09.796Z",
+                "delay": 28,
+                "takeoffTimeAct": "2026-12-06T14:42:27.804Z",
+                "durationAct": 31,
+                "arrTimeAct": "2026-12-06T15:13:20.803Z",
+                "open": "2026-12-06T14:03:31.956Z",
+                "close": "2026-12-06T15:17:30.643Z",
+                "rating": 6.33,
+                "simulator": "xp",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 112,
+                        "fuel": 712,
+                        "expenses": 2274,
+                        "penalties": 141,
+                        "revenue": 1909,
+                        "balance": -506,
+                        "prices": {
+                            "ticketPrice": 37,
+                            "cargoUnitPrice": 34,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 47,
+                            "cargo": 5,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 47
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 644,
+                        "aircraft": 1103,
+                        "handling": 338,
+                        "landing": 189
+                    },
+                    "revenue": {
+                        "tickets": 1739,
+                        "cargo": 170
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 6 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 141
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Unstable approach below 200ft: vertical speed below -1500 ft/min (actual -1835 ft/min)",
+                            "penalty": {
+                                "points": -167,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.44G (249 ft/min, challenging  conditions)<br/>Distance from threshold: 664m (accepted range: 169-679m)<br/>Average centerline deviation: 1.31m<br/>Max centerline deviation: 3.30m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.44,
+                                        "rate": 249
+                                    },
+                                    "weather": {
+                                        "windDir": 3.06,
+                                        "windSpd": 2.89,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on landing: 1013mb instead of 1036.11mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.44,
+                                        "rate": 249
+                                    },
+                                    "weather": {
+                                        "windDir": 3.06,
+                                        "windSpd": 2.89,
+                                        "windX": -2.87
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Late landing configuration (at 789ft) below airline SOP altitude of 1000ft above airport level",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "flaps",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-06T13:58:54.204Z",
+                "updatedAt": "2026-12-06T15:17:30.754Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UKKK",
+                    "name": "Igor Sikorsky Kyiv International Airport (Zhuliany)",
+                    "city": "Kyiv",
+                    "location": {
+                        "lat": 50.40194,
+                        "lon": 30.45194,
+                        "elev": 587
+                    }
+                },
+                "actArr": {
+                    "icao": "UKKK",
+                    "name": "Igor Sikorsky Kyiv International Airport (Zhuliany)",
+                    "city": "Kyiv",
+                    "location": {
+                        "lat": 50.40194,
+                        "lon": 30.45194,
+                        "elev": 587
+                    }
+                }
             }
         ]
     },
