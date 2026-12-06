@@ -13055,5 +13055,206 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "695807ad3dc76275ba8a6e4b",
+        "fullname": "Alex Zaugarov",
+        "avatar": "695807ad3dc76275ba8a6e4b1767377295052",
+        "flights": [
+            {
+                "_id": "6b157a0dd962ff40f1807272",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "70N",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 414,
+                    "weights": {
+                        "cargo": 30636
+                    }
+                },
+                "depTime": "2026-12-06T15:35:00.000Z",
+                "duration": 55,
+                "arrTime": "2026-12-06T16:30:00.000Z",
+                "depTimeAct": "2026-12-06T15:27:17.631Z",
+                "delay": -15,
+                "takeoffTimeAct": "2026-12-06T15:35:38.953Z",
+                "durationAct": 39,
+                "arrTimeAct": "2026-12-06T16:14:52.777Z",
+                "open": "2026-12-06T15:08:21.055Z",
+                "close": "2026-12-06T16:16:20.402Z",
+                "rating": 7,
+                "simulator": "xp",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 219,
+                        "fuel": 5291,
+                        "expenses": 22882,
+                        "penalties": 0,
+                        "revenue": 55062,
+                        "balance": 32180,
+                        "prices": {
+                            "ticketPrice": 112,
+                            "cargoUnitPrice": 133,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 414,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4786,
+                        "aircraft": 16048,
+                        "handling": 725,
+                        "landing": 1323
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 55062
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1024mb instead of 1033.96mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "weather": {
+                                        "windDir": 230,
+                                        "windSpd": 6.69,
+                                        "windX": 4.95
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.40G (186 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.4,
+                                        "rate": 186
+                                    },
+                                    "weather": {
+                                        "windDir": 250.11,
+                                        "windSpd": 9.02,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 2812s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "No STROBE lights for 1010s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter not STD (1013 mb / 29.92 inHg) on cruise",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-06T15:06:53.634Z",
+                "updatedAt": "2026-12-06T16:16:20.525Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UKHH",
+                    "name": "Kharkiv International Airport",
+                    "city": "Kharkiv",
+                    "location": {
+                        "lat": 49.926943,
+                        "lon": 36.290814,
+                        "elev": 508
+                    }
+                },
+                "actArr": {
+                    "icao": "UKHH",
+                    "name": "Kharkiv International Airport",
+                    "city": "Kharkiv",
+                    "location": {
+                        "lat": 49.926943,
+                        "lon": 36.290814,
+                        "elev": 508
+                    }
+                }
+            }
+        ]
     }
 ]
