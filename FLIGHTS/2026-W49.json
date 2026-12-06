@@ -9180,6 +9180,198 @@
                         "elev": 1071
                     }
                 }
+            },
+            {
+                "_id": "6b1578fad962ff40f18051c5",
+                "aircraft": {
+                    "_id": "6a4671586748d36670c9277b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 189 pax l msfs 2024",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "888",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 154,
+                    "cargo": 20,
+                    "weights": {
+                        "cargo": 1480
+                    }
+                },
+                "depTime": "2026-12-06T15:25:00.000Z",
+                "duration": 115,
+                "arrTime": "2026-12-06T17:20:00.000Z",
+                "depTimeAct": "2026-12-06T15:34:40.026Z",
+                "delay": 0,
+                "takeoffTimeAct": "2026-12-06T15:39:41.031Z",
+                "durationAct": 100,
+                "arrTimeAct": "2026-12-06T17:19:36.893Z",
+                "open": "2026-12-06T15:18:51.598Z",
+                "close": "2026-12-06T17:23:02.934Z",
+                "rating": 9.02,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 683,
+                        "fuel": 3800,
+                        "expenses": 11617,
+                        "penalties": 0,
+                        "revenue": 27072,
+                        "balance": 15455,
+                        "prices": {
+                            "ticketPrice": 138,
+                            "cargoUnitPrice": 153,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 154,
+                            "cargo": 20,
+                            "paxByClass": {
+                                "F": 3,
+                                "C": 11,
+                                "Y": 140
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4296,
+                        "aircraft": 5850,
+                        "handling": 841,
+                        "landing": 630
+                    },
+                    "revenue": {
+                        "tickets": 24012,
+                        "cargo": 3060
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1036mb instead of 1013.25mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "weather": {
+                                        "windDir": 270,
+                                        "windSpd": 2.53,
+                                        "windX": -2.18
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.68G (490 ft/min, challenging  conditions)<br/>Distance from threshold: 158m (accepted range: 138-556m)<br/>Average centerline deviation: 4.17m<br/>Max centerline deviation: 6.75m",
+                            "penalty": {
+                                "points": -45,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.68,
+                                        "rate": 490
+                                    },
+                                    "weather": {
+                                        "windDir": 29.84,
+                                        "windSpd": 19.36,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No NAV lights for 40s when required",
+                            "penalty": {
+                                "points": -3,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 3399 kg is lower than estimated minimum 3800 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.68,
+                                        "rate": 490
+                                    },
+                                    "weather": {
+                                        "windDir": 29.84,
+                                        "windSpd": 19.36,
+                                        "windX": 2.83
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-06T15:02:18.491Z",
+                "updatedAt": "2026-12-06T17:23:03.014Z",
+                "dep": {
+                    "icao": "UKOH",
+                    "name": "Kherson International Airport",
+                    "city": "Kherson",
+                    "location": {
+                        "lat": 46.6758,
+                        "lon": 32.506401,
+                        "elev": 148
+                    }
+                },
+                "arr": {
+                    "icao": "LGSK",
+                    "name": "Skiathos Island National Airport",
+                    "city": "Skiathos",
+                    "location": {
+                        "lat": 39.177101,
+                        "lon": 23.5037,
+                        "elev": 54
+                    }
+                },
+                "actArr": {
+                    "icao": "LGSK",
+                    "name": "Skiathos Island National Airport",
+                    "city": "Skiathos",
+                    "location": {
+                        "lat": 39.177101,
+                        "lon": 23.5037,
+                        "elev": 54
+                    }
+                }
             }
         ]
     },
