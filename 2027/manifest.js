@@ -27,6 +27,7 @@ window.CAL_FILES = [
   "01_02_Finland.webp",
   "01_03_Kharkiv.webp",
   "01_04_Zaporizhzhia.webp",
+  "01_05_Kharkiv.webp",
 
   // ---------- 02 · Лютий ----------
   "02_01_Donetsk.webp",
@@ -42,18 +43,21 @@ window.CAL_FILES = [
   "03_04_Boryslpil.webp",
   "03_05_Austria.webp",
   "03_06_Vilnus.webp",
+  "03_07_UCAA.webp",
 
   // ---------- 04 · Квітень ----------
   "04_01_Madeira.webp",
   "04_02_Antalia.webp",
   "04_03_Boryspil.webp",
   "04_04_Chernihiv-oblast.webp",
-
+  "04_05_Cherkasy.webp",
+  
   // ---------- 05 · Травень ----------
   "05_01_Luxor.webp",
   "05_02_Ukraine.webp",
   "05_03_Crimea.webp",
   "05_04_Hostomel.webp",
+  "05_05_Zhytomyr.webp",
 
   // ---------- 06 · Червень ----------
   "06_01_Tivat.webp",
@@ -65,7 +69,8 @@ window.CAL_FILES = [
   "07_01_Odesa.webp",
   "07_02_Budapest.webp",
   "07_03_Dnipro.webp",
-  "07_04_Kyiv.webp",
+  "07_04_Kyiv.webp", 
+  "07_05_UCAA_Lviv.webp",
 
   // ---------- 08 · Серпень ----------
   "08_01_Antalia.webp",
@@ -86,6 +91,7 @@ window.CAL_FILES = [
   "10_02_Ukraine.webp",
   "10_03_India.webp",
   "10_04_Germany.webp",
+  "10_05_Ukraine.webp",
 
   // ---------- 11 · Листопад ----------
   "11_01_Crimea.webp",
@@ -103,10 +109,12 @@ window.CAL_FILES = [
   "12_02_Tatry.webp",
   "12_03_Korotych.webp",
   "12_04_Lviv.webp",
+  "12_05_Ukraine.webp",
 
   // ---------- 13 · Титульна сторінка ----------
   "13_01_Lviv.webp",
   "13_02_Krakow.webp",
   "13_03_Karpaty.webp",
   "13_04_Vatsim-event.webp",
+  
 ];
