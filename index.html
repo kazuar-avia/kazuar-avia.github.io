@@ -5707,6 +5707,8 @@ async function loadUkraineAtcSectorBoundaries() {
                 window.ukraineAtcSectorFeatures[id] = feature;
             }
         });
+        // контур України готовий — вирізати з підписів підкладки
+        if (typeof window.updateUkraineMapLabelLayer === "function") window.updateUkraineMapLabelLayer();
     } catch (e) {
         console.warn("Не вдалося прочитати uk-vatsim-sectors.json:", e);
         window.ukraineAtcSectorFeatures = {};
@@ -8983,8 +8985,14 @@ function initUkraineLiveMap() {
     attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
   }).addTo(map);
 
+  // підписи підкладки — в окремому шарі, щоб на стандартному вигляді вирізати з них Україну
+  const labelsPane = map.createPane("ukraineLabelsPane");
+  labelsPane.style.zIndex = 250;
+  labelsPane.style.pointerEvents = "none";
+
   const labelsLayer = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/light_only_labels/{z}/{x}/{y}{r}.png?key=cb1_3ru0_1_a901fffcbed84bfbb252eede", {
     maxZoom: 18,
+    pane: "ukraineLabelsPane",
     attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
   });
 
@@ -9019,19 +9027,47 @@ window.ukraineNewSkyVisible = true;
 window.ukraineFlightListVisible = true;
 window.ukraineGroundVisible = false;
 
+  // контур України (FIR «UKR» з data/uk-vatsim-sectors.json) → дірка в шарі підписів
+  function ukraineLabelsClipPath() {
+    const feature = window.ukraineAtcSectorFeatures && window.ukraineAtcSectorFeatures.UKR;
+    const geom = feature && feature.geometry;
+    if (!geom) return "";
+    const polys = geom.type === "MultiPolygon" ? geom.coordinates : [geom.coordinates];
+    const B = 100000;
+    let d = `M${-B} ${-B}H${B}V${B}H${-B}Z`;
+    polys.forEach(poly => {
+      const ring = poly && poly[0];
+      if (!ring || ring.length < 3) return;
+      d += ring.map((c, i) => {
+        const p = map.latLngToLayerPoint([c[1], c[0]]);
+        return (i ? "L" : "M") + Math.round(p.x) + " " + Math.round(p.y);
+      }).join("") + "Z";
+    });
+    return `path(evenodd, "${d}")`;
+  }
+
   function updateMapLabelLayer() {
-    // Стандартний вигляд (базовий масштаб + аеропорти): англійських підписів підкладки нема,
-    // тільки наші українські; при наближенні або без аеропортів — підписи CARTO повертаються.
+    // Стандартний вигляд (базовий масштаб + аеропорти): над Україною англійських підписів підкладки нема
+    // (лише наші українські), сусідні країни й міста лишаються; при наближенні або без аеропортів — усі підписи CARTO.
     const isDefault = window.ukraineAirportsVisible && map.getZoom() === defaultZoom;
     map.getContainer().classList.toggle("ukraine-map-default-zoom", isDefault);
+    if (!map.hasLayer(labelsLayer)) labelsLayer.addTo(map);
     if (isDefault) {
-      if (map.hasLayer(labelsLayer)) map.removeLayer(labelsLayer);
-    } else if (!map.hasLayer(labelsLayer)) {
-      labelsLayer.addTo(map);
+      const clip = ukraineLabelsClipPath();
+      // контур ще не завантажився — поки ховаємо підписи зовсім
+      labelsPane.style.clipPath = clip || "";
+      labelsPane.style.display = clip ? "" : "none";
+    } else {
+      labelsPane.style.clipPath = "";
+      labelsPane.style.display = "";
     }
   }
 
-  map.on("zoomend", updateMapLabelLayer);
+  // під час анімації зуму вирізана ділянка «з'їжджає» — тимчасово ховаємо підписи
+  map.on("zoomstart", () => {
+    if (labelsPane.style.clipPath) labelsPane.style.display = "none";
+  });
+  map.on("zoomend viewreset", updateMapLabelLayer);
   updateMapLabelLayer();
   window.ukraineBaseNoLabelsLayer = noLabelsLayer;
   window.ukraineCityLabelsLayer = labelsLayer;
