@@ -3295,6 +3295,7 @@
     if (!box) { box = Object.assign(document.createElement('div'), {className: 'devlogin'}); head.appendChild(box); }
     const free = freeSpinNow();
     const mode = state.auth ? `in:${state.auth}:${isAdmin() ? 'a' : ''}:${free ? 'f' : ''}:${missionHdr.on ? 'M' : 'm'}` : 'out';
+    document.body.classList.toggle('ucaa-logged-in', !!state.auth);   // увійшли — кнопку «Як долучитись до UCAA?» у шапці ховаємо
     if (box.dataset.mode === mode) return;
     box.dataset.mode = mode;
     if (state.auth) {
