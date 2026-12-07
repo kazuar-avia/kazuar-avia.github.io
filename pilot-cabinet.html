@@ -426,7 +426,59 @@
     .profit-incident-note.profit-note-compensation{color:#b85500!important}
   </style>
   <style>
-    .faq-page{margin-top:6px;display:flex;flex-direction:column}.faq-section{order:10;border:1px solid var(--line);margin-bottom:8px;background:#fff}.faq-concept-section{order:1}.faq-fleet-proposals-section{order:2}.faq-ranks-section{order:3}.faq-section-title{background:#e3f1e7;border-bottom:1px solid #75a784;color:#17351f;padding:6px 8px;font-weight:bold;text-align:center}.faq-concept-img{display:block;width:100%;height:auto}.faq-list{display:grid;gap:0}.faq-row{display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid #ddd}.faq-row:first-child{border-top:0}.faq-example{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px 6px;border-right:1px solid #aaa;background:#f8f8f8;text-align:center}.faq-text{padding:7px 9px;line-height:1.38}.faq-text strong{font-weight:bold}.faq-text p{margin:0 0 5px}.faq-note{padding:7px 9px;border-top:1px solid #ddd;background:#fffbe3;line-height:1.35}.faq-more{position:relative;display:inline-block;border-bottom:1px dotted #555;cursor:help;color:#0a5792}.faq-more .faq-tip{display:none;position:absolute;left:0;top:1.5em;z-index:20;width:340px;padding:7px 9px;border:1px solid #666;background:#fff;color:#222;box-shadow:0 5px 16px #0004;font-size:12px;line-height:1.35}.faq-more:hover .faq-tip,.faq-more:focus .faq-tip{display:block}.faq-aircraft-example{transform:scale(1.18);transform-origin:center;margin:0!important}.faq-aircraft-example .aircraft-award-circle{box-shadow:inset 0 1px 3px rgba(255,255,255,.16),0 3px 7px rgba(0,0,0,.28)}.faq-medal{font-size:24px}.faq-newsky-award{display:block;width:74px;height:auto;border:1px solid #708999;border-radius:5px;box-shadow:0 1px 3px #0002}.faq-mini-list{margin:4px 0 0 0;padding-left:17px}.faq-mini-list li{margin:2px 0}.faq-salary-grid,.faq-rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.faq-card,.faq-rank-card{border:1px solid #aaa;background:#fafafa;padding:7px;line-height:1.35}.faq-card h4,.faq-rank-card h4{margin:0 0 4px;font-size:13px}.faq-card p,.faq-rank-card p{margin:0}.faq-rank-card h4{display:flex;align-items:center;gap:6px}.faq-rank-epaulet{display:inline-flex;box-sizing:border-box;width:30px;height:13px;align-items:stretch;justify-content:center;gap:2px;padding:1px 4px;border:1px solid #000;background:#111;vertical-align:middle}.faq-rank-epaulet i{display:block;width:3px;background:#f0c22f;box-shadow:inset 0 0 0 1px #d69f15}.faq-awards-pill{display:inline-block;border:1px solid #777;border-radius:5px;background:#eee;padding:3px 6px;font-size:11px;font-weight:bold;line-height:13px}
+    .faq-page{margin-top:6px;display:flex;flex-direction:column}.faq-section{order:10;border:1px solid var(--line);margin-bottom:8px;background:#fff}.faq-concept-section{order:1}.faq-fleet-proposals-section{order:2}.faq-ranks-section{order:3}.faq-section-title{background:#e3f1e7;border-bottom:1px solid #75a784;color:#17351f;padding:6px 8px;font-weight:bold;text-align:center}.faq-concept-img{display:block;width:100%;height:auto}
+.faq-join{padding:12px 14px 6px;border-top:1px solid #ddd;line-height:1.45;color:#1d2a33}
+.faq-join p{margin:0}
+.faq-join a{color:#0a5792}
+.fj-hello{text-align:center;margin:0 auto 12px;max-width:860px}
+.fj-hello h3{margin:0 0 6px;font-size:18px;color:#17351f;letter-spacing:.5px}
+.fj-hello p{font-size:14px}
+.fj-lead{margin:2px 0 8px!important}
+.fj-sides{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;text-align:left;margin:0 0 4px}
+.fj-side{border-radius:10px;padding:9px 12px;font-size:13px;box-shadow:0 1px 4px #0001}
+.fj-side.hist{border:1px solid #e3c98f;background:linear-gradient(180deg,#fff8e8,#fffdf6)}
+.fj-side.net{border:1px solid #9fc6e8;background:linear-gradient(180deg,#eaf4fd,#f8fbff)}
+.fj-side-h{display:flex;align-items:center;gap:7px;margin-bottom:5px;font-weight:bold;font-size:14px;color:#17351f}
+.fj-side.net .fj-side-h{color:#0f3f6c}
+.fj-side-h b{font-size:20px;line-height:1}
+.fj-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fj-list li{display:flex;gap:8px;align-items:flex-start}
+.fj-list li b{flex:none;width:22px;text-align:center;font-size:16px;line-height:1.2}
+.fj-cs{margin-left:auto;font-family:Consolas,monospace;font-size:12px;letter-spacing:1px;background:#0f3f6c;color:#fff;border-radius:4px;padding:1px 7px}
+@media (max-width:640px){.fj-sides{grid-template-columns:1fr}.fj-side .fj-facts{grid-template-columns:1fr}}
+.fj-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 0}
+.fj-side .fj-facts{display:grid;grid-template-columns:repeat(2,minmax(0,max-content));justify-content:start;margin-top:10px}
+.fj-side .fj-facts span{text-align:center}
+.fj-side.hist .fj-facts span{background:#fff;border-color:#e3c98f;color:#5a4310}
+.fj-intro-video{display:block;width:min(100%,320px);margin:12px auto 0}.fj-intro-wrap{display:flex;align-items:center;justify-content:center;gap:28px;margin:12px auto 0}.fj-intro-wrap .fj-intro-video{flex:0 1 320px;min-width:0;margin:0}.fj-ar{display:flex;flex:none;font:bold 68px/1 Arial,sans-serif;color:#c9a96a;user-select:none}.fj-ar i{font-style:normal;margin:0 -6px;opacity:.25;animation:fjAr 1.8s ease-in-out infinite}.fj-ar.r i:nth-child(2),.fj-ar.l i:nth-child(2){animation-delay:.3s}.fj-ar.r i:nth-child(3),.fj-ar.l i:nth-child(1){animation-delay:.6s}.fj-ar.l i:nth-child(3){animation-delay:0s}.fj-ar.r{animation:fjNudgeR 1.8s ease-in-out infinite}.fj-ar.l{animation:fjNudgeL 1.8s ease-in-out infinite}@keyframes fjAr{0%,100%{opacity:.2}50%{opacity:.9}}@keyframes fjNudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}@keyframes fjNudgeL{0%,100%{transform:translateX(0)}50%{transform:translateX(-7px)}}@media (max-width:640px){.fj-intro-wrap{gap:8px}.fj-ar{font-size:34px}.fj-ar i{margin:0 -3px}}@media (prefers-reduced-motion:reduce){.fj-ar,.fj-ar i{animation:none;opacity:.6}}.fj-intro-video img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 3px 10px #0003;transition:transform .15s,box-shadow .15s}.fj-intro-video:hover img{transform:translateY(-2px);box-shadow:0 6px 14px #0004}
+.fj-facts span{border:1px solid #b9d3c1;background:#f2f9f4;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:bold;color:#24502f}
+.fj-why{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:9px 12px;border:1px solid #f0dd9a;border-radius:8px;background:#fffbe3;font-size:13px}
+.fj-why b.ic{font-size:22px;line-height:1}
+.fj-steps{margin:0;display:flex;flex-direction:column;align-items:stretch}
+.fj-step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid #c9d6dc;border-radius:10px;background:#fff;box-shadow:0 1px 4px #0001}
+.fj-num{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0f758a,#16a0bc);color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0f758a55}
+.fj-step h4{margin:0 0 3px;font-size:14px;color:#0f3f4c}
+.fj-step p{font-size:13px}
+.fj-small{color:#5b6b73;font-size:12px!important;margin-top:3px!important}
+.fj-btn{display:inline-block;margin-top:6px;padding:5px 12px;border-radius:6px;background:#0f758a;color:#fff!important;font-weight:bold;font-size:12px;text-decoration:none}
+.fj-btn:hover{background:#0b5b6b}
+.fj-btn.yel{background:#f6c343;color:#2b2100!important}
+.fj-btn.yel:hover{background:#ffd75e}
+.fj-pic{display:block;height:64px}
+.fj-pic img{display:block;height:64px;width:auto;border-radius:6px;box-shadow:0 2px 6px #0003;transition:transform .15s,box-shadow .15s}
+.fj-pic:hover img{transform:translateY(-2px);box-shadow:0 5px 12px #0004}
+.fj-arrow{align-self:center;width:0;height:0;margin:3px 0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:11px solid #16a0bc;opacity:.75}
+.fj-step.final{border:2px solid #f6c343;background:linear-gradient(180deg,#fffdf3,#fff)}
+.fj-step.final .fj-num{background:linear-gradient(135deg,#f0a92b,#f6c343);color:#2b2100;box-shadow:0 0 0 4px #f6c34333}
+.fj-perks{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+.fj-perks a,.fj-perks div{display:flex;gap:7px;align-items:center;padding:6px 8px;border:1px solid #dde5e8;border-radius:8px;background:#f8fbfc;font-size:12px;line-height:1.3;color:#1d2a33;text-decoration:none}
+.fj-perks a:hover{border-color:#0f758a;background:#eef7f9}
+.fj-perks b.ic{font-size:18px}
+.fj-perks .glow{border-color:#f6c343;background:#fffbe8;animation:fjGlow 2.2s ease-in-out infinite}
+@keyframes fjGlow{0%,100%{box-shadow:0 0 0 0 #f6c34300}50%{box-shadow:0 0 10px 2px #f6c343aa}}
+.fj-discord{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 6px;padding:8px 12px;border:1px solid #c7cdf5;border-radius:10px;background:#f4f5ff;font-size:13px}
+.fj-discord img{height:40px;width:auto;border-radius:5px;display:block}
+@media (max-width:640px){.fj-step{grid-template-columns:40px minmax(0,1fr)}.fj-step .fj-pic{grid-column:2}.fj-perks{grid-template-columns:1fr}.fj-discord{flex-direction:column;text-align:center}}.faq-list{display:grid;gap:0}.faq-row{display:grid;grid-template-columns:92px minmax(0,1fr);border-top:1px solid #ddd}.faq-row:first-child{border-top:0}.faq-example{display:flex;align-items:center;justify-content:center;min-height:56px;padding:4px 6px;border-right:1px solid #aaa;background:#f8f8f8;text-align:center}.faq-text{padding:7px 9px;line-height:1.38}.faq-text strong{font-weight:bold}.faq-text p{margin:0 0 5px}.faq-note{padding:7px 9px;border-top:1px solid #ddd;background:#fffbe3;line-height:1.35}.faq-more{position:relative;display:inline-block;border-bottom:1px dotted #555;cursor:help;color:#0a5792}.faq-more .faq-tip{display:none;position:absolute;left:0;top:1.5em;z-index:20;width:340px;padding:7px 9px;border:1px solid #666;background:#fff;color:#222;box-shadow:0 5px 16px #0004;font-size:12px;line-height:1.35}.faq-more:hover .faq-tip,.faq-more:focus .faq-tip{display:block}.faq-aircraft-example{transform:scale(1.18);transform-origin:center;margin:0!important}.faq-aircraft-example .aircraft-award-circle{box-shadow:inset 0 1px 3px rgba(255,255,255,.16),0 3px 7px rgba(0,0,0,.28)}.faq-medal{font-size:24px}.faq-newsky-award{display:block;width:74px;height:auto;border:1px solid #708999;border-radius:5px;box-shadow:0 1px 3px #0002}.faq-mini-list{margin:4px 0 0 0;padding-left:17px}.faq-mini-list li{margin:2px 0}.faq-salary-grid,.faq-rank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}.faq-card,.faq-rank-card{border:1px solid #aaa;background:#fafafa;padding:7px;line-height:1.35}.faq-card h4,.faq-rank-card h4{margin:0 0 4px;font-size:13px}.faq-card p,.faq-rank-card p{margin:0}.faq-rank-card h4{display:flex;align-items:center;gap:6px}.faq-rank-epaulet{display:inline-flex;box-sizing:border-box;width:30px;height:13px;align-items:stretch;justify-content:center;gap:2px;padding:1px 4px;border:1px solid #000;background:#111;vertical-align:middle}.faq-rank-epaulet i{display:block;width:3px;background:#f0c22f;box-shadow:inset 0 0 0 1px #d69f15}.faq-awards-pill{display:inline-block;border:1px solid #777;border-radius:5px;background:#eee;padding:3px 6px;font-size:11px;font-weight:bold;line-height:13px}
   </style>
   <style>
     .mobile-mode-trigger{display:inline-block;cursor:pointer;user-select:none}
@@ -819,6 +871,39 @@
     <section class="faq-section faq-concept-section">
       <div class="faq-section-title">КОНЦЕПЦІЯ АВІАКОМПАНІЇ</div>
       <img class="faq-concept-img" data-ucaa-img-src="assets/banners/ucaa-concept.jpg" alt="Концепція авіакомпанії UCAA">
+      <div class="faq-join">
+        <div class="fj-hello">
+          <h3>✈️ ВІТАЄМО, ДРУЖЕ! ✈️</h3>
+          <p class="fj-lead"><strong>Ukraine Classic Air Alliance (UCAA)</strong> — дві сторони одного альянсу:</p>
+          <div class="fj-sides">
+            <div class="fj-side net"><div class="fj-side-h"><b>📈</b>Розвиток і майбутнє <span class="fj-cs">UKL</span></div><ul class="fj-list"><li><b>📦</b><span>Польоти в мережі <strong>VATSIM / IVAO</strong> під позивним <strong>UKL</strong> у власних лівреях, наслідуючи традиції вантажоперевезень реальної української авіакомпанії <strong>Ukraine Alliance</strong> (з 2019 року не працює, але позивний відомий диспетчерам).</span></li><li><b>👥</b><span>Виконання перевезень пасажирськими літаками популярних типів для фінансування підтримки історичної мережі і флоту, а також спільні польоти у NewSky.</span></li><li><b>🛩️</b><span>Розвиток регіонального авіасполучення всередині України на C208, F100, Ан-2 та ін.</span></li></ul></div>
+            <div class="fj-side hist"><div class="fj-side-h"><b>🏛️</b>Історія української авіації</div><p>Віртуальний альянс українських авіакомпаній, які реально існували й літали. Вас чекає реконструкція історичних регулярних маршрутів, типів літаків і розкладів.</p><div class="fj-facts"><span>✈️ 20+ українських АК</span><span>🗺️ 800+ реальних маршрутів</span><span>🕰️ реальна частотність рейсів</span><span>🛫 від Ан-2 до Boeing 777F</span><span>📅 розклад під кожен літак</span><span>🎨 лівреї для кожного рейсу</span><span>💵 заробляй долари за рейси</span><span>🏆 челенджі та нагороди</span></div></div>
+          </div>
+          <div class="fj-intro-wrap"><span class="fj-ar r" aria-hidden="true"><i>›</i><i>›</i><i>›</i></span><a class="fj-intro-video" href="https://www.youtube.com/watch?v=bg9kV5e2wDo&amp;t=9s" target="_blank" rel="noopener" title="Відео: як почати літати за UCAA"><img src="assets/banners/startucaa.jpg" loading="lazy" alt="Як почати літати за UCAA — відео на YouTube"></a><span class="fj-ar l" aria-hidden="true"><i>‹</i><i>‹</i><i>‹</i></span></div>
+        </div>
+        <div class="fj-why"><b class="ic">💡</b><p>Ми літаємо через <strong>NewSky</strong> — клієнт (трекер) польотів, де бронюються рейси і відстежується ваш політ. Це свого роду онлайн-мережа: у симуляторі ви бачите інших реальних пілотів у реальних лівреях, але <strong>без обов'язкових онлайн-диспетчерів</strong>, як у VATSIM / IVAO. Ідеально для новачків або як проміжний етап перед VATSIM / IVAO. Комбінуй <strong>NewSky + OBSERVER MODE у VATSIM</strong>, аби влитись у «дорослий» онлайн-двіж!</p></div>
+        <div class="fj-steps">
+          <div class="fj-step"><div class="fj-num">🖥</div><div><h4>1. Що потрібно</h4><p>Потрібен <strong>MSFS 2020 / 2024</strong> або <strong>X-Plane 11 / 12</strong> і подивитись відео <a href="https://www.youtube.com/watch?v=bg9kV5e2wDo&amp;t=9s" target="_blank" rel="noopener">«ЯК ПОЧАТИ ЛІТАТИ ЗА UCAA»</a>. Якщо вам не зручно дивитись відео, ось покрокова інструкція.</p><p style="margin-top:5px">Додатково знадобиться лише клієнт NewSky, який працює «у фоні»: відстежує політ, рахує FPM при посадці, оцінює політ у балах і передає дані польоту на цей сайт.</p></div></div>
+          <div class="fj-arrow"></div>
+          <div class="fj-step"><div class="fj-num">📝</div><div><h4>2. Реєстрація і клієнт NewSky</h4><p>Створіть безкоштовний акаунт пілота і скачайте клієнт — усе на сайті NewSky. Під час польоту клієнт має бути відкритий: на початку натисніть «почати», після посадки — «закінчити рейс».</p><a class="fj-btn" href="https://newsky.app/pilot/register" target="_blank" rel="noopener">Зареєструватись у NewSky</a> <a class="fj-btn" href="https://download.newsky.app/newsky_setup_0.0.741.exe" rel="noopener">Скачати клієнт NewSky (Windows)</a></div></div>
+          <div class="fj-arrow"></div>
+          <div class="fj-step"><div class="fj-num">🎓</div><div><h4>3. Пробний політ за NewSky Academy</h4><p>Свого роду вступний іспит перед вступом до UCAA: <a href="https://newsky.app/pilot/flights/add" target="_blank" rel="noopener">виконайте будь-який політ з клієнтом NewSky за NewSky Academy</a> і познайомтесь з інтерфейсом клієнта.</p></div></div>
+          <div class="fj-arrow"></div>
+          <div class="fj-step"><div class="fj-num">🤝</div><div><h4>4. JOIN — вступайте до UCAA</h4><p>Вступайте до UCAA і <a href="https://newsky.app/pilot/flights/add" target="_blank" rel="noopener">виконуйте свій перший політ за UCAA</a>, вибравши Ukraine Classic Air Alliance під час бронювання рейсу!</p><a class="fj-btn yel" href="https://newsky.app/airline/ukl/join" target="_blank" rel="noopener">JOIN — вступити до UCAA</a></div><a class="fj-pic" href="https://newsky.app/airline/ukl/join" target="_blank" rel="noopener" title="Долучитись до UCAA"><img src="assets/banners/33.png" loading="lazy" alt="Долучитись до Ukraine Classic Air Alliance"></a></div>
+          <div class="fj-arrow"></div>
+          <div class="fj-step final"><div class="fj-num">🚀</div><div><h4>5. Літайте з нами!</h4><p>Після першого рейсу за UCAA ваш профіль з'явиться на цьому сайті (<a href="pilot-cabinet.html#pilots">Пілоти</a>), а пароль від персонального кабінету прийде у приватні повідомлення NewSky. Сайт бере дані з NewSky і допомагає вибирати рейси, рахувати прибуток і вести статистику пілота й авіакомпанії ще реалістичніше. Разом з тим, користуватись цим сайтом не обов'язково — це виключно за бажанням!</p></div><a class="fj-pic" href="pilot-cabinet.html#dashboard" title="Відкрити Диспетчерську"><img src="assets/banners/cabinet-pilota_update.gif" loading="lazy" alt="Кабінет пілота — Диспетчерська"></a>
+            <div class="fj-perks">
+              <a href="pilot-cabinet.html#company"><b class="ic">🗺️</b><span><strong>Флот і рейси</strong><br>рейси з гарячими бонусами</span></a>
+              <a href="pilot-cabinet.html#dashboard"><b class="ic">📊</b><span><strong>Диспетчерська</strong><br>прибуток і статистика</span></a>
+              <a href="pilot-cabinet.html#faq"><b class="ic">🏅</b><span><strong>Рейтинги й нагороди</strong><br>вінки, ромби, звання</span></a>
+              <div class="glow"><b class="ic">🎡</b><span><strong>Щоденна рулетка</strong><br>безкоштовна прокрутка щодня</span></div>
+              <div class="glow"><b class="ic">🏢</b><span><strong>Свій офіс і дім</strong><br>облаштуйте кабінет пілота</span></div>
+              <div><b class="ic">👥</b><span><strong>Літайте з друзями</strong><br>у VATSIM / IVAO або без них</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="fj-discord"><a href="https://discord.gg/7tSkgz2BUv" target="_blank" rel="noopener"><img src="assets/banners/22.png" loading="lazy" alt="Discord Kazuar Avia"></a><span>Питання, допомога і спілкування — у нашому <a href="https://discord.gg/7tSkgz2BUv" target="_blank" rel="noopener"><strong>Discord Kazuar Avia</strong></a> 💬</span></div>
+      </div>
       <div class="faq-note"><p>Призначення кожного літака UCAA описано при кліку на картинку лівреї у вкладці <a href="pilot-cabinet.html#company">Флот і Рейси</a>.</p><p>Опис кожного рейсу доступний при кліку на номер рейсу у Карті маршрутів 📅 для літаків UCAA.</p></div>
     </section>
 
@@ -944,9 +1029,9 @@ document.querySelector('.close').onclick=()=>document.querySelector('#pilotDialo
 <script type="application/x-ucaa-deferred" data-ucaa-script-src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script type="application/x-ucaa-deferred" data-ucaa-script-src="js/ferry-airspace.js?v=20261018-crimea-1"></script>
 <script type="application/x-ucaa-deferred" data-ucaa-script-src="js/flight-block-time.js?v=20261017-1"></script>
-<script type=application/x-ucaa-deferred data-ucaa-script-type=module data-ucaa-script-src=js/pilot-cabinet.js?v=20261128-ur-azp></script>
+<script type=application/x-ucaa-deferred data-ucaa-script-type=module data-ucaa-script-src=js/pilot-cabinet.js?v=20261207-join-faq></script>
 <script type=application/x-ucaa-deferred data-ucaa-script-type=module data-ucaa-script-src=js/company.js?v=20261127-fixed-periods-2></script>
-<script type=application/x-ucaa-deferred data-ucaa-script-src=js/iso-cabinet.js?v=20261128-wall-posters-1></script>
+<script type=application/x-ucaa-deferred data-ucaa-script-src=js/iso-cabinet.js?v=20261207-reg-link-5></script>
 <script type=application/x-ucaa-deferred data-ucaa-script-src=js/company-filter.js?v=20261127-mobile-4></script>
 </body>
 </html>

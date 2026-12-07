@@ -904,6 +904,10 @@
   .devlogin form{display:flex;flex-direction:column;gap:4px;align-items:stretch;width:220px;margin:0}
   .devlogin form input{flex:1;min-width:0}
   .devlogin .cap{font-size:11px;font-weight:bold;color:#0b6f7a;text-transform:uppercase;letter-spacing:.4px}
+  .devlogin .caprow{display:flex;align-items:baseline;justify-content:space-between;gap:4px;white-space:nowrap}
+  .devlogin .caprow .cap{font-size:11px!important}
+  .devlogin .caprow .cap.reg{color:#e8590c;text-decoration:underline;cursor:pointer}
+  .devlogin .caprow .cap.reg:hover{color:#ff7a1a}
   .devlogin .cap .adm{color:#888;font-weight:normal;text-transform:none;letter-spacing:0;text-decoration:none}
   tr.devcab-money .devcab-sep{margin:0 4px;color:#bbb}
   /* телефон: таблиця стає сіткою з order у клітинок — наші 3 поля в самий низ, у своєму порядку */
@@ -3343,7 +3347,7 @@
       return;
     }
     box.innerHTML = `<form method="post" action="#" autocomplete="on">
-      <span class="cap">✈ Вхід для пілотів</span>
+      <div class="caprow"><span class="cap">Вхід для пілотів ✈</span><a class="cap reg" href="pilot-cabinet.html#faq" title="Покрокова інструкція для новачків">Як долучитись?</a></div>
       <div class="row"><input name="username" type="text" autocomplete="username" placeholder="ID NewSky або нікнейм" required><span class="help" tabindex="0" aria-label="Що вводити?">?<span class="tip">
         <b>Логін</b> — ваш ID пілота NewSky (як в адресі профілю: #profile/…) або нікнейм, як у NewSky. Великі чи малі букви — неважливо.<br>
         <b>Пароль</b> — надсилає адміністратор в особисті NewSky. При першому вході сайт попросить змінити його на свій.</span></span></div>
