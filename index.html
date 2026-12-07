@@ -6347,10 +6347,22 @@ function getVatsimFlightMatchKeys(pilot) {
     const airline = m[1];
     const number = m[2];
 
+    // номер рахується тільки разом з маршрутом (виліт|прибуття),
+    // щоб чужий RYR888 не злився з нашим 888 на іншому маршруті
+    const fp = pilot?.flight_plan || {};
+    const route = flightMatchRoute(fp.departure, fp.arrival);
+    if (!route) return [];
+
     return [
-        `${airline}${number}`, // UKL788W
-        number                  // 788W
+        `${airline}${number}${route}`, // UKL788W|UKBB|UKLL
+        `${number}${route}`             // 788W|UKBB|UKLL
     ];
+}
+
+function flightMatchRoute(dep, arr) {
+    dep = normalizeFlightMatchText(dep || "");
+    arr = normalizeFlightMatchText(arr || "");
+    return dep && arr ? `|${dep}|${arr}` : "";
 }
 
 function getNewSkyFlightMatchKeys(flight) {
@@ -6362,9 +6374,12 @@ function getNewSkyFlightMatchKeys(flight) {
     // якщо раптом NewSky дасть не 788W, а UKL788W
     number = number.replace(/^[A-Z]{3}(?=\d)/, "");
 
+    const route = flightMatchRoute(flight?.dep?.icao, flight?.arr?.icao);
+    if (!route) return [];
+
     return [
-        `${airline}${number}`, // UKL788W
-        number                  // 788W
+        `${airline}${number}${route}`, // UKL788W|UKBB|UKLL
+        `${number}${route}`             // 788W|UKBB|UKLL
     ];
 }
 
@@ -7313,11 +7328,8 @@ const arr =
 // той самий пілот у VATSIM під іншим позивним — показано в його рядку
 if (flight._vatsimLinked) return false;
 
-// якщо рейс є у VATSIM
-if (vatsimFlightNumbers.has(flightNumber)) {
-
-    // зберігаємо для badge
-    matchedNewSkyFlights[flightNumber] = flight;
+// якщо рейс є у VATSIM (той самий номер і маршрут)
+if (hasMatchingNewSkyFlight(vatsimFlightNumbers, flight)) {
 
     // не показуємо окремим рядком
     return false;
@@ -9008,10 +9020,13 @@ window.ukraineFlightListVisible = true;
 window.ukraineGroundVisible = false;
 
   function updateMapLabelLayer() {
-    // Keep geographic labels available at every zoom; CARTO selects detail per tile zoom.
-    map.getContainer().classList.toggle("ukraine-map-default-zoom",
-      window.ukraineAirportsVisible && map.getZoom() === defaultZoom);
-    if (!map.hasLayer(labelsLayer)) {
+    // Стандартний вигляд (базовий масштаб + аеропорти): англійських підписів підкладки нема,
+    // тільки наші українські; при наближенні або без аеропортів — підписи CARTO повертаються.
+    const isDefault = window.ukraineAirportsVisible && map.getZoom() === defaultZoom;
+    map.getContainer().classList.toggle("ukraine-map-default-zoom", isDefault);
+    if (isDefault) {
+      if (map.hasLayer(labelsLayer)) map.removeLayer(labelsLayer);
+    } else if (!map.hasLayer(labelsLayer)) {
       labelsLayer.addTo(map);
     }
   }
