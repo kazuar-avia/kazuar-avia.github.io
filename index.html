@@ -6369,11 +6369,76 @@ function getNewSkyFlightMatchKeys(flight) {
 }
 
 function hasMatchingNewSkyFlight(vatsimFlightNumbers, flight) {
+    if (flight && flight._vatsimLinked) return true;
     return getNewSkyFlightMatchKeys(flight)
         .some(key => vatsimFlightNumbers.has(key));
 }
 
+// =========================
+// ПІЛОТИ, ЩО ЛІТАЮТЬ У VATSIM ПІД ІНШИМ ПОЗИВНИМ
+// VATSIM ID → ім'я пілота в NewSky (як на сайті, без різниці великих/малих).
+// Рейс NewSky зливається з рейсом VATSIM, якщо збігається маршрут (виліт і прибуття).
+// Без списку теж зливається, якщо маршрут той самий і схожі ім'я + прізвище
+// (напр. «Bondarenko Matvii U.» = «Bond Matvii»).
+// =========================
+const VATSIM_PILOT_LINKS = {
+    1956880: ["Bond Matvii"]      // Bondarenko Matvii U. (WRC, UTN…)
+    // Назар (NewSky «Nazar Pilot»): дописати сюди його VATSIM ID → ["Nazar Pilot"]
+    // Roman Zavialov, Alex Zaugarov, Andrii Moskalenko — зливаються самі за іменем
+};
+
+function pilotNameTokens(s) {
+    return String(s || "")
+        .toLowerCase()
+        .replace(/[^a-zа-яіїєґ'\s-]/gi, " ")
+        .split(/[\s'-]+/)
+        .filter(t => t.length >= 3);
+}
+
+// схоже ім'я: щонайменше 2 слова збігаються (або одне — початок іншого, від 4 літер)
+function pilotNamesLookAlike(a, b) {
+    const ta = pilotNameTokens(a), tb = pilotNameTokens(b);
+    let hits = 0;
+    const used = new Set();
+    ta.forEach(x => {
+        const j = tb.findIndex((y, k) => !used.has(k) && (
+            x === y ||
+            (Math.min(x.length, y.length) >= 4 && (x.startsWith(y) || y.startsWith(x)))
+        ));
+        if (j > -1) { used.add(j); hits++; }
+    });
+    return hits >= 2;
+}
+
+function isSameVatsimNewSkyPilot(pilot, flight) {
+    const nsName = flight?.pilot?.fullname || "";
+    const listed = VATSIM_PILOT_LINKS[pilot?.cid];
+    if (listed && listed.some(n => n.toLowerCase().trim() === nsName.toLowerCase().trim())) return true;
+    return pilotNamesLookAlike(pilot?.name, nsName);
+}
+
+// той самий пілот + той самий маршрут, але інший позивний → один рейс
+function linkVatsimNewSkyByPilot(pilots, newSkyFlights) {
+    newSkyFlights.forEach(f => { delete f._vatsimLinked; });
+    pilots.forEach(pilot => {
+        delete pilot._newSkyLinked;
+        const fp = pilot.flight_plan || {};
+        if (!fp.departure || !fp.arrival) return;
+        const flight = newSkyFlights.find(f =>
+            !f._vatsimLinked &&
+            (f.dep?.icao || "") === fp.departure &&
+            (f.arr?.icao || "") === fp.arrival &&
+            isSameVatsimNewSkyPilot(pilot, f)
+        );
+        if (flight) {
+            flight._vatsimLinked = true;
+            pilot._newSkyLinked = flight;
+        }
+    });
+}
+
 function findMatchedNewSkyFlightForPilot(matchedNewSkyFlights, pilot) {
+    if (pilot && pilot._newSkyLinked) return pilot._newSkyLinked;
     const keys = getVatsimFlightMatchKeys(pilot);
 
     for (const key of keys) {
@@ -6530,6 +6595,9 @@ newSkyFlights.forEach(flight => {
         });
     }
 });
+
+// інший позивний, але той самий пілот і маршрут
+linkVatsimNewSkyByPilot(pilots, newSkyFlights);
 
 renderTrafficFilterMenus(
     collectTrafficAirportOptions(pilots, newSkyFlights, 'dep', vatsimFlightNumbers),
@@ -7241,6 +7309,9 @@ const dep =
     flight.dep?.icao || '';
 const arr =
     flight.arr?.icao || '';
+
+// той самий пілот у VATSIM під іншим позивним — показано в його рядку
+if (flight._vatsimLinked) return false;
 
 // якщо рейс є у VATSIM
 if (vatsimFlightNumbers.has(flightNumber)) {
