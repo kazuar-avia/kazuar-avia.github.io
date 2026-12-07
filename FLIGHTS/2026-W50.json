@@ -457,6 +457,195 @@
                         "elev": 362
                     }
                 }
+            },
+            {
+                "_id": "6b16d1f4d962ff40f199d203",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "191",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 183,
+                    "cargo": 33,
+                    "weights": {
+                        "cargo": 3762
+                    }
+                },
+                "depTime": "2026-12-07T15:55:00.000Z",
+                "duration": 195,
+                "arrTime": "2026-12-07T19:10:00.000Z",
+                "depTimeAct": "2026-12-07T15:53:10.548Z",
+                "delay": -39,
+                "takeoffTimeAct": "2026-12-07T15:57:47.836Z",
+                "durationAct": 153,
+                "arrTimeAct": "2026-12-07T18:30:56.453Z",
+                "open": "2026-12-07T15:41:03.987Z",
+                "close": "2026-12-07T18:37:10.818Z",
+                "rating": 6.98,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1072,
+                        "fuel": 6806,
+                        "expenses": 15018,
+                        "penalties": 0,
+                        "revenue": 47019,
+                        "balance": 32001,
+                        "prices": {
+                            "ticketPrice": 216,
+                            "cargoUnitPrice": 227,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 183,
+                            "cargo": 33,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 183
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6156,
+                        "aircraft": 6200,
+                        "handling": 1339,
+                        "landing": 1323
+                    },
+                    "revenue": {
+                        "tickets": 39528,
+                        "cargo": 7491
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 6.37m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -27,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (157m from threshold before 209m min accepted)",
+                            "penalty": {
+                                "points": -37,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.78,
+                                        "rate": 988
+                                    },
+                                    "weather": {
+                                        "windDir": 14.36,
+                                        "windSpd": 3.18,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Uncomfortable touchdown: 1.78G (988 ft/min, normal  conditions)<br/>Distance from threshold: 157m (accepted range: 209-838m)<br/>Average centerline deviation: 4.47m<br/>Max centerline deviation: 6.37m",
+                            "penalty": {
+                                "points": -88,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.78,
+                                        "rate": 988
+                                    },
+                                    "weather": {
+                                        "windDir": 14.36,
+                                        "windSpd": 3.18,
+                                        "windX": -1.38
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Late landing configuration (at 891ft) below airline SOP altitude of 1000ft above airport level",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "flaps",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-07T15:34:12.280Z",
+                "updatedAt": "2026-12-07T18:37:10.915Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UBBB",
+                    "name": "Heydar Aliyev International Airport",
+                    "city": "Baku",
+                    "location": {
+                        "lat": 40.47278,
+                        "lon": 50.050931,
+                        "elev": 10
+                    }
+                },
+                "actArr": {
+                    "icao": "UBBB",
+                    "name": "Heydar Aliyev International Airport",
+                    "city": "Baku",
+                    "location": {
+                        "lat": 40.47278,
+                        "lon": 50.050931,
+                        "elev": 10
+                    }
+                }
             }
         ]
     },
