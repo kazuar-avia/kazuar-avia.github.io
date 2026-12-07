@@ -2331,8 +2331,15 @@ body.ukraine-map-fullscreen-active .site-nav1,
 body.ukraine-map-fullscreen-active .site-nav2,
 body.ukraine-map-fullscreen-active .site-nav3,
 body.ukraine-map-fullscreen-active .site-nav4,
-body.ukraine-map-fullscreen-active .site-nav5 {
+body.ukraine-map-fullscreen-active .site-nav5,
+body.ukraine-map-fullscreen-active .site-nav-wx {
     display: none !important;
+}
+
+/* «Вибери DEP/ARR для LIVE WEATHER» стоїть вище за карту (щоб меню перекривало маленьку карту),
+   тому на весь екран його треба ховати окремо */
+body.ukraine-map-fullscreen-active .sort-group.sort-weather {
+    visibility: hidden !important;
 }
 
 #ukraine-live-map.ukraine-map-fullscreen .leaflet-control-zoom a,
