@@ -45,7 +45,7 @@ main>section{min-height:0}
 .desk{cursor:pointer}
 .cal .blank{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#f3f6f7,#f3f6f7 10px,#e9eef0 10px,#e9eef0 20px);color:#8a9aa1;font-weight:700;font-size:clamp(11px,1.5vw,18px);text-align:center;line-height:1.4}
 /* настільний календар: горизонтальний, «будиночок» зі спіраллю */
-.desk{position:relative;z-index:1;width:min(calc(37vw - 140px),calc((100vh - 470px) * 1.42));min-width:200px;aspect-ratio:210/148;
+.desk{position:relative;z-index:1;width:min(calc(37vw - 140px),calc((100vh - 470px) * 1.42));min-width:200px;aspect-ratio:210/150;
   transform:rotateY(20deg) rotateX(7deg) rotateZ(1deg);transform-style:preserve-3d;transition:transform .35s;}
 .desk:hover{transform:rotateY(12deg) rotateX(5deg) rotateZ(.5deg)}
 .desk .back{position:absolute;left:3%;right:3%;top:-7%;bottom:-8%;background:linear-gradient(160deg,#eef1f2,#b9c3c8);
@@ -240,7 +240,7 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
     <footer class="months" id="months"></footer>
     <div class="bottombar">
       <div class="cnt" id="cnt"></div>
-      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>14 сторінок, щоб надрукувати самому</small></button>
+      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>13 сторінок 21×15 см, 300 dpi</small></button>
       <button class="big-btn or" id="btnOrder">🛒 Замовити (ПОКИ НЕ ПРАЦЮЄ)<small>друкований календар з доставкою (Україна або ЄС)</small></button>
     </div>
   </section>
@@ -269,6 +269,8 @@ const MONTHS_EN = ['January','February','March','April','May','June','July','Aug
 const SHORT  = ['Січ','Лют','Бер','Кві','Тра','Чер','Лип','Сер','Вер','Жов','Лис','Гру','Титул','Автори'];
 const RX = /^(\d{1,2})_(\d{1,2})(?:_(.+))?\.(jpe?g|png|webp)$/i;
 const KEY = 'kazuar_cal_' + CFG.year;
+// на локальній копії беремо оригінали PNG (на сайті лежать JPEG з тими самими назвами)
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
 /* ================= парсинг авторів з authors.js ================= */
 const AUTHORS_MAP = {};
@@ -308,13 +310,13 @@ const OV_MONTH_DEF = {
   13: {p:'top', s:'right', sp:'top', ss:'right'}
 };
 const OV_FILE_DEF = {
-  '13_04_Vatsim-event.png': {p:'top', s:'left', sp:'top', ss:'left', cd:'#ffffff', cn:'#ffffff'}
+  '13_04_Vatsim-event': {p:'top', s:'left', sp:'top', ss:'left', cd:'#ffffff', cn:'#ffffff'}
 };
 const ovKey = (mm, file) => mm === 13 && file ? file : mm;
 function ovOf(mm, file){
   const f = file !== undefined ? file : (mm === m && cur() ? cur().file : (chosen[mm] || (data[mm] && data[mm][0] ? data[mm][0].file : '')));
   const k = ovKey(mm, f);
-  const v = Object.assign({}, OV_DEF, OV_MONTH_DEF[mm], f && OV_FILE_DEF[f], ovl[k]);
+  const v = Object.assign({}, OV_DEF, OV_MONTH_DEF[mm], f && OV_FILE_DEF[f.replace(/\.[^.]+$/, '')], ovl[k]);
   if (ovl[k] && ovl[k].c === 'white' && !ovl[k].cd) v.cd = v.cn = '#ffffff';   // старе збереження (чорні/білі)
   delete v.c; return v;
 }
@@ -322,14 +324,14 @@ function ovOf(mm, file){
 // D — будні (overlay/09_wd_top.png), W — вихідні (09_we_top.png), N — назва місяця (09_name_top_left.png)
 function ovLayers(mm, file){
   if (mm === 13) {
-    const v = ovOf(13, file), q = '?v=4', out = [];
+    const v = ovOf(13, file), q = '?v=5', out = [];
     const sameCorner = !v.hn && v.p === v.sp && v.s === v.ss;
     if (!v.hd) out.push({k:'D', url:`overlay/13_year_${v.p}_${v.s}${sameCorner ? '_s' : ''}.png${q}`, col:v.cd});
     if (!v.hn) out.push({k:'N', url:`overlay/13_sub_${v.sp}_${v.ss}.png${q}`, col:v.cn});
     return out;
   }
   if (!(mm >= 1 && mm <= 12)) return [];
-  const v = ovOf(mm, file), p = `overlay/${String(mm).padStart(2,'0')}_`, q = '?v=3', out = [];
+  const v = ovOf(mm, file), p = `overlay/${String(mm).padStart(2,'0')}_`, q = '?v=5', out = [];
   if (!v.hd) out.push({k:'D', url:`${p}wd_${v.p}.png${q}`, col:v.cd}, {k:'W', url:`${p}we_${v.p}.png${q}`, col:v.cw});
   if (!v.hn) out.push({k:'N', url:`${p}name_${v.p}_${v.s}.png${q}`, col:v.cn});
   return out;
@@ -341,8 +343,8 @@ function setOv(prefix, mm, file){
     else el.style.display = 'none'; }
 }
 const $ = id => document.getElementById(id);
-// вписати кадр пропорції √2 у вільне місце
-const RATIO = Math.SQRT2;
+// вписати кадр пропорції 21×15 у вільне місце
+const RATIO = 210 / 150;                      // сторінка 21×15 см
 function fitFrame(fr, w, h){ if (w <= 0 || h <= 0) return; const fw = Math.min(w, h * RATIO); fr.style.width = fw + 'px'; fr.style.height = fw / RATIO + 'px'; }
 function fitFrames(){
   const st = $('stage'), cs = getComputedStyle(st);
@@ -365,11 +367,15 @@ function build(files){
   files.forEach(f => {
     const g = RX.exec(f); if (!g) { bad.push(f); return; }
     const mm = +g[1], oo = +g[2]; if (mm < 1 || mm > 13) return;
-    data[mm].push({file:f, url:encodeURIComponent(f), opt:oo, place:(g[3]||'').replace(/_/g,' ')});
+    data[mm].push({file:f, url:encodeURIComponent(LOCAL ? f.replace(/\.(webp|jpe?g)$/i, '.png') : f), opt:oo, place:(g[3]||'').replace(/_/g,' ')});
   });
   for (let i = 1; i <= 13; i++) data[i].sort((a,b) => a.opt - b.opt);
   // забрати вибір, якого вже немає у файлах
   if (bad.length) { console.warn('manifest.js: неправильні назви:', bad); setTimeout(() => toast('Неправильна назва у manifest.js: ' + bad.join(', ')), 600); }
+  // старий вибір з .webp/.png → той самий файл з новим розширенням (.jpg), щоб не загубився
+  const base = s => String(s).replace(/\.[^.]+$/, '');
+  for (const k in chosen) { const x = data[k] && data[k].find(x => x.file !== chosen[k] && base(x.file) === base(chosen[k])); if (x) chosen[k] = x.file; }
+  for (const k in ovl) { if (!/\./.test(k)) continue; const x = data[13].find(x => x.file !== k && base(x.file) === base(k)); if (x && !ovl[x.file]) { ovl[x.file] = ovl[k]; delete ovl[k]; } }
   for (const k in chosen) if (!data[k] || !data[k].some(x => x.file === chosen[k])) delete chosen[k];
   // за замовчуванням для кожного місяця вибираємо першого кандидата ("01")
   for (let i = 1; i <= 13; i++) if (!chosen[i] && data[i].length) chosen[i] = data[i][0].file;
@@ -724,12 +730,12 @@ function drawOrder(){
 }
 
 /* ================= PDF (збирається в браузері, сервер не навантажує) ================= */
-// сторінка A4 альбомна; картинка 2480×1754 (~210 dpi на A4, 300 dpi на A5) + накладка → JPEG
-const PDF_W = 2480, PDF_H = 1754, PDF_Q = 0.9;
+// сторінка 21×15 см; 2480×1772 px = 300 dpi; картинка + накладка → JPEG
+const PDF_W = 2480, PDF_H = 1772, PDF_Q = 0.92;
 const loadImg = src => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => bad(src); i.src = src; });
 
 function pdfFromJpegs(jpgs){
-  const PW = 841.89, PH = 595.28, enc = new TextEncoder(), parts = [], offs = [];
+  const PW = 595.28, PH = 425.20, enc = new TextEncoder(), parts = [], offs = [];
   let len = 0;
   const put = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
   const obj = (n, body) => { offs[n] = len; put(`${n} 0 obj\n`); body(); put('\nendobj\n'); };
@@ -769,7 +775,7 @@ async function drawPage(g, k, it, w = PDF_W, h = PDF_H){
   }
 }
 
-// згенерувати сторінку авторів (14-та сторінка) на полотні 2480×1754
+// згенерувати сторінку авторів (тільки перегляд на сайті, у PDF не йде) на полотні 2480×1772
 function drawAuthorsPage(g){
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, PDF_W, PDF_H);
@@ -858,19 +864,17 @@ function getAuthorsPreviewUrl(){
   return _authorsPreviewUrl;
 }
 
-// «⬇ Завантажити» — готова сторінка з накладкою у рідній роздільній здатності оригіналу
+// «⬇ Завантажити» — PDF з однією готовою сторінкою 21×15 см, 300 dpi
 $('btnDlOne').onclick = async e => {
   e.preventDefault();
   const it = cur(), a = $('btnDlOne'); if (!it || a.dataset.busy) return;
   a.dataset.busy = 1; const label = a.textContent; a.textContent = '⏳ Готуємо…';
   try {
-    const srcImg = await loadImg(it.url);
-    const w = srcImg.naturalWidth || 1700, h = srcImg.naturalHeight || 1200;
-    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
-    await drawPage(cv.getContext('2d'), m, it, w, h);
+    const cv = document.createElement('canvas'); cv.width = PDF_W; cv.height = PDF_H;
+    await drawPage(cv.getContext('2d'), m, it);
     const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.95));
-    const url = URL.createObjectURL(blob), dl = document.createElement('a');
-    dl.href = url; dl.download = `Kazuar-Avia-${CFG.year}-${it.file.replace(/\.[^.]+$/, '')}.jpg`;
+    const url = URL.createObjectURL(pdfFromJpegs([new Uint8Array(await blob.arrayBuffer())])), dl = document.createElement('a');
+    dl.href = url; dl.download = `Kazuar-Avia-${CFG.year}-${it.file.replace(/\.[^.]+$/, '')}_${new Date().toTimeString().slice(0, 8).replace(/:/g, '-')}.pdf`;
     document.body.appendChild(dl); dl.click(); dl.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch (err) { console.error(err); toast('Не вдалося підготувати картинку'); }
@@ -890,7 +894,7 @@ $('btnPdf').onclick = async () => {
   try {
     const cv = document.createElement('canvas'); cv.width = PDF_W; cv.height = PDF_H;
     const g = cv.getContext('2d'), jpgs = [];
-const totalPages = order13.length + 1;
+    const totalPages = order13.length;
     for (let n = 0; n < order13.length; n++){
       const k = order13[n], it = chosenItem(k) || data[k][0];
       btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${n + 1} з ${totalPages}</small>`;
@@ -898,13 +902,10 @@ const totalPages = order13.length + 1;
       const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
       jpgs.push(new Uint8Array(await blob.arrayBuffer()));
     }
-    btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${totalPages} з ${totalPages}</small>`;
-    drawAuthorsPage(g);
-    const authorsBlob = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
-    jpgs.push(new Uint8Array(await authorsBlob.arrayBuffer()));
-
     const url = URL.createObjectURL(pdfFromJpegs(jpgs));
-    const a = document.createElement('a'); a.href = url; a.download = `Kazuar-Avia-calendar-${CFG.year}.pdf`;
+    // унікальна назва (час), щоб Windows не підсовував старий файл з тією ж назвою
+    const stamp = new Date().toTimeString().slice(0, 8).replace(/:/g, '-');
+    const a = document.createElement('a'); a.href = url; a.download = `Kazuar-Avia-calendar-${CFG.year}_${stamp}.pdf`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     toast('PDF готовий ✓');
