@@ -780,5 +780,210 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "653037e6139a4e9a333116c1",
+        "fullname": "Roman Zavialov",
+        "avatar": "default",
+        "flights": [
+            {
+                "_id": "6b16735dd962ff40f192d58e",
+                "aircraft": {
+                    "_id": "69847d4e9da57b990a58cf4f",
+                    "name": "Airbus A350-900",
+                    "customName": "Dry Lease l A350-900",
+                    "icao": "A359"
+                },
+                "type": "pax",
+                "flightNumber": "6104",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 352,
+                    "cargo": 46,
+                    "weights": {
+                        "cargo": 5980
+                    }
+                },
+                "depTime": "2026-12-07T09:20:00.000Z",
+                "duration": 170,
+                "arrTime": "2026-12-07T12:10:00.000Z",
+                "depTimeAct": "2026-12-07T09:42:14.868Z",
+                "delay": 34,
+                "takeoffTimeAct": "2026-12-07T09:48:39.882Z",
+                "durationAct": 176,
+                "arrTimeAct": "2026-12-07T12:44:11.953Z",
+                "open": "2026-12-07T09:42:03.882Z",
+                "close": "2026-12-07T12:50:54.276Z",
+                "rating": 7.01,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1190,
+                        "fuel": 17451,
+                        "expenses": 41468,
+                        "penalties": 1408,
+                        "revenue": 90792,
+                        "balance": 47916,
+                        "prices": {
+                            "ticketPrice": 178,
+                            "cargoUnitPrice": 186,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 1,
+                                "fuel": 0.8,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 352,
+                            "cargo": 46,
+                            "paxByClass": {
+                                "F": 22,
+                                "C": 44,
+                                "Y": 286
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 15783,
+                        "aircraft": 21440,
+                        "handling": 2545,
+                        "landing": 1700
+                    },
+                    "revenue": {
+                        "tickets": 82236,
+                        "cargo": 8556
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 8 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 1408
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 18.24m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -224,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 330.04,
+                                        "windSpd": 3.82,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (972m from threshold beyond 757m max accepted)",
+                            "penalty": {
+                                "points": -75,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 330.04,
+                                        "windSpd": 3.82,
+                                        "windX": 1.35
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.16G (200 ft/min, normal  conditions)<br/>Distance from threshold: 972m (accepted range: 189-757m)<br/>Average centerline deviation: 5.40m<br/>Max centerline deviation: 18.24m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 330.04,
+                                        "windSpd": 3.82,
+                                        "windX": 1.35
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-07T08:50:37.432Z",
+                "updatedAt": "2026-12-07T12:50:54.369Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "ENBR",
+                    "name": "Bergen Airport, Flesland",
+                    "city": "Bergen",
+                    "location": {
+                        "lat": 60.2934,
+                        "lon": 5.21814,
+                        "elev": 170
+                    }
+                },
+                "actArr": {
+                    "icao": "ENBR",
+                    "name": "Bergen Airport, Flesland",
+                    "city": "Bergen",
+                    "location": {
+                        "lat": 60.2934,
+                        "lon": 5.21814,
+                        "elev": 170
+                    }
+                }
+            }
+        ]
     }
 ]
