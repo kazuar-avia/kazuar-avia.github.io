@@ -130,37 +130,12 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
 .big-btn{flex:1 1 190px;padding:12px 10px;border-radius:12px;text-align:center;font-weight:700;font-size:21px;display:flex;flex-direction:column;justify-content:center;line-height:1.2;transition:.15s}
 .big-btn small{display:block;font-size:12px;font-weight:400;opacity:.85;margin-top:3px}
 .big-btn.dl{background:#fff;color:var(--brand);border:2px solid var(--brand)} .big-btn.dl:hover:not(:disabled){background:#e6f3f6}
-.big-btn.or{background:var(--brand);color:#fff;border:2px solid var(--brand)} .big-btn.or:hover:not(:disabled){background:var(--brand-d)}
 /* ---------- лайтбокс ---------- */
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px}
 .lb.on{display:flex}
 .lb .x{position:absolute;top:12px;right:18px;color:#fff;font-size:34px}
 .lb .cap{color:#fff;font-size:14px;opacity:.85}
 
-/* ---------- модальне вікно замовлення ---------- */
-.md{position:fixed;inset:0;background:rgba(10,20,25,.6);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
-.md.on{display:flex}
-.box{background:#fff;width:min(620px,100%);max-height:94vh;overflow:auto;border-radius:14px;padding:24px 26px;position:relative}
-.box h3{font-size:20px;margin-bottom:4px;color:var(--brand)}
-.box .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-.box .x{position:absolute;top:10px;right:16px;font-size:26px;color:var(--muted)}
-.steps{display:flex;gap:6px;margin-bottom:16px}
-.steps i{flex:1;height:4px;border-radius:2px;background:var(--line)} .steps i.on{background:var(--brand)}
-.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;cursor:pointer}
-.opt:hover{border-color:var(--brand)} .opt.sel{border-color:var(--brand);background:#eef7f9}
-.opt input{margin-top:4px;accent-color:var(--brand)}
-.opt b{display:block}.opt small{color:var(--muted);display:block;margin-top:2px;line-height:1.4}
-.price{font-size:26px;font-weight:700;color:var(--brand);margin:6px 0 14px}
-.row{display:flex;gap:10px;margin-top:16px;justify-content:space-between}
-.f{display:grid;gap:10px}
-.f label{font-size:12px;color:var(--muted);display:grid;gap:4px}
-.f input,.f textarea,.f select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);width:100%}
-.f input:focus,.f textarea:focus{outline:2px solid var(--brand);border-color:transparent}
-.f .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.copy{display:inline-flex;gap:8px;align-items:center;margin-top:6px;background:#f1f5f6;padding:5px 10px;border-radius:6px;font-family:Consolas,monospace;font-size:14px}
-.stepper{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
-.stepper button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);font-size:18px}
-.note{background:#fff7e0;border:1px solid #f0dd9a;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;margin-top:12px}
 .toast{position:fixed;left:50%;top:64px;left:36%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;z-index:90;opacity:0;pointer-events:none;transition:.25s}
 .toast.on{opacity:1}
 
@@ -240,8 +215,7 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
     <footer class="months" id="months"></footer>
     <div class="bottombar">
       <div class="cnt" id="cnt"></div>
-      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>13 сторінок 21×15 см, 300 dpi</small></button>
-      <button class="big-btn or" id="btnOrder">🛒 Замовити (ПОКИ НЕ ПРАЦЮЄ)<small>друкований календар з доставкою (Україна або ЄС)</small></button>
+      <button class="big-btn dl" id="btnPdf">📄 Скачати PDF<small>14 сторінок 21×15 см, 300 dpi</small></button>
     </div>
   </section>
 </main>
@@ -249,19 +223,12 @@ footer.months{flex:none;background:#fff;border-top:1px solid var(--line);display
 <div class="lb" id="lb"><button class="x" id="lbX">×</button><div class="frame" id="lbFrame"><img id="lbImg" alt=""><i class="ov" id="lbOvD"></i><i class="ov" id="lbOvW"></i><i class="ov" id="lbOvN"></i></div><div class="cap" id="lbCap"></div>
   <button class="btn main" id="lbPick"></button></div>
 
-<div class="md" id="md"><div class="box" id="box"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 /* ================= НАЛАШТУВАННЯ (змінюйте тут) ================= */
 const CFG = {
   year: 2027,
-  price:  { ua: 500, eu: 1000 },               // грн: по Україні / в Європу
-  uahPerUsd: 41,                               // для перерахунку у buymeacoffee
-  monoCard: '0000 0000 0000 0000',             // номер картки monobank — ЗАГЛУШКА
-  monoJar:  'https://send.monobank.ua/jar/XXXXXXXX',   // посилання на банку — ЗАГЛУШКА
-  bmc:      'https://www.buymeacoffee.com/XXXXXXXX',   // сторінка buymeacoffee — ЗАГЛУШКА
-  bmcStep: 5                                   // донат кратний 5 $
 };
 
 const MONTHS = ['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень','Титульна сторінка','Автори'];
@@ -290,7 +257,7 @@ let TEXT_BELOW = '', TEXT_BOTTOM = '';
 })();
 
 /* ================= стан ================= */
-const ORDER = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const ORDER = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14];
 const CAL_PAGES = [13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14];
 
 let data = {};                    // {1:[{file,url,opt,place}],...,13:[...]}
@@ -370,6 +337,7 @@ function build(files){
     data[mm].push({file:f, url:encodeURIComponent(LOCAL ? f.replace(/\.(webp|jpe?g)$/i, '.png') : f), opt:oo, place:(g[3]||'').replace(/_/g,' ')});
   });
   for (let i = 1; i <= 13; i++) data[i].sort((a,b) => a.opt - b.opt);
+  data[14] = [];   // сторінка авторів — без картинок, малюється сама
   // забрати вибір, якого вже немає у файлах
   if (bad.length) { console.warn('manifest.js: неправильні назви:', bad); setTimeout(() => toast('Неправильна назва у manifest.js: ' + bad.join(', ')), 600); }
   // старий вибір з .webp/.png → той самий файл з новим розширенням (.jpg), щоб не загубився
@@ -421,8 +389,34 @@ function renderHeadStatus(){
   }
 }
 
+function renderNav(){
+  const pos = ORDER.indexOf(m);
+  $('nL').disabled = $('nR').disabled = data[m].length < 2;
+  $('nU').disabled = pos <= 0; $('nD').disabled = pos >= ORDER.length - 1;
+  $('nU').textContent = pos > 0 ? `▲  ${MONTHS[ORDER[pos-1]-1]}` : '▲';
+  $('nD').textContent = pos < ORDER.length - 1 ? `▼  ${MONTHS[ORDER[pos+1]-1]}` : '▼';
+}
+// ліва частина для сторінки авторів (14): картинка малюється сама, вибирати нічого не треба
+function renderAuthorsStage(dir){
+  $('mTitle').textContent = 'Автори скріншотів';
+  $('oInfo').innerHTML = 'Остання сторінка PDF · заповнюється автоматично';
+  const big = $('big'), fr = $('frame');
+  fr.style.display = ''; $('empty').style.display = 'none';
+  big.src = getAuthorsPreviewUrl(); big.alt = 'Автори'; setOv('bigOv', 0); fitFrames();
+  if (dir) fr.animate([{transform:`translate(${dir[0]*60}px,${dir[1]*60}px)`,opacity:0},{transform:'none',opacity:1}],{duration:240,easing:'ease-out'});
+  $('dots').innerHTML = '';
+  const pb = $('btnPick'); pb.disabled = true; pb.className = 'btn ok'; pb.textContent = '✓ Додається автоматично';
+  const tb = $('btnTransfer'); tb.disabled = true; tb.classList.add('done');
+  tb.innerHTML = '✓<small>Вже в календарі</small>';
+  $('btnZoom').disabled = false;
+  $('ovbtns').classList.add('off');
+  const dl = $('btnDlOne'); dl.removeAttribute('href'); dl.classList.add('off');
+  renderCal(); renderMonths(); renderHeadStatus(); renderNav();
+}
+
 function render(dir){
   pv = m;
+  if (m === 14) { renderAuthorsStage(dir); return; }
   const list = data[m], it = list[o];
   $('mTitle').textContent = m === 13 ? MONTHS[12] : `${MONTHS[m-1]} ${CFG.year}`;
   $('oInfo').innerHTML = list.length
@@ -470,12 +464,7 @@ function render(dir){
   const dl = $('btnDlOne');
   if (it) { dl.href = it.url; dl.setAttribute('download', it.file); dl.classList.remove('off'); }
   else { dl.removeAttribute('href'); dl.classList.add('off'); }
-renderCal(); renderMonths(); renderHeadStatus();
-  const pos = ORDER.indexOf(m);
-  $('nL').disabled = $('nR').disabled = list.length < 2;
-  $('nU').disabled = pos <= 0; $('nD').disabled = pos >= ORDER.length - 1;
-  $('nU').textContent = pos > 0 ? `▲  ${MONTHS[ORDER[pos-1]-1]}` : '▲';
-  $('nD').textContent = pos < ORDER.length - 1 ? `▼  ${MONTHS[ORDER[pos+1]-1]}` : '▼';
+renderCal(); renderMonths(); renderHeadStatus(); renderNav();
 }
 
 
@@ -514,12 +503,6 @@ function flipCal(s){
 function nextPage(s){
   const ppos = CAL_PAGES.indexOf(pv) + s; if (ppos < 0 || ppos >= CAL_PAGES.length) return;
   const nm = CAL_PAGES[ppos];
-  if (nm === 14) {
-    pv = 14;
-    renderCal();
-    flipCal(s);
-    return;
-  }
   const idx = data[nm].findIndex(x => x.file === chosen[nm]);
   go(nm, idx > -1 ? idx : 0, [0, s]);
   flipCal(s);
@@ -550,7 +533,7 @@ function renderMonths(){
 
 /* ================= навігація ================= */
 function go(nm, no, dir){
-  m = Math.max(1, Math.min(13, nm));
+  m = Math.max(1, Math.min(14, nm));
   o = Math.max(0, Math.min(Math.max(data[m].length - 1, 0), no));
   render(dir);
 }
@@ -566,18 +549,10 @@ $('nU').onclick = () => nextMonth(-1); $('nD').onclick = () => nextMonth(1);
 $('dots').onclick = e => { const i = e.target.dataset.i; if (i != null) go(m, +i, [+i > o ? 1 : -1, 0]); };
 $('months').onclick = e => { const b = e.target.closest('.chip'); if (!b) return;
   const nm = +b.dataset.m;
-  if (nm === 14) {
-    const dir = pv !== 14 ? 1 : 0;
-    pv = 14;
-    renderCal();
-    renderMonths();
-    if (dir) flipCal(dir);
-    return;
-  }
   const idx = data[nm].findIndex(x => x.file === chosen[nm]);
   go(nm, idx > -1 ? idx : 0, [0, ORDER.indexOf(nm) > ORDER.indexOf(m) ? 1 : -1]); };
 document.addEventListener('keydown', e => {
-  if ($('md').classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
   if ($('lb').classList.contains('on')) { if (e.key === 'Escape') closeLb(); }
   const k = { ArrowLeft:()=>nextOpt(-1), ArrowRight:()=>nextOpt(1), ArrowUp:()=>nextMonth(-1), ArrowDown:()=>nextMonth(1),
               Enter:togglePick, ' ':()=>openLb() }[e.key];
@@ -622,8 +597,8 @@ function saveOv(){
   localStorage.setItem(KEY + '_ovl', JSON.stringify(ovl));
   render();
 }
-function changeOv(set){ const f = cur() && cur().file; ovl[ovKey(m, f)] = Object.assign(ovOf(m, f), set); saveOv(); }
-$('ovbtns').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+function changeOv(set){ if (m === 14) return; const f = cur() && cur().file; ovl[ovKey(m, f)] = Object.assign(ovOf(m, f), set); saveOv(); }
+$('ovbtns').onclick = e => { const b = e.target.closest('button'); if (!b || m === 14) return;
   if (b.dataset.r) { delete ovl[ovKey(m, cur() && cur().file)]; saveOv(); toast('Налаштування місяця скинуто'); }     // ↺ Скинути
   else if (b.dataset.q) changeOv({cd:b.dataset.q, cn:b.dataset.q});                       // ⚫ / ⚪ швидко
   else changeOv({[b.dataset.k]: b.dataset.v}); };
@@ -634,7 +609,7 @@ $('ovbtns').onchange = e => { const t = e.target;
   else if (t.type === 'color') t.blur(); };
 
 /* ================= збільшення ================= */
-function openLb(){ const it = cur(); if (!it) return;
+function openLb(){ if (m === 14) { openAuthorsLb(); return; } const it = cur(); if (!it) return;
   $('lbImg').src = it.url; setOv('lbOv', m, it.file); $('lbCap').textContent = it.file; $('lbPick').style.display = ''; $('lb').classList.add('on'); fitFrames(); syncLbBtn(); }
 function openAuthorsLb(){
   $('lbImg').src = getAuthorsPreviewUrl(); setOv('lbOv', 0); $('lbCap').textContent = 'Автори скріншотів (сторінка 14)'; $('lbPick').style.display = 'none'; $('lb').classList.add('on'); fitFrames();
@@ -651,83 +626,7 @@ $('lbPick').onclick = () => { togglePick(); syncLbBtn(); };
 let tt; function toast(s){ const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1800); }
 
 /* ================= вибрані картинки ================= */
-function selectedList(){ return Object.keys(chosen).map(Number).sort((a,b) => a - b).map(k => chosenItem(k)).filter(Boolean); }
 function missingMonths(){ return Array.from({length:13}, (_,i) => i + 1).filter(k => data[k].length && !chosen[k]); }
-
-/* ================= замовлення ================= */
-let order = { deliv:'ua', pay:'card', bmc:5, step:1 };
-const uah = n => n.toLocaleString('uk-UA') + ' грн';
-const price = () => CFG.price[order.deliv];
-const bmcMin = () => Math.max(CFG.bmcStep, Math.ceil(price() / CFG.uahPerUsd / CFG.bmcStep) * CFG.bmcStep);
-
-$('btnOrder').onclick = () => {
-  const miss = missingMonths();
-  if (!selectedList().length) return toast('Спочатку зберіть календар: додайте картинки');
-  if (miss.length && !confirm(`Не вибрано картинки для: ${miss.map(k => SHORT[k-1]).join(', ')}.\nПродовжити замовлення без них?`)) return;
-  order.step = 1; order.bmc = bmcMin(); drawOrder(); $('md').classList.add('on');
-};
-function closeMd(){ $('md').classList.remove('on'); }
-$('md').onclick = e => { if (e.target.id === 'md') closeMd(); };
-
-function drawOrder(){
-  const s = order.step, list = selectedList();
-  const bar = `<button class="x" onclick="closeMd()">×</button><div class="steps">${[1,2,3,4].map(i => `<i class="${i<=s?'on':''}"></i>`).join('')}</div>`;
-  let h = bar;
-  if (s === 1){
-    h += `<h3>Доставка</h3><p class="sub">Ваш календар: ${list.length} зображень · формат A5</p>
-      <label class="opt ${order.deliv==='ua'?'sel':''}"><input type="radio" name="d" value="ua" ${order.deliv==='ua'?'checked':''}><span><b>По Україні</b><small>Нова пошта / Укрпошта</small></span><b style="margin-left:auto">${uah(CFG.price.ua)}</b></label>
-      <label class="opt ${order.deliv==='eu'?'sel':''}"><input type="radio" name="d" value="eu" ${order.deliv==='eu'?'checked':''}><span><b>Європа</b><small>Доставка в країни Європи</small></span><b style="margin-left:auto">${uah(CFG.price.eu)}</b></label>
-      <div class="row"><span></span><button class="btn main" id="n1">Далі →</button></div>`;
-  } else if (s === 2){
-    const need = price(), min = bmcMin();
-    h += `<h3>Вартість і оплата</h3><p class="sub">${order.deliv==='ua'?'Доставка по Україні':'Доставка в Європу'}</p>
-      <div class="price">${uah(need)}</div>
-      <label class="opt ${order.pay==='card'?'sel':''}"><input type="radio" name="p" value="card" ${order.pay==='card'?'checked':''}><span><b>Переказ на картку monobank</b><small>Сума: ${uah(need)}</small><span class="copy">${esc(CFG.monoCard)}</span></span></label>
-      <label class="opt ${order.pay==='jar'?'sel':''}"><input type="radio" name="p" value="jar" ${order.pay==='jar'?'checked':''}><span><b>Донат на банку monobank</b><small>Від ${uah(need)}, можна більше — дякуємо!</small><small><a href="${esc(CFG.monoJar)}" target="_blank" rel="noopener">${esc(CFG.monoJar)}</a></small></span></label>
-      <label class="opt ${order.pay==='bmc'?'sel':''}"><input type="radio" name="p" value="bmc" ${order.pay==='bmc'?'checked':''}><span><b>Донат на Buy Me a Coffee</b><small>Кратно ${CFG.bmcStep} $, не менше ${min} $</small>
-        <span class="stepper"><button type="button" id="bm">−</button><b id="bv">${order.bmc} $</b><button type="button" id="bp">+</button></span></span></label>
-      <div class="note">Після оплати вкажіть у коментарі до платежу ваше ім'я — так ми швидше знайдемо переказ.</div>
-      <div class="row"><button class="btn line" id="b2">← Назад</button><button class="btn main" id="n2">Погоджуюсь, далі →</button></div>`;
-  } else if (s === 3){
-    const ua = order.deliv === 'ua';
-    h += `<h3>Куди доставити</h3><p class="sub">${ua?'Україна':'Європа'}</p>
-      <form class="f" id="frm">
-        <label>ПІБ одержувача<input name="name" required autocomplete="name"></label>
-        <div class="two"><label>Телефон<input name="phone" required type="tel" autocomplete="tel" placeholder="+380…"></label>
-          <label>Email (необов'язково)<input name="email" type="email" autocomplete="email"></label></div>
-        <div class="two"><label>Країна<input name="country" required value="${ua?'Україна':''}"></label>
-          <label>Місто<input name="city" required autocomplete="address-level2"></label></div>
-        <label>${ua?'Відділення Нової пошти / Укрпошти або адреса':'Повна поштова адреса з індексом'}<input name="addr" required></label>
-        <label>Коментар<textarea name="note" rows="2"></textarea></label>
-        <div class="row"><button type="button" class="btn line" id="b3">← Назад</button><button class="btn main" type="submit">Підтвердити замовлення</button></div>
-      </form>`;
-  } else {
-    h += `<h3>Дякуємо! Замовлення прийнято ✓</h3><p class="sub">Номер: <b>${esc(order.id)}</b></p>
-      <div class="note">Це інтерфейс без сервера: замовлення поки що збережено лише у вашому браузері. На наступному кроці підключимо Railway, і воно потрапить у список замовлень в адмінці.</div>
-      <div class="row"><span></span><button class="btn main" onclick="closeMd()">Закрити</button></div>`;
-  }
-  $('box').innerHTML = h;
-  // обробники
-  $('box').querySelectorAll('input[name=d]').forEach(r => r.onchange = () => { order.deliv = r.value; order.bmc = bmcMin(); drawOrder(); });
-  $('box').querySelectorAll('input[name=p]').forEach(r => r.onchange = () => { order.pay = r.value; drawOrder(); });
-  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
-  on('n1', () => { order.step = 2; drawOrder(); });
-  on('b2', () => { order.step = 1; drawOrder(); });
-  on('n2', () => { order.step = 3; drawOrder(); });
-  on('b3', () => { order.step = 2; drawOrder(); });
-  on('bm', e => { e.preventDefault(); order.bmc = Math.max(bmcMin(), order.bmc - CFG.bmcStep); drawOrder(); });
-  on('bp', e => { e.preventDefault(); order.bmc += CFG.bmcStep; drawOrder(); });
-  const f = $('frm'); if (f) f.onsubmit = e => { e.preventDefault();
-    const o2 = Object.fromEntries(new FormData(f));
-    order.id = 'KA27-' + Date.now().toString(36).toUpperCase();
-    const rec = { id:order.id, created:new Date().toISOString(), delivery:order.deliv, price_uah:price(),
-      payment:order.pay, bmc_usd:order.pay==='bmc'?order.bmc:null, customer:o2,
-      images:Object.keys(chosen).map(Number).sort((a,b) => a - b).filter(k => chosenItem(k))
-        .map(k => ({month:k, file:chosen[k], overlay:ovOf(k)})) };
-    const all = JSON.parse(localStorage.getItem('kazuar_cal_orders') || '[]'); all.push(rec);
-    localStorage.setItem('kazuar_cal_orders', JSON.stringify(all));
-    order.step = 4; drawOrder(); };
-}
 
 /* ================= PDF (збирається в браузері, сервер не навантажує) ================= */
 // сторінка 21×15 см; 2480×1772 px = 300 dpi; картинка + накладка → JPEG
@@ -894,7 +793,7 @@ $('btnPdf').onclick = async () => {
   try {
     const cv = document.createElement('canvas'); cv.width = PDF_W; cv.height = PDF_H;
     const g = cv.getContext('2d'), jpgs = [];
-    const totalPages = order13.length;
+    const totalPages = order13.length + 1;
     for (let n = 0; n < order13.length; n++){
       const k = order13[n], it = chosenItem(k) || data[k][0];
       btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${n + 1} з ${totalPages}</small>`;
@@ -902,6 +801,11 @@ $('btnPdf').onclick = async () => {
       const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
       jpgs.push(new Uint8Array(await blob.arrayBuffer()));
     }
+    // остання сторінка — автори скріншотів
+    btn.innerHTML = `⏳ Готуємо PDF…<small>сторінка ${totalPages} з ${totalPages}</small>`;
+    drawAuthorsPage(g);
+    const blobA = await new Promise(r => cv.toBlob(r, 'image/jpeg', PDF_Q));
+    jpgs.push(new Uint8Array(await blobA.arrayBuffer()));
     const url = URL.createObjectURL(pdfFromJpegs(jpgs));
     // унікальна назва (час), щоб Windows не підсовував старий файл з тією ж назвою
     const stamp = new Date().toTimeString().slice(0, 8).replace(/:/g, '-');
