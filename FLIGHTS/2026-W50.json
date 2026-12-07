@@ -1127,5 +1127,242 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "697926b59da57b990a364d04",
+        "fullname": "Bond Matvii",
+        "avatar": "default",
+        "flights": [
+            {
+                "_id": "6b169933d962ff40f1951d40",
+                "aircraft": {
+                    "_id": "6980e9459da57b990a02e1bd",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Ukraine Int l 737-MAX8 189 pax iFly l UR-MXA",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "43E",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 26,
+                    "weights": {
+                        "cargo": 2990
+                    }
+                },
+                "depTime": "2026-12-07T11:45:00.000Z",
+                "duration": 140,
+                "arrTime": "2026-12-07T14:05:00.000Z",
+                "depTimeAct": "2026-12-07T11:44:48.356Z",
+                "delay": 22,
+                "takeoffTimeAct": "2026-12-07T11:51:24.576Z",
+                "durationAct": 155,
+                "arrTimeAct": "2026-12-07T14:26:40.412Z",
+                "open": "2026-12-07T11:32:06.230Z",
+                "close": "2026-12-07T14:31:42.453Z",
+                "rating": 6.41,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1075,
+                        "fuel": 5890,
+                        "expenses": 14308,
+                        "penalties": 0,
+                        "revenue": 33207,
+                        "balance": 18899,
+                        "prices": {
+                            "ticketPrice": 153,
+                            "cargoUnitPrice": 165,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 26,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 189
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5327,
+                        "aircraft": 6775,
+                        "handling": 1369,
+                        "landing": 837
+                    },
+                    "revenue": {
+                        "tickets": 28917,
+                        "cargo": 4290
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 4.66m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -11,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.31G (253 ft/min, normal  conditions)<br/>Distance from threshold: 293m (accepted range: 189-758m)<br/>Average centerline deviation: 2.38m<br/>Max centerline deviation: 4.66m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.31,
+                                        "rate": 253
+                                    },
+                                    "weather": {
+                                        "windDir": 230.17,
+                                        "windSpd": 3.59,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No NAV lights for 7788s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "No STROBE lights for 7460s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.66G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -132,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 13
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Min G exceeded: -0.08G (min allowed: 0G)",
+                            "penalty": {
+                                "points": -16,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 4855 kg is lower than estimated minimum 5890 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.31,
+                                        "rate": 253
+                                    },
+                                    "weather": {
+                                        "windDir": 230.17,
+                                        "windSpd": 3.59,
+                                        "windX": -3.59
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-07T11:32:03.782Z",
+                "updatedAt": "2026-12-07T14:31:42.569Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UGTB",
+                    "name": "Tbilisi International Airport",
+                    "city": "Tbilisi",
+                    "location": {
+                        "lat": 41.669201,
+                        "lon": 44.9547,
+                        "elev": 1624
+                    }
+                },
+                "actArr": {
+                    "icao": "UGTB",
+                    "name": "Tbilisi International Airport",
+                    "city": "Tbilisi",
+                    "location": {
+                        "lat": 41.669201,
+                        "lon": 44.9547,
+                        "elev": 1624
+                    }
+                }
+            }
+        ]
     }
 ]
