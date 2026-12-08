@@ -1261,6 +1261,161 @@
                         "elev": 3557
                     }
                 }
+            },
+            {
+                "_id": "6b17c565d962ff40f1a827ce",
+                "aircraft": {
+                    "_id": "6a4fa2fb5760ec7cdb629836",
+                    "name": "Boeing 777-200ER",
+                    "customName": "Dry Lease l 777-200ER PW 294 pax",
+                    "icao": "B772"
+                },
+                "type": "pax",
+                "flightNumber": "0777",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 323,
+                    "cargo": 45,
+                    "weights": {
+                        "cargo": 3735
+                    }
+                },
+                "depTime": "2026-12-08T09:25:00.000Z",
+                "duration": 75,
+                "arrTime": "2026-12-08T10:40:00.000Z",
+                "depTimeAct": "2026-12-08T09:29:45.133Z",
+                "delay": 20,
+                "takeoffTimeAct": "2026-12-08T09:36:16.144Z",
+                "durationAct": 83,
+                "arrTimeAct": "2026-12-08T10:59:40.260Z",
+                "open": "2026-12-08T08:56:13.873Z",
+                "close": "2026-12-08T11:09:25.636Z",
+                "rating": 9.86,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 405,
+                        "fuel": 7789,
+                        "expenses": 32975,
+                        "penalties": 0,
+                        "revenue": 59126,
+                        "balance": 26151,
+                        "prices": {
+                            "ticketPrice": 122,
+                            "cargoUnitPrice": 140,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 323,
+                            "cargo": 45,
+                            "paxByClass": {
+                                "F": 22,
+                                "C": 44,
+                                "Y": 257
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 9089,
+                        "aircraft": 17565,
+                        "handling": 3621,
+                        "landing": 2700
+                    },
+                    "revenue": {
+                        "tickets": 52826,
+                        "cargo": 6300
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 5.19m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -14,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "weather": {
+                                        "windDir": 330.01,
+                                        "windSpd": 9.55,
+                                        "windX": -0.15
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.17G (154 ft/min, challenging  conditions)<br/>Distance from threshold: 721m (accepted range: 205-824m)<br/>Average centerline deviation: 1.90m<br/>Max centerline deviation: 2.39m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 36
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.17,
+                                        "rate": 154
+                                    },
+                                    "weather": {
+                                        "windDir": 160,
+                                        "windSpd": 23.43,
+                                        "windX": 20
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-08T08:52:53.990Z",
+                "updatedAt": "2026-12-08T11:09:25.732Z",
+                "dep": {
+                    "icao": "CYYC",
+                    "name": "Calgary International Airport",
+                    "city": "Calgary",
+                    "location": {
+                        "lat": 51.118822,
+                        "lon": -114.009933,
+                        "elev": 3557
+                    }
+                },
+                "arr": {
+                    "icao": "CYVR",
+                    "name": "Vancouver International Airport",
+                    "city": "Vancouver",
+                    "location": {
+                        "lat": 49.193901,
+                        "lon": -123.183998,
+                        "elev": 14
+                    }
+                },
+                "actArr": {
+                    "icao": "CYVR",
+                    "name": "Vancouver International Airport",
+                    "city": "Vancouver",
+                    "location": {
+                        "lat": 49.193901,
+                        "lon": -123.183998,
+                        "elev": 14
+                    }
+                }
             }
         ]
     },
