@@ -4702,6 +4702,200 @@
                         "elev": 20
                     }
                 }
+            },
+            {
+                "_id": "6b183631d962ff40f1b0ca34",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "04K",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 763,
+                    "weights": {
+                        "cargo": 46543
+                    }
+                },
+                "depTime": "2026-12-08T17:10:00.000Z",
+                "duration": 80,
+                "arrTime": "2026-12-08T18:30:00.000Z",
+                "depTimeAct": "2026-12-08T17:06:41.637Z",
+                "delay": 4,
+                "takeoffTimeAct": "2026-12-08T17:13:27.638Z",
+                "durationAct": 81,
+                "arrTimeAct": "2026-12-08T18:34:11.638Z",
+                "open": "2026-12-08T16:59:23.566Z",
+                "close": "2026-12-08T18:40:44.728Z",
+                "rating": 5.29,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 481,
+                        "fuel": 10657,
+                        "expenses": 33562,
+                        "penalties": 0,
+                        "revenue": 107583,
+                        "balance": 74021,
+                        "prices": {
+                            "ticketPrice": 123,
+                            "cargoUnitPrice": 141,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 763,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 9639,
+                        "aircraft": 19753,
+                        "handling": 1335,
+                        "landing": 2835
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 107583
+                    },
+                    "violations": [
+                        {
+                            "title": "Incorrect flaps for takeoff",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "weather": {
+                                        "windDir": 241,
+                                        "windSpd": 7.78,
+                                        "windX": 6.58
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 11.30m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -84,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 9
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1307m from threshold beyond 815m max accepted)",
+                            "penalty": {
+                                "points": -172,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.66,
+                                        "rate": 548
+                                    },
+                                    "weather": {
+                                        "windDir": 301.03,
+                                        "windSpd": 6,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.66G (548 ft/min, normal  conditions)<br/>Distance from threshold: 1307m (accepted range: 203-815m)<br/>Average centerline deviation: 7.97m<br/>Max centerline deviation: 11.30m",
+                            "penalty": {
+                                "points": -65,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.66,
+                                        "rate": 548
+                                    },
+                                    "weather": {
+                                        "windDir": 301.03,
+                                        "windSpd": 6,
+                                        "windX": -2.88
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-08T16:54:09.486Z",
+                "updatedAt": "2026-12-08T18:40:44.801Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "actArr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                }
             }
         ]
     },
