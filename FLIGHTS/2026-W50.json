@@ -5053,6 +5053,185 @@
                         "elev": 17
                     }
                 }
+            },
+            {
+                "_id": "6b1836cbd962ff40f1b0d803",
+                "aircraft": {
+                    "_id": "6a4fa15e5760ec7cdb627803",
+                    "name": "Boeing 737-800",
+                    "customName": "Dry Lease l BOEING 737-800",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "1204",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 166,
+                    "cargo": 35,
+                    "weights": {
+                        "cargo": 2135
+                    }
+                },
+                "depTime": "2026-12-08T17:20:00.000Z",
+                "duration": 105,
+                "arrTime": "2026-12-08T19:05:00.000Z",
+                "depTimeAct": "2026-12-08T17:26:38.865Z",
+                "delay": -19,
+                "takeoffTimeAct": "2026-12-08T17:30:14.886Z",
+                "durationAct": 76,
+                "arrTimeAct": "2026-12-08T18:46:09.913Z",
+                "open": "2026-12-08T16:59:53.071Z",
+                "close": "2026-12-08T18:49:23.948Z",
+                "rating": 9.87,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 585,
+                        "fuel": 3467,
+                        "expenses": 11628,
+                        "penalties": 0,
+                        "revenue": 29685,
+                        "balance": 18057,
+                        "prices": {
+                            "ticketPrice": 134,
+                            "cargoUnitPrice": 149,
+                            "costScalars": {
+                                "timeAcceleration": 0.943,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 166,
+                            "cargo": 35,
+                            "paxByClass": {
+                                "F": 5,
+                                "C": 15,
+                                "Y": 146
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 3697,
+                        "aircraft": 4692,
+                        "handling": 1958,
+                        "landing": 1281
+                    },
+                    "revenue": {
+                        "tickets": 24767,
+                        "cargo": 4918
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 4.79m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -13,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "weather": {
+                                        "windDir": 290.01,
+                                        "windSpd": 8.16,
+                                        "windX": -7.67
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.16G (129 ft/min, challenging  conditions)<br/>Distance from threshold: 778m (accepted range: 197-790m)<br/>Average centerline deviation: 2.32m<br/>Max centerline deviation: 4.14m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 129
+                                    },
+                                    "weather": {
+                                        "windDir": 302.9,
+                                        "windSpd": 20.58,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (1.06x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 129
+                                    },
+                                    "weather": {
+                                        "windDir": 302.9,
+                                        "windSpd": 20.58,
+                                        "windX": -4.42
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-08T16:56:43.741Z",
+                "updatedAt": "2026-12-08T18:49:24.046Z",
+                "dep": {
+                    "icao": "EKCH",
+                    "name": "Copenhagen Kastrup Airport",
+                    "city": "Copenhagen",
+                    "location": {
+                        "lat": 55.617900848389,
+                        "lon": 12.656000137329,
+                        "elev": 17
+                    }
+                },
+                "arr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                }
             }
         ]
     },
