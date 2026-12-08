@@ -3079,6 +3079,224 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b181e5dd962ff40f1aea5b3",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "22K",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 585,
+                    "weights": {
+                        "cargo": 76050
+                    }
+                },
+                "depTime": "2026-12-08T15:45:00.000Z",
+                "duration": 55,
+                "arrTime": "2026-12-08T16:40:00.000Z",
+                "depTimeAct": "2026-12-08T15:39:30.786Z",
+                "delay": -17,
+                "takeoffTimeAct": "2026-12-08T15:46:27.368Z",
+                "durationAct": 37,
+                "arrTimeAct": "2026-12-08T16:23:17.346Z",
+                "open": "2026-12-08T15:19:23.737Z",
+                "close": "2026-12-08T16:26:03.601Z",
+                "rating": 6.5,
+                "simulator": "xp",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 214,
+                        "fuel": 5689,
+                        "expenses": 23436,
+                        "penalties": 0,
+                        "revenue": 77805,
+                        "balance": 54369,
+                        "prices": {
+                            "ticketPrice": 112,
+                            "cargoUnitPrice": 133,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 585,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5146,
+                        "aircraft": 15943,
+                        "handling": 1024,
+                        "landing": 1323
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 77805
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1024mb instead of 1013.21mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 38
+                                    },
+                                    "weather": {
+                                        "windDir": 200,
+                                        "windSpd": 8.41,
+                                        "windX": 2.5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.28G (520 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.28,
+                                        "rate": 520
+                                    },
+                                    "weather": {
+                                        "windDir": 230.1,
+                                        "windSpd": 7.5,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on landing: 1024mb instead of 1007.96mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.28,
+                                        "rate": 520
+                                    },
+                                    "weather": {
+                                        "windDir": 230.1,
+                                        "windSpd": 7.5,
+                                        "windX": 4.15
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 2905s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "No STROBE lights for 941s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter not STD (1013 mb / 29.92 inHg) on cruise",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-08T15:12:29.909Z",
+                "updatedAt": "2026-12-08T16:26:03.690Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UKHH",
+                    "name": "Kharkiv International Airport",
+                    "city": "Kharkiv",
+                    "location": {
+                        "lat": 49.926943,
+                        "lon": 36.290814,
+                        "elev": 508
+                    }
+                },
+                "actArr": {
+                    "icao": "UKHH",
+                    "name": "Kharkiv International Airport",
+                    "city": "Kharkiv",
+                    "location": {
+                        "lat": 49.926943,
+                        "lon": 36.290814,
+                        "elev": 508
+                    }
+                }
             }
         ]
     },
