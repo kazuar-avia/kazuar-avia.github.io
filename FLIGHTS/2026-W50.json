@@ -1376,6 +1376,165 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b192ffdd962ff40f1bf0508",
+                "aircraft": {
+                    "_id": "6b15bdb1d962ff40f1888ac8",
+                    "name": "McDonnell Douglas MD-11",
+                    "customName": "MD-11 Passenger",
+                    "icao": "MD11"
+                },
+                "type": "pax",
+                "flightNumber": "1691",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 342,
+                    "cargo": 63,
+                    "weights": {
+                        "cargo": 3780
+                    }
+                },
+                "depTime": "2026-12-09T11:55:00.000Z",
+                "duration": 400,
+                "arrTime": "2026-12-09T18:35:00.000Z",
+                "depTimeAct": "2026-12-09T11:57:37.550Z",
+                "delay": -10,
+                "takeoffTimeAct": "2026-12-09T12:05:45.532Z",
+                "durationAct": 379,
+                "arrTimeAct": "2026-12-09T18:24:40.858Z",
+                "open": "2026-12-09T11:45:24.323Z",
+                "close": "2026-12-09T18:36:20.886Z",
+                "rating": 7.56,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 2697,
+                        "fuel": 44301,
+                        "expenses": 93048,
+                        "penalties": 10188,
+                        "revenue": 174924,
+                        "balance": 71688,
+                        "prices": {
+                            "ticketPrice": 353,
+                            "cargoUnitPrice": 356,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 342,
+                            "cargo": 63,
+                            "paxByClass": {
+                                "F": 15,
+                                "C": 45,
+                                "Y": 282
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 50083,
+                        "aircraft": 36898,
+                        "handling": 3106,
+                        "landing": 2961
+                    },
+                    "revenue": {
+                        "tickets": 152496,
+                        "cargo": 22428
+                    },
+                    "violations": [
+                        {
+                            "title": "Landing before runway threshold, short by 5m",
+                            "penalty": {
+                                "points": -154,
+                                "cash": 10188
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 32
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.86,
+                                        "rate": 646
+                                    },
+                                    "weather": {
+                                        "windDir": 59.87,
+                                        "windSpd": 22.09,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Uncomfortable touchdown: 1.86G (646 ft/min, challenging  conditions)<br/>Distance from threshold: 5m (accepted range: 193-776m)<br/>Average centerline deviation: 1.22m<br/>Max centerline deviation: 2.86m",
+                            "penalty": {
+                                "points": -90,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 32
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.86,
+                                        "rate": 646
+                                    },
+                                    "weather": {
+                                        "windDir": 59.87,
+                                        "windSpd": 22.09,
+                                        "windX": -2.83
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-09T10:39:57.663Z",
+                "updatedAt": "2026-12-09T18:36:21.007Z",
+                "dep": {
+                    "icao": "EFHK",
+                    "name": "Helsinki Vantaa Airport",
+                    "city": "Helsinki (Vantaa)",
+                    "location": {
+                        "lat": 60.318363,
+                        "lon": 24.963341,
+                        "elev": 179
+                    }
+                },
+                "arr": {
+                    "icao": "GCTS",
+                    "name": "Tenerife Sur Airport",
+                    "city": "Tenerife",
+                    "location": {
+                        "lat": 28.0445,
+                        "lon": -16.5725,
+                        "elev": 209
+                    }
+                },
+                "actArr": {
+                    "icao": "GCTS",
+                    "name": "Tenerife Sur Airport",
+                    "city": "Tenerife",
+                    "location": {
+                        "lat": 28.0445,
+                        "lon": -16.5725,
+                        "elev": 209
+                    }
+                }
             }
         ]
     },
