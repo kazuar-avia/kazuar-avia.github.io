@@ -5619,6 +5619,184 @@
                         "elev": 241
                     }
                 }
+            },
+            {
+                "_id": "6b18fe0cd962ff40f1bcd825",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "716W",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 418,
+                    "weights": {
+                        "cargo": 42636
+                    }
+                },
+                "depTime": "2026-12-09T07:20:00.000Z",
+                "duration": 110,
+                "arrTime": "2026-12-09T09:10:00.000Z",
+                "depTimeAct": "2026-12-09T07:17:21.169Z",
+                "delay": -12,
+                "takeoffTimeAct": "2026-12-09T07:22:52.167Z",
+                "durationAct": 95,
+                "arrTimeAct": "2026-12-09T08:57:52.164Z",
+                "open": "2026-12-09T07:16:38.614Z",
+                "close": "2026-12-09T09:02:02.217Z",
+                "rating": 6.29,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 617,
+                        "fuel": 12919,
+                        "expenses": 44577,
+                        "penalties": 0,
+                        "revenue": 63536,
+                        "balance": 18959,
+                        "prices": {
+                            "ticketPrice": 137,
+                            "cargoUnitPrice": 152,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 418,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 15074,
+                        "aircraft": 23488,
+                        "handling": 1045,
+                        "landing": 4970
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 63536
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 9.82m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -92,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 13.25m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -146,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.53G (433 ft/min, normal  conditions)<br/>Distance from threshold: 280m (accepted range: 178-715m)<br/>Average centerline deviation: 7.56m<br/>Max centerline deviation: 13.25m",
+                            "penalty": {
+                                "points": -33,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.53,
+                                        "rate": 433
+                                    },
+                                    "weather": {
+                                        "windDir": 195.39,
+                                        "windSpd": 4.17,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No STROBE lights for 5697s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-09T07:06:52.092Z",
+                "updatedAt": "2026-12-09T09:02:02.335Z",
+                "dep": {
+                    "icao": "KOAK",
+                    "name": "Oakland San Francisco Bay Airport",
+                    "city": "Oakland",
+                    "location": {
+                        "lat": 37.720085,
+                        "lon": -122.221184,
+                        "elev": 9
+                    }
+                },
+                "arr": {
+                    "icao": "KSEA",
+                    "name": "Seattle–Tacoma International Airport",
+                    "city": "Seattle",
+                    "location": {
+                        "lat": 47.447943,
+                        "lon": -122.310276,
+                        "elev": 433
+                    }
+                },
+                "actArr": {
+                    "icao": "KSEA",
+                    "name": "Seattle–Tacoma International Airport",
+                    "city": "Seattle",
+                    "location": {
+                        "lat": 47.447943,
+                        "lon": -122.310276,
+                        "elev": 433
+                    }
+                }
             }
         ]
     },
