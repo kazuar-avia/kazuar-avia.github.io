@@ -5797,6 +5797,193 @@
                         "elev": 433
                     }
                 }
+            },
+            {
+                "_id": "6b191b64d962ff40f1bdf279",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "132T",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 25,
+                    "weights": {
+                        "cargo": 3250
+                    }
+                },
+                "depTime": "2026-12-09T09:25:00.000Z",
+                "duration": 75,
+                "arrTime": "2026-12-09T10:40:00.000Z",
+                "depTimeAct": "2026-12-09T09:22:41.138Z",
+                "delay": 2,
+                "takeoffTimeAct": "2026-12-09T09:27:12.153Z",
+                "durationAct": 75,
+                "arrTimeAct": "2026-12-09T10:41:52.145Z",
+                "open": "2026-12-09T09:18:25.606Z",
+                "close": "2026-12-09T10:44:10.179Z",
+                "rating": 5.8,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 450,
+                        "fuel": 9002,
+                        "expenses": 34624,
+                        "penalties": 0,
+                        "revenue": 3475,
+                        "balance": -31149,
+                        "prices": {
+                            "ticketPrice": 119,
+                            "cargoUnitPrice": 139,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 25,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 10283,
+                        "aircraft": 22438,
+                        "handling": 13,
+                        "landing": 1890
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 3475
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 17.63m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -215,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (88m from threshold before 193m min accepted)",
+                            "penalty": {
+                                "points": -82,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.49,
+                                        "rate": 414
+                                    },
+                                    "weather": {
+                                        "windDir": 274.01,
+                                        "windSpd": 5.79,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.49G (414 ft/min, normal  conditions)<br/>Distance from threshold: 88m (accepted range: 193-776m)<br/>Average centerline deviation: 12.74m<br/>Max centerline deviation: 17.63m",
+                            "penalty": {
+                                "points": -23,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.49,
+                                        "rate": 414
+                                    },
+                                    "weather": {
+                                        "windDir": 274.01,
+                                        "windSpd": 5.79,
+                                        "windX": -3.13
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No STROBE lights for 4477s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-09T09:12:04.176Z",
+                "updatedAt": "2026-12-09T10:44:10.259Z",
+                "dep": {
+                    "icao": "OIBB",
+                    "name": "Bushehr Airport",
+                    "city": "Bushehr",
+                    "location": {
+                        "lat": 28.9447994232,
+                        "lon": 50.8345985413,
+                        "elev": 68
+                    }
+                },
+                "arr": {
+                    "icao": "OMAD",
+                    "name": "Al Bateen Executive Airport",
+                    "city": "Abu Dhabi",
+                    "location": {
+                        "lat": 24.427062,
+                        "lon": 54.459866,
+                        "elev": 16
+                    }
+                },
+                "actArr": {
+                    "icao": "OMAD",
+                    "name": "Al Bateen Executive Airport",
+                    "city": "Abu Dhabi",
+                    "location": {
+                        "lat": 24.427062,
+                        "lon": 54.459866,
+                        "elev": 16
+                    }
+                }
             }
         ]
     },
