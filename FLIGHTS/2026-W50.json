@@ -7544,6 +7544,224 @@
                         "elev": 223
                     }
                 }
+            },
+            {
+                "_id": "6b1966c1d962ff40f1c2c9f3",
+                "aircraft": {
+                    "_id": "6afa30efd962ff40f1c2268f",
+                    "name": "Antonov An-28",
+                    "customName": "An-28 pax",
+                    "icao": "AN28"
+                },
+                "type": "pax",
+                "flightNumber": "7X",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 14,
+                    "cargo": 0,
+                    "weights": {
+                        "cargo": 0
+                    }
+                },
+                "depTime": "2026-12-09T14:45:00.000Z",
+                "duration": 35,
+                "arrTime": "2026-12-09T15:20:00.000Z",
+                "depTimeAct": "2026-12-09T14:40:39.059Z",
+                "delay": -19,
+                "takeoffTimeAct": "2026-12-09T14:43:03.629Z",
+                "durationAct": 18,
+                "arrTimeAct": "2026-12-09T15:01:20.907Z",
+                "open": "2026-12-09T14:34:57.879Z",
+                "close": "2026-12-09T15:02:52.767Z",
+                "rating": 6.77,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 57,
+                        "fuel": 93,
+                        "expenses": 1500,
+                        "penalties": 10000,
+                        "revenue": 616,
+                        "balance": -10884,
+                        "prices": {
+                            "ticketPrice": 44,
+                            "cargoUnitPrice": 45,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 14,
+                            "cargo": 0,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 14
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 106,
+                        "aircraft": 1135,
+                        "handling": 63,
+                        "landing": 196
+                    },
+                    "revenue": {
+                        "tickets": 616,
+                        "cargo": 0
+                    },
+                    "violations": [
+                        {
+                            "title": "Tail wind value exceeded on takeoff (measured: 13 KT, allowed: 10 KT)",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 5000
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 43
+                                    },
+                                    "weather": {
+                                        "windDir": 309.54,
+                                        "windSpd": 17.29,
+                                        "windX": -6.87
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.87m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -10,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 324
+                                    },
+                                    "weather": {
+                                        "windDir": 269.96,
+                                        "windSpd": 15.06,
+                                        "windX": 14
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.42G (324 ft/min, normal  conditions)<br/>Distance from threshold: 678m (accepted range: 175-701m)<br/>Average centerline deviation: 3.22m<br/>Max centerline deviation: 4.87m",
+                            "penalty": {
+                                "points": -5,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 324
+                                    },
+                                    "weather": {
+                                        "windDir": 269.96,
+                                        "windSpd": 15.06,
+                                        "windX": -13.64
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Tail wind value exceeded on landing (measured: 14 KT, allowed: 10 KT)",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 5000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 324
+                                    },
+                                    "weather": {
+                                        "windDir": 269.96,
+                                        "windSpd": 15.06,
+                                        "windX": -13.64
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.54G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -108,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 48
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-09T14:33:37.454Z",
+                "updatedAt": "2026-12-09T15:02:52.849Z",
+                "dep": {
+                    "icao": "UKLN",
+                    "name": "Chernivtsi International Airport",
+                    "city": "Chernivtsi",
+                    "location": {
+                        "lat": 48.2593,
+                        "lon": 25.980801,
+                        "elev": 826
+                    }
+                },
+                "arr": {
+                    "icao": "LRSV",
+                    "name": "Suceava Ștefan cel Mare International Airport",
+                    "city": "Suceava",
+                    "location": {
+                        "lat": 47.6875,
+                        "lon": 26.354099,
+                        "elev": 1375
+                    }
+                },
+                "actArr": {
+                    "icao": "LRSV",
+                    "name": "Suceava Ștefan cel Mare International Airport",
+                    "city": "Suceava",
+                    "location": {
+                        "lat": 47.6875,
+                        "lon": 26.354099,
+                        "elev": 1375
+                    }
+                }
             }
         ]
     }
