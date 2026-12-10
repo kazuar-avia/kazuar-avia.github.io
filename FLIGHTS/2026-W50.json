@@ -1500,6 +1500,156 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b1afdd4d962ff40f1db94ba",
+                "aircraft": {
+                    "_id": "6a4687cc5760ec7cdbae102b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 160 pax 2 classes l XP11 ",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "938",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 160,
+                    "cargo": 30,
+                    "weights": {
+                        "cargo": 3900
+                    }
+                },
+                "depTime": "2026-12-10T19:50:00.000Z",
+                "duration": 95,
+                "arrTime": "2026-12-10T21:25:00.000Z",
+                "depTimeAct": "2026-12-10T19:48:35.350Z",
+                "delay": 6,
+                "takeoffTimeAct": "2026-12-10T19:53:05.345Z",
+                "durationAct": 98,
+                "arrTimeAct": "2026-12-10T21:30:43.155Z",
+                "open": "2026-12-10T19:30:47.496Z",
+                "close": "2026-12-10T21:33:54.290Z",
+                "rating": 8.4,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 546,
+                        "fuel": 5015,
+                        "expenses": 11749,
+                        "penalties": 0,
+                        "revenue": 32384,
+                        "balance": 20635,
+                        "prices": {
+                            "ticketPrice": 154,
+                            "cargoUnitPrice": 176,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 160,
+                            "cargo": 30,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 16,
+                                "Y": 144
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4536,
+                        "aircraft": 4825,
+                        "handling": 1173,
+                        "landing": 1215
+                    },
+                    "revenue": {
+                        "tickets": 27104,
+                        "cargo": 5280
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 15.20m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -160,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.10G (199 ft/min, normal  conditions)<br/>Distance from threshold: 695m (accepted range: 184-738m)<br/>Average centerline deviation: 13.38m<br/>Max centerline deviation: 15.20m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.1,
+                                        "rate": 199
+                                    },
+                                    "weather": {
+                                        "windDir": 199.73,
+                                        "windSpd": 6.79,
+                                        "windX": 7
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-10T19:30:28.162Z",
+                "updatedAt": "2026-12-10T21:33:54.392Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "actArr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                }
             }
         ]
     },
