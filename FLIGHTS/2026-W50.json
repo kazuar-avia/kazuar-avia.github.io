@@ -1345,6 +1345,161 @@
                         "elev": 3101
                     }
                 }
+            },
+            {
+                "_id": "6b1adb30d962ff40f1d885c0",
+                "aircraft": {
+                    "_id": "6a4687cc5760ec7cdbae102b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 160 pax 2 classes l XP11 ",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "904",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 160,
+                    "cargo": 26,
+                    "weights": {
+                        "cargo": 3328
+                    }
+                },
+                "depTime": "2026-12-10T17:25:00.000Z",
+                "duration": 95,
+                "arrTime": "2026-12-10T19:00:00.000Z",
+                "depTimeAct": "2026-12-10T17:24:25.908Z",
+                "delay": -2,
+                "takeoffTimeAct": "2026-12-10T17:30:18.483Z",
+                "durationAct": 87,
+                "arrTimeAct": "2026-12-10T18:57:44.453Z",
+                "open": "2026-12-10T17:12:45.229Z",
+                "close": "2026-12-10T19:02:40.999Z",
+                "rating": 9.5,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 538,
+                        "fuel": 3836,
+                        "expenses": 11729,
+                        "penalties": 0,
+                        "revenue": 31680,
+                        "balance": 19951,
+                        "prices": {
+                            "ticketPrice": 154,
+                            "cargoUnitPrice": 176,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 160,
+                            "cargo": 26,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 16,
+                                "Y": 144
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4337,
+                        "aircraft": 4575,
+                        "handling": 1452,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 27104,
+                        "cargo": 4576
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1013mb instead of 998.96mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "weather": {
+                                        "windDir": 220,
+                                        "windSpd": 4.44,
+                                        "windX": -4.26
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.14G (232 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.14,
+                                        "rate": 232
+                                    },
+                                    "weather": {
+                                        "windDir": 169.96,
+                                        "windSpd": 6.37,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-10T17:02:40.170Z",
+                "updatedAt": "2026-12-10T19:02:41.105Z",
+                "dep": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
