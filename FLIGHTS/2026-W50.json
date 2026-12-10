@@ -8179,6 +8179,185 @@
                         "elev": 1487
                     }
                 }
+            },
+            {
+                "_id": "6b1a9c7ed962ff40f1d40492",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "38S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 168,
+                    "cargo": 8,
+                    "weights": {
+                        "cargo": 1048
+                    }
+                },
+                "depTime": "2026-12-10T12:50:00.000Z",
+                "duration": 65,
+                "arrTime": "2026-12-10T13:55:00.000Z",
+                "depTimeAct": "2026-12-10T12:43:55.098Z",
+                "delay": -17,
+                "takeoffTimeAct": "2026-12-10T12:46:11.068Z",
+                "durationAct": 52,
+                "arrTimeAct": "2026-12-10T13:38:19.720Z",
+                "open": "2026-12-10T12:40:29.074Z",
+                "close": "2026-12-10T13:42:39.105Z",
+                "rating": 7.56,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 292,
+                        "fuel": 2240,
+                        "expenses": 10121,
+                        "penalties": 13849,
+                        "revenue": 20576,
+                        "balance": -3394,
+                        "prices": {
+                            "ticketPrice": 116,
+                            "cargoUnitPrice": 136,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 168,
+                            "cargo": 8,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 168
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2533,
+                        "aircraft": 4800,
+                        "handling": 1348,
+                        "landing": 1440
+                    },
+                    "revenue": {
+                        "tickets": 19488,
+                        "cargo": 1088
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 5.79m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -21,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    },
+                                    "weather": {
+                                        "windDir": 243.87,
+                                        "windSpd": 6.44,
+                                        "windX": -1.5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "MLW exceeded: 2233kg above maximum landing weight of 64500kg",
+                            "penalty": {
+                                "points": -208,
+                                "cash": 13849
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.46,
+                                        "rate": 336
+                                    },
+                                    "weather": {
+                                        "windDir": 220,
+                                        "windSpd": 5.5,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.46G (336 ft/min, normal  conditions)<br/>Distance from threshold: 277m (accepted range: 209-838m)<br/>Average centerline deviation: 1.05m<br/>Max centerline deviation: 1.58m",
+                            "penalty": {
+                                "points": -15,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.46,
+                                        "rate": 336
+                                    },
+                                    "weather": {
+                                        "windDir": 220,
+                                        "windSpd": 5.5,
+                                        "windX": -2.59
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-10T12:35:10.900Z",
+                "updatedAt": "2026-12-10T13:42:39.189Z",
+                "dep": {
+                    "icao": "EPKK",
+                    "name": "Kraków John Paul II International Airport",
+                    "city": "Balice",
+                    "location": {
+                        "lat": 50.077702,
+                        "lon": 19.7848,
+                        "elev": 791
+                    }
+                },
+                "arr": {
+                    "icao": "EDDB",
+                    "name": "Berlin Brandenburg Airport",
+                    "city": "Berlin",
+                    "location": {
+                        "lat": 52.361738,
+                        "lon": 13.502341,
+                        "elev": 157
+                    }
+                },
+                "actArr": {
+                    "icao": "EDDB",
+                    "name": "Berlin Brandenburg Airport",
+                    "city": "Berlin",
+                    "location": {
+                        "lat": 52.361738,
+                        "lon": 13.502341,
+                        "elev": 157
+                    }
+                }
             }
         ]
     },
