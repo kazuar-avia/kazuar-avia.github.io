@@ -1650,6 +1650,141 @@
                         "elev": 362
                     }
                 }
+            },
+            {
+                "_id": "6b1c0b42d962ff40f1ea1b4c",
+                "aircraft": {
+                    "_id": "6a4687cc5760ec7cdbae102b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 160 pax 2 classes l XP11 ",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "904",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 160,
+                    "cargo": 33,
+                    "weights": {
+                        "cargo": 4290
+                    }
+                },
+                "depTime": "2026-12-11T15:00:00.000Z",
+                "duration": 95,
+                "arrTime": "2026-12-11T16:35:00.000Z",
+                "depTimeAct": "2026-12-11T14:59:39.327Z",
+                "delay": -4,
+                "takeoffTimeAct": "2026-12-11T15:05:42.339Z",
+                "durationAct": 86,
+                "arrTimeAct": "2026-12-11T16:31:25.353Z",
+                "open": "2026-12-11T14:46:32.556Z",
+                "close": "2026-12-11T16:36:31.303Z",
+                "rating": 9.53,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 538,
+                        "fuel": 3761,
+                        "expenses": 11597,
+                        "penalties": 0,
+                        "revenue": 32912,
+                        "balance": 21315,
+                        "prices": {
+                            "ticketPrice": 154,
+                            "cargoUnitPrice": 176,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 160,
+                            "cargo": 33,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 16,
+                                "Y": 144
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4252,
+                        "aircraft": 4525,
+                        "handling": 1455,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 27104,
+                        "cargo": 5808
+                    },
+                    "violations": [
+                        {
+                            "title": "Average touchdown: 1.69G (810 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": -47,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.69,
+                                        "rate": 810
+                                    },
+                                    "weather": {
+                                        "windDir": 136.65,
+                                        "windSpd": 17.95,
+                                        "windX": 12
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-11T14:40:02.509Z",
+                "updatedAt": "2026-12-11T16:36:31.400Z",
+                "dep": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
