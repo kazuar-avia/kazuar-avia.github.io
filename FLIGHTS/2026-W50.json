@@ -10130,6 +10130,176 @@
                     },
                     "name": "Weston Airport"
                 }
+            },
+            {
+                "_id": "6b1c0194d962ff40f1e90720",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "87L",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 508,
+                    "weights": {
+                        "cargo": 43180
+                    }
+                },
+                "depTime": "2026-12-11T14:15:00.000Z",
+                "duration": 255,
+                "arrTime": "2026-12-11T18:30:00.000Z",
+                "depTimeAct": "2026-12-11T14:11:49.964Z",
+                "delay": -40,
+                "takeoffTimeAct": "2026-12-11T14:16:24.957Z",
+                "durationAct": 213,
+                "arrTimeAct": "2026-12-11T17:49:54.935Z",
+                "open": "2026-12-11T14:08:23.762Z",
+                "close": "2026-12-11T17:53:02.995Z",
+                "rating": 8.22,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1619,
+                        "fuel": 29161,
+                        "expenses": 66556,
+                        "penalties": 0,
+                        "revenue": 119888,
+                        "balance": 53332,
+                        "prices": {
+                            "ticketPrice": 232,
+                            "cargoUnitPrice": 236,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 508,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 33311,
+                        "aircraft": 29683,
+                        "handling": 762,
+                        "landing": 2800
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 119888
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 6.93m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -34,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "weather": {
+                                        "windDir": 332.96,
+                                        "windSpd": 1.57,
+                                        "windX": -1.2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 13.13m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -144,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.35G (322 ft/min, normal  conditions)<br/>Distance from threshold: 663m (accepted range: 193-776m)<br/>Average centerline deviation: 12.62m<br/>Max centerline deviation: 13.13m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.35,
+                                        "rate": 322
+                                    },
+                                    "weather": {
+                                        "windDir": 108.98,
+                                        "windSpd": 1.56,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-11T13:58:44.456Z",
+                "updatedAt": "2026-12-11T17:53:03.094Z",
+                "dep": {
+                    "icao": "WSSS",
+                    "name": "Singapore Changi Airport",
+                    "city": "Singapore",
+                    "location": {
+                        "lat": 1.35019,
+                        "lon": 103.994003,
+                        "elev": 22
+                    }
+                },
+                "arr": {
+                    "icao": "VGHS",
+                    "name": "Hazrat Shahjalal International Airport",
+                    "city": "Dhaka",
+                    "location": {
+                        "lat": 23.843347,
+                        "lon": 90.397783,
+                        "elev": 30
+                    }
+                },
+                "actArr": {
+                    "icao": "VGHS",
+                    "name": "Hazrat Shahjalal International Airport",
+                    "city": "Dhaka",
+                    "location": {
+                        "lat": 23.843347,
+                        "lon": 90.397783,
+                        "elev": 30
+                    }
+                }
             }
         ]
     },
