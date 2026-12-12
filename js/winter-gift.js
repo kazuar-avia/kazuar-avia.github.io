@@ -9,7 +9,7 @@
   const dialog = document.createElement('dialog');
   dialog.id = 'kgGiftDialog';
   dialog.setAttribute('aria-labelledby','kgGiftTitle');
-  dialog.innerHTML = `<div class="kg-head"><h2 id="kgGiftTitle">🎁 Новорічний подарунок</h2><div class="kg-head-actions"><button type="button" class="kg-sound" aria-label="Вимкнути звук" aria-pressed="true" title="Звук увімкнено">🔊</button><button type="button" class="kg-close" aria-label="Закрити">×</button></div></div>
+  dialog.innerHTML = `<div class="kg-head"><h2 id="kgGiftTitle"><img class="kg-inline-icon" src="ISOMETRIC/christmas/clean/xmas-gift-xs-box.png?v=5b1e1f2e584e" alt="" aria-hidden="true"> Новорічний подарунок</h2><div class="kg-head-actions"><button type="button" class="kg-sound" aria-label="Вимкнути звук" aria-pressed="true" title="Звук увімкнено">🔊</button><button type="button" class="kg-close" aria-label="Закрити">×</button></div></div>
     <div class="kg-body"><div class="kg-stage" data-phase="idle" aria-label="Сцена відкриття подарунка">
       <div class="kg-stars" aria-hidden="true">${Array.from({length:48},(_,i)=>`<i style="--x:${(i*37.71)%100}%;--y:${(i*23.83)%100}%;--s:${1+i%3}px;--d:${-(i%9)*.47}s"></i>`).join('')}</div>
       <div class="kg-floor"></div><div class="kg-aura"></div><div class="kg-rays"></div><div class="kg-ring"></div><div class="kg-ring kg-ring2"></div>
@@ -17,12 +17,16 @@
       <div class="kg-beam"></div><div class="kg-flash"></div><div class="kg-particles" aria-hidden="true">${Array.from({length:64},(_,i)=>`<i style="--a:${i*137.508}deg;--r:${85+(i*37)%230}px;--d:${(i%9)*18}ms;--s:${3+i%6}px;--spin:${180+i%5*90}deg"></i>`).join('')}</div>
       <div class="kg-scene-label">ЗИМОВА ПОДІЯ UCAA</div><div class="kg-tier" hidden></div><div class="kg-tap-hint" hidden aria-hidden="true"><svg viewBox="0 0 84 84" aria-hidden="true" focusable="false"><g class="kg-hint-pulse" fill="none" stroke="#fff1a9" stroke-width="2.6"><circle cx="24" cy="13" r="12"/><circle cx="24" cy="13" r="18" opacity=".5"/></g><g class="kg-hint-hand"><path d="M24 43V15a6 6 0 0 1 12 0v19a6 6 0 0 1 11 1 6 6 0 0 1 11 3 6 6 0 0 1 10 5v15c0 8-3 13-8 19H37l-8-8-15-20c-4-6 2-12 8-8l6 5" fill="#fffdf7" stroke="#27364a" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 35v13m11-12v12m11-10v12M37 77v-6h23v6" fill="none" stroke="#9ba9b9" stroke-width="1.7" stroke-linecap="round"/><path d="M31 76h31v7H31z" fill="#d9e9ff" stroke="#27364a" stroke-width="2" stroke-linejoin="round"/></g></svg></div><div class="kg-result" hidden><strong></strong><img class="kg-prize-img" hidden alt=""><small></small></div>
     </div><div class="kg-status" role="status" aria-live="polite">Завантаження…</div>
-    <div class="kg-company-balance" role="status" style="font-weight:700;margin:6px 0">🎁 Подарунків: —</div><div class="kg-actions"><button type="button" class="kg-primary" disabled>Відкрити подарунок</button></div>
+    <div class="kg-company-balance" role="status" style="font-weight:700;margin:6px 0"><img class="kg-inline-icon" src="ISOMETRIC/christmas/clean/xmas-gift-xs-box.png?v=5b1e1f2e584e" alt="" aria-hidden="true"> <span class="kg-balance-text">Подарунків: —</span></div><div class="kg-actions"><button type="button" class="kg-primary" disabled>Відкрити подарунок</button></div>
     <div class="kg-demo" hidden><button type="button" class="kg-preview" disabled>Тестовий подарунок</button></div>
     <p class="kg-note" hidden>Відкриття тестового подарунка не витрачає баланс і не видає призів.</p></div>`;
   document.body.append(dialog);
   const css = document.createElement('style');
   css.textContent = `
+    #kgGiftDialog .kg-inline-icon,#kgGiftOdds .kg-inline-icon{display:inline-block;width:1.3em;height:1.3em;object-fit:contain;vertical-align:-.28em;flex:none}
+    #kgGiftDialog .kg-price-part{display:inline-flex;align-items:center;gap:.2em;white-space:nowrap;vertical-align:middle}
+    #kgGiftOdds .kg-odds-name{display:flex;align-items:center;gap:5px;min-width:0}
+    .devlogin .kg-gift-launch .kg-launch-icon{width:22px;height:22px;object-fit:contain;vertical-align:middle;pointer-events:none}
     .devlogin[data-mode^="in:"] .row .kg-gift-launch{flex:0 0 30px;min-width:0;padding:0 3px;background:#fff;border-color:#c8d6da;font-size:17px;line-height:18px;cursor:pointer}
     .devlogin[data-mode^="in:"] .row .kg-gift-launch:hover{background:#fff6d6;border-color:#e0a800}
     .devlogin[data-mode^="in:"] .row .kg-gift-launch:focus-visible{outline:2px solid #0b6f7a;outline-offset:1px}
@@ -104,7 +108,7 @@
     #kgGiftDialog .kg-result{inset:24px 12px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;font-size:clamp(19px,4.5vw,30px);line-height:1.15;color:#fff;text-shadow:0 3px 5px #08111d,0 0 18px var(--kg-color);letter-spacing:0}
     #kgGiftDialog .kg-result strong{order:2;text-transform:none;max-width:95%;overflow-wrap:anywhere}
     #kgGiftDialog .kg-prize-img{order:1;width:auto;height:auto;max-width:min(78%,260px);max-height:170px;min-height:0;object-fit:contain;margin:0;filter:drop-shadow(0 0 16px var(--kg-color)) drop-shadow(0 5px 8px #0009)}
-    #kgGiftDialog .kg-prize-fallback{order:1;font-size:76px;line-height:1}
+    #kgGiftDialog .kg-prize-fallback{order:1;font-size:16px;line-height:1.2}
     #kgGiftDialog .kg-result small{order:3;max-width:90%;color:#eff5ff;margin:0;font-size:13px;line-height:1.35;text-shadow:0 2px 4px #000;letter-spacing:0}
     #kgGiftOdds{box-sizing:border-box;width:540px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);padding:0;border:1px solid #7e929e;border-radius:6px;background:#fffdf5;color:#222;box-shadow:0 12px 44px #0008;overflow:auto;text-align:left}
     #kgGiftOdds::backdrop{background:#07111c99}#kgGiftOdds header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#caeef2;padding:8px 12px;border-bottom:1px solid #85959b;z-index:2}#kgGiftOdds header button{font-size:24px;line-height:24px;padding:0 8px;background:#fff;border:1px solid #85959b;cursor:pointer}
@@ -164,7 +168,7 @@
   };
   const giftSvg=body=>'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">'+body+'</svg>');
   const giftIcons={
-    pies:'assets/icons/pyrih.png',frozen:'assets/icons/frost_pyrih.png',
+    pies:'assets/icons/pyrih.png?v=a2f660ddec6d',frozen:'assets/icons/frost_pyrih.png?v=f0d9f92a28b2',
     cash:giftSvg('<g stroke="#164b36" stroke-width="3" stroke-linejoin="round"><path fill="#256744" d="M13 82 111 48 148 78 49 114 13 98Z"/><path fill="#68bd7a" d="M13 70 111 36 148 66 49 102Z"/><path fill="#a7e5a1" d="M29 71 109 44 132 65 51 93Z"/><ellipse fill="#2a8450" cx="80" cy="69" rx="22" ry="16"/><path stroke="#e9ffce" stroke-width="5" fill="none" d="M87 59c-18-7-24 8-8 10s11 15-8 11M80 51v34"/></g>'),
     spins:giftSvg('<circle cx="80" cy="76" r="59" fill="#1f3445" stroke="#f4cd75" stroke-width="7"/><g stroke="#f4cd75" stroke-width="2"><path fill="#b74759" d="M80 76 80 21A55 55 0 0 1 127.6 48.5Z"/><path fill="#268c7f" d="M80 76 127.6 48.5A55 55 0 0 1 127.6 103.5Z"/><path fill="#e9a53e" d="M80 76 127.6 103.5A55 55 0 0 1 80 131Z"/><path fill="#b74759" d="M80 76 80 131A55 55 0 0 1 32.4 103.5Z"/><path fill="#268c7f" d="M80 76 32.4 103.5A55 55 0 0 1 32.4 48.5Z"/><path fill="#e9a53e" d="M80 76 32.4 48.5A55 55 0 0 1 80 21Z"/></g><circle cx="80" cy="76" r="13" fill="#f7d77c" stroke="#73501e" stroke-width="3"/><path fill="#fff0b6" stroke="#98672a" stroke-width="2" d="M67 10H93L80 35Z"/>')
   };
@@ -173,13 +177,36 @@
     if(p.type==='item'){
       const item=window.KazuarWinterGiftBridge?.itemInfo?.(p.id);
       const description=giftDescriptions[p.id]||'Предмет для персоналізації дому або офісу.';
-      return {title:item?.name||p.name||'Новорічний предмет',description:description+' Вартість: '+(item?.price||'недоступна'),image:item?.image||giftImages[p.id]||''};
+      return {title:item?.name||p.name||'Новорічний предмет',description,priceCost:item?.cost??null,image:item?.image||giftImages[p.id]||''};
     }
     const n=fmtGiftNum(p.quantity);
     if(p.type==='cash')return {title:range?'$'+fmtGiftNum(p.min)+' – '+fmtGiftNum(p.max):'$'+n,description:'Грошова нагорода на баланс пілота.',image:giftIcons.cash};
     if(p.type==='pies')return {title:'Звичайні пиріжки ×'+n,description:'Звичайна валюта кабінету пілота.',image:giftIcons.pies};
     if(p.type==='frozen')return {title:'Заморожені пиріжки ×'+n,description:'Валюта для купівлі персоналізації профілю.',image:giftIcons.frozen};
     return {title:'Безкоштовні прокрути ×'+n,description:'Додаткові безкоштовні обертання рулетки.',image:giftIcons.spins};
+  }
+  function makeGiftCurrencyIcon(type){
+    const img=document.createElement('img');
+    img.className='kg-inline-icon';img.src=giftIcons[type];
+    img.alt=type==='pies'?'звичайних пиріжків':'заморожених пиріжків';
+    img.title=type==='pies'?'Звичайні пиріжки':'Заморожені пиріжки';
+    return img;
+  }
+  function appendGiftPrice(target,cost){
+    target.append(' Вартість: ');
+    if(!cost||!['usd','pies','frozenPies'].every(k=>typeof cost[k]==='number'&&Number.isFinite(cost[k])&&cost[k]>=0)){
+      target.append('недоступна');return;
+    }
+    let count=0;
+    for(const [key,type] of [['usd',null],['pies','pies'],['frozenPies','frozen']]){
+      const amount=cost[key];if(!amount)continue;
+      if(count++)target.append(' + ');
+      const part=document.createElement('span');part.className='kg-price-part';
+      part.append((key==='usd'?'$':'')+fmtGiftNum(amount));
+      if(type)part.append(makeGiftCurrencyIcon(type));
+      target.append(part);
+    }
+    if(!count)target.append('0');
   }
   function clearGiftOdds(){oddsButton.disabled=true;oddsDialog.querySelector('.kg-odds-body').replaceChildren();}
   function buildGiftOdds(data){
@@ -194,14 +221,14 @@
       const section=document.createElement('section');section.style.setProperty('--kg-odds-color',tier.color);
       const heading=document.createElement('h3');heading.textContent=tier.name;const sum=document.createElement('span');sum.textContent=percent(lots.filter(p=>p.rarity===tier.id).reduce((a,p)=>a+p.weight,0));heading.append(sum);section.append(heading);
       for(const lot of lots.filter(p=>p.rarity===tier.id)){
-        const row=document.createElement('div');row.className='kg-odds-row';const name=document.createElement('span');name.textContent=giftPrizeInfo(lot,true).title;const chance=document.createElement('b');chance.textContent=percent(lot.weight);row.append(name,chance);section.append(row);
+        const row=document.createElement('div');row.className='kg-odds-row';const name=document.createElement('span');name.className='kg-odds-name';if(lot.type==='pies'||lot.type==='frozen')name.append(makeGiftCurrencyIcon(lot.type));name.append(giftPrizeInfo(lot,true).title);const chance=document.createElement('b');chance.textContent=percent(lot.weight);row.append(name,chance);section.append(row);
       }body.append(section);
     }
     const footer=document.createElement('p');footer.className='kg-odds-total';footer.textContent='Усього: '+lots.length+' лотів · 100%';body.append(footer);oddsButton.disabled=false;
   }
-  const prizeFallback=document.createElement('span');prizeFallback.className='kg-prize-fallback';prizeFallback.textContent='🎁';prizeFallback.hidden=true;result.insertBefore(prizeFallback,result.querySelector('img'));
+  const prizeFallback=document.createElement('span');prizeFallback.className='kg-prize-fallback';prizeFallback.textContent='Зображення недоступне';prizeFallback.hidden=true;result.insertBefore(prizeFallback,result.querySelector('img'));
   const prizeImg=result.querySelector('img');prizeImg.addEventListener('error',()=>{if(!prizeImg.hidden){prizeImg.hidden=true;prizeFallback.hidden=false;}});
-  function displayGiftPrize(p){const info=giftPrizeInfo(p);result.querySelector('strong').textContent=info.title;result.querySelector('small').textContent=info.description;prizeFallback.hidden=!!info.image;prizeImg.hidden=!info.image;prizeImg.alt=info.title;if(info.image)prizeImg.src=info.image;stage.classList.add('kg-prize-visible');result.hidden=false;}
+  function displayGiftPrize(p){const info=giftPrizeInfo(p);result.querySelector('strong').textContent=info.title;const details=result.querySelector('small');details.textContent=info.description;if(p.type==='item')appendGiftPrice(details,info.priceCost);prizeFallback.hidden=!!info.image;prizeImg.hidden=!info.image;prizeImg.alt=info.title;if(info.image)prizeImg.src=info.image;stage.classList.add('kg-prize-visible');result.hidden=false;}
 
   const MIN_TAPS=3, MAX_TAPS=6;
   const tierLabel=dialog.querySelector('.kg-tier'), soundButton=dialog.querySelector('.kg-sound');
@@ -286,7 +313,7 @@
   // KAZUAR_GIFT_LAUNCH_FIX_V1
   // KAZUAR_COMPANY_GIFTS_V1
   // KAZUAR_GIFT_HEADER_BALANCE_V1
-  const giftBalanceLine=dialog.querySelector('.kg-company-balance');
+  const giftBalanceLine=dialog.querySelector('.kg-balance-text');
   const giftLaunchSelector='.devlogin[data-mode^="in:"] .kg-gift-launch';
   const giftPollMs=60000;
   let giftToken=null, giftCount=null, giftSynced=null, giftFailed=false, giftIsAdmin=false, giftCheckedAt=0, giftPending=null;
@@ -294,7 +321,7 @@
     const exact=giftCount===null?'':String(giftCount);
     const label=giftCount===null?'Новорічний подарунок'+(giftFailed?' — баланс недоступний':''):'Новорічний подарунок — подарунків: '+exact;
     const description=label+(giftSynced===false?' (очікує синхронізації)':'');
-    const line=giftCount===null?(giftFailed?'🎁 Баланс недоступний':'🎁 Подарунків: —'):'🎁 Подарунків: '+exact+(giftSynced===false?' (очікує синхронізації)':'');
+    const line=giftCount===null?(giftFailed?'Баланс недоступний':'Подарунків: —'):'Подарунків: '+exact+(giftSynced===false?' (очікує синхронізації)':'');
     if(giftBalanceLine.textContent!==line)giftBalanceLine.textContent=line;
     if(dialog.open && activeToken===giftToken){
       balance=giftCount===null?0:giftCount;admin=giftIsAdmin;controls();
