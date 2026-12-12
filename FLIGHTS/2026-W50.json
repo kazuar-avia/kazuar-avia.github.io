@@ -2395,6 +2395,195 @@
                         "elev": 228
                     }
                 }
+            },
+            {
+                "_id": "6b1d664ed962ff40f105d94d",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "Dry Lease I MD-11 Freighter GE",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "437",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 521,
+                    "weights": {
+                        "cargo": 36470
+                    }
+                },
+                "depTime": "2026-12-12T16:00:00.000Z",
+                "duration": 190,
+                "arrTime": "2026-12-12T19:10:00.000Z",
+                "depTimeAct": "2026-12-12T16:13:56.100Z",
+                "delay": 24,
+                "takeoffTimeAct": "2026-12-12T16:30:53.082Z",
+                "durationAct": 183,
+                "arrTimeAct": "2026-12-12T19:33:38.757Z",
+                "open": "2026-12-12T16:02:23.304Z",
+                "close": "2026-12-12T19:43:55.783Z",
+                "rating": -0.2,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": true,
+                "result": {
+                    "totals": {
+                        "distance": 1412,
+                        "fuel": 20381,
+                        "expenses": 0,
+                        "penalties": 0,
+                        "revenue": 0,
+                        "balance": 0,
+                        "prices": {
+                            "ticketPrice": 184,
+                            "cargoUnitPrice": 191,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 521,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 22542,
+                        "aircraft": 26608,
+                        "handling": 234,
+                        "landing": 1701
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 99511
+                    },
+                    "violations": [
+                        {
+                            "title": "Emergency Declared",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "emergency",
+                                "payload": {
+                                    "system": {
+                                        "fps": 40
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (107m from threshold before 209m min accepted)",
+                            "penalty": {
+                                "points": -73,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 45
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.83,
+                                        "rate": 589
+                                    },
+                                    "weather": {
+                                        "windDir": 239.74,
+                                        "windSpd": 3.82,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Uncomfortable touchdown: 1.83G (589 ft/min, challenging  conditions)<br/>Distance from threshold: 107m (accepted range: 209-838m)<br/>Average centerline deviation: 3.67m<br/>Max centerline deviation: 6.84m",
+                            "penalty": {
+                                "points": -83,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 45
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.83,
+                                        "rate": 589
+                                    },
+                                    "weather": {
+                                        "windDir": 239.74,
+                                        "windSpd": 3.82,
+                                        "windX": 3.09
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.39G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -78,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 44
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-12T15:20:46.679Z",
+                "updatedAt": "2026-12-12T19:43:55.880Z",
+                "dep": {
+                    "icao": "HECA",
+                    "name": "Cairo International Airport",
+                    "city": "Cairo",
+                    "location": {
+                        "lat": 30.111534,
+                        "lon": 31.396694,
+                        "elev": 322
+                    }
+                },
+                "arr": {
+                    "icao": "UKDD",
+                    "name": "Dnipro International Airport",
+                    "city": "Dnipro",
+                    "location": {
+                        "lat": 48.357201,
+                        "lon": 35.100601,
+                        "elev": 481
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
