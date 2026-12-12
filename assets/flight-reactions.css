@@ -1,0 +1,37 @@
+/* KAZUAR flight reactions v3 - only reactions, no table dimensions. */
+td[data-kfr-cell],th[data-kfr-cell]{position:relative!important}
+[data-kfr-cell]:has(>.kfr-stack:hover),[data-kfr-cell]:has(>.kfr-stack:has(>button:focus-visible)),[data-kfr-cell]:has(>.kfr-stack.kfr-open),[data-kfr-cell]:has(>.kfr-stack.kfr-popup-open){z-index:81!important}
+body .kfr-stack{position:absolute!important;right:2px!important;bottom:2px!important;left:auto!important;top:auto!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;isolation:isolate;z-index:2;width:max-content!important;height:16px!important;max-width:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;font:10px/1 Arial,sans-serif!important;color:#253341!important;white-space:nowrap;pointer-events:auto;text-indent:0!important;box-sizing:border-box!important}
+body .kfr-stack:hover,body .kfr-stack:has(>button:focus-visible),body .kfr-stack.kfr-open,body .kfr-stack.kfr-popup-open{z-index:80}
+body .kfr-stack>button.kfr-chip,body .kfr-stack>button.kfr-add{appearance:none!important;display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:2px!important;box-sizing:border-box!important;width:36px!important;min-width:36px!important;max-width:36px!important;height:16px!important;min-height:16px!important;max-height:16px!important;padding:0 2px!important;margin:0!important;border:1px solid #acb5bf!important;border-radius:4px!important;background:#f5f7fa!important;color:#263543!important;font:10px/1 Arial,sans-serif!important;cursor:pointer;box-shadow:0 1px 2px #0002!important;white-space:nowrap!important;overflow:hidden!important;transition:margin .28s cubic-bezier(.2,.7,.25,1),background .15s!important;text-align:center!important;text-indent:0!important;vertical-align:middle!important}
+body .kfr-stack:not(.kfr-inline)>button.kfr-chip{width:var(--kfr-compact-width,36px)!important;min-width:var(--kfr-compact-width,36px)!important;max-width:var(--kfr-compact-width,36px)!important}
+body .kfr-stack>button.kfr-chip+button.kfr-chip{margin-left:calc(var(--kfr-peek,2px) - var(--kfr-compact-width,36px))!important}
+body .kfr-stack:hover>button.kfr-chip,body .kfr-stack:has(>button:focus-visible)>button.kfr-chip,body .kfr-stack.kfr-open>button.kfr-chip,body .kfr-stack.kfr-popup-open>button.kfr-chip{width:36px!important;min-width:36px!important;max-width:36px!important}
+body .kfr-stack:hover>button.kfr-chip+button.kfr-chip,body .kfr-stack:has(>button:focus-visible)>button.kfr-chip+button.kfr-chip,body .kfr-stack.kfr-open>button.kfr-chip+button.kfr-chip,body .kfr-stack.kfr-popup-open>button.kfr-chip+button.kfr-chip,body .kfr-inline>button.kfr-chip+button.kfr-chip{margin-left:3px!important}
+body .kfr-stack>button.kfr-add{width:17px!important;min-width:17px!important;max-width:17px!important;padding:0!important;margin-left:2px!important;color:#647586!important;background:#f5f7fa!important}
+body .kfr-add svg{display:block!important;width:13px!important;height:13px!important;max-width:13px!important;max-height:13px!important;flex:none!important;fill:none!important;stroke:currentColor!important;stroke-width:1.5!important;pointer-events:none!important}
+body .kfr-stack>button.kfr-chip.kfr-mine{background:#d9edff!important;border-color:#5293ce!important;color:#124f83!important}
+body .kfr-stack>button:focus-visible{outline:2px solid #2375b3!important;outline-offset:1px!important}
+body .kfr-emoji{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;width:12px!important;height:12px!important;min-width:0!important;min-height:0!important;max-width:12px!important;max-height:12px!important;font:11px/1 Arial,sans-serif!important;padding:0!important;margin:0!important;overflow:hidden!important}
+body .kfr-emoji img{width:12px!important;height:12px!important;min-width:0!important;min-height:0!important;max-width:12px!important;max-height:12px!important;object-fit:contain!important;display:block!important;margin:0!important;padding:0!important;border:0!important;flex:none!important}
+body .kfr-stack.kfr-inline{position:relative!important;right:auto!important;bottom:auto!important;display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:3px!important;height:auto!important;margin:8px 0!important;padding:5px 0!important;width:auto!important}
+body .kfr-stack.kfr-inline>button.kfr-chip+button.kfr-chip{margin-left:0!important}
+body .kfr-popup{position:fixed!important;z-index:2147483000!important;background:#fff!important;color:#22313e!important;border:1px solid #aab5c0!important;border-radius:7px!important;box-shadow:0 4px 18px #0003!important;padding:6px!important;max-width:calc(100vw - 12px)!important;width:160px!important;max-height:min(340px,70vh)!important;overflow:auto!important;font:12px/1.4 Arial,sans-serif!important;text-align:left!important;box-sizing:border-box!important;margin:0!important}
+body .kfr-popup button{cursor:pointer;background:#f2f5f8!important;color:#243647!important;border:1px solid #c5ced7!important;border-radius:4px!important;padding:3px 6px!important;font:inherit!important;box-sizing:border-box!important}
+body .kfr-popup .kfr-choice{appearance:none!important;display:flex!important;align-items:center!important;justify-content:center!important;width:29px!important;height:29px!important;min-width:29px!important;max-width:29px!important;min-height:29px!important;max-height:29px!important;padding:0!important;margin:0!important;overflow:hidden!important}
+body .kfr-popup .kfr-choice .kfr-emoji,body .kfr-popup .kfr-choice .kfr-emoji img{width:19px!important;height:19px!important;max-width:19px!important;max-height:19px!important;font:18px/1 Arial,sans-serif!important}
+body .kfr-options{display:flex!important;flex-flow:row wrap!important;gap:3px!important;margin:3px 0 0!important;padding:0!important}
+body .kfr-user{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:5px}.kfr-user a{color:#17649b;overflow-wrap:anywhere}.kfr-muted{font-size:12px;color:#647586}.kfr-error{color:#9c2727}
+body .kfr-stack[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){body .kfr-stack>button{transition:none!important}}
+
+/* KAZUAR reaction bottom conditional v7 */
+/* Ordinary salary cells keep the native padding and vertical alignment.
+   Reserve the bottom strip only for salary cells with actual extras.
+   Preserve the v6 behavior of non-salary logbook cells. */
+body :is(td,th)[data-kfr-cell]:not(:is(.pilot-salary-detail,.profile-pilot-salary-detail)):has(>.kfr-stack:not(.kfr-inline):not([hidden])),
+body :is(td,th)[data-kfr-cell]:is(.pilot-salary-detail,.profile-pilot-salary-detail):has(>.kfr-stack:not(.kfr-inline):not([hidden])):has(:is(.flight-reward-icons:not(:empty),.guaranteed-bonus-icon,.flight-pies-icon,.flight-source-icon,.profit-incident-note:not(:empty))) {
+  padding-bottom:21px!important;
+  vertical-align:bottom!important;
+}
+body :is(td,th)[data-kfr-cell]:has(>.kfr-stack:not([hidden])):not(:has(:is(.flight-reward-icons:not(:empty),.guaranteed-bonus-icon,.flight-pies-icon,.flight-source-icon,.profit-incident-note:not(:empty)))) .kfr-salary-nudge{position:relative!important;top:var(--kfr-salary-shift,0px)!important}

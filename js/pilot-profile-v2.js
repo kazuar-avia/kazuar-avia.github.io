@@ -1,3 +1,5 @@
+/* kpg-throne-v1 */
+/* kpg-global-v1 */
 (function () {
   const PERIODS = [
     ['today', 'За сьогодні (з 00:00 UTC)'],
@@ -151,14 +153,14 @@
       const aircraftNote = flight ? String(window.UCAADashboardFlightUI?.aircraftTableNote?.(flight) || '').trim() : '';
       const rating = flight ? ratingPresentation(flight) : {className:'rating-none',label:'—'};
       const ratingHtml = flight ? `<button type="button" class="pilot-pies-log-rating-button" data-pies-log-rating="${esc(flight.id)}" title="Переглянути рейтинг рейсу"><span class="rating-badge ${esc(rating.className)}">${esc(rating.label)}</span></button>` : '—';
-      return `<tr class="company-livery-log-row">
+      return `<tr class="company-livery-log-row" data-kpg-flight-pilot="${esc(entry.pilotId || '')}">
         <td>${esc(date)}<span class="date-flight-meta">${flightBadge}</span></td>
         <td class="pilot-pies-log-aircraft" title="${esc(aircraftName)}${aircraftNote ? ` · ${esc(aircraftNote)}` : ''}"><span class="pilot-pies-log-aircraft-name">${esc(aircraftName)}</span><span class="flight-note">${esc(aircraftNote)}</span></td>
         <td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + airportLabel(flight?.departure,item.dep) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + airportLabel(flight?.plannedArrival,flight?.plannedArrival?.icao) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + airportLabel(flight?.actualArrival || flight?.arrival,item.arr) + '</span></span>' : airportLabel(flight?.departure,item.dep) + ' → ' + airportLabel(flight?.actualArrival || flight?.arrival,item.arr)}</span></td>
         <td class="company-livery-log-duration">${flight ? formatMinutes(flight.times?.durationMinutes) : '—'}</td>
         <td class="company-livery-log-rating">${ratingHtml}</td>
         <td class="company-livery-log-rating">${entry.mission ? '<span title="Місія — випадковий рейс (рулетка)">🎯 Місія</span>' : Number.isInteger(Number(entry.rank)) && Number(entry.rank)>0 ? `#${Number(entry.rank)}` : '—'}</td>
-        <td class="company-livery-log-money pilot-pies-log-earned">+${Number(entry.delta)} <img src="assets/icons/pyrih.png" alt="пиріжків">${entry.mission ? ' <span class="cff-mission-icon" title="Місія — випадковий рейс" style="margin-left:4px">🎯</span>' : ''}</td>
+        <td class="company-livery-log-money pilot-pies-log-earned" ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''}>+${Number(entry.delta)} <img src="assets/icons/pyrih.png" alt="пиріжків">${entry.mission ? ' <span class="cff-mission-icon" title="Місія — випадковий рейс" style="margin-left:4px">🎯</span>' : ''}</td>
       </tr>`;
     }).join('') : '<tr><td colspan="7" class="loading">За вибраний період нарахувань пиріжків немає</td></tr>';
     return `<div class="company-livery-log-scroll"><table class="company-livery-log-table"><colgroup><col class="company-livery-log-date"><col class="company-livery-log-pilot"><col class="company-livery-log-route-col"><col class="company-livery-log-duration-col"><col class="company-livery-log-rating-col"><col class="company-livery-log-profit-col"><col class="company-livery-log-salary-col"></colgroup><thead><tr><th>Дата / Рейс</th><th>${aircraftSelect}</th><th>Маршрут</th><th>Тривалість</th><th>Рейтинг</th><th>ТОП</th><th>Пиріжки</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -170,7 +172,7 @@
     const dialog = document.createElement('dialog');
     dialog.id = 'pilotPiesLogDialog';
     dialog.className = 'flight-info-dialog company-livery-modal pilot-pies-log-dialog';
-    dialog.innerHTML = `<div class="modal-head"><h2>Logbook пиріжків — ${esc(profilePilotPlainName(pilotId))}</h2><button type="button" class="close" data-pies-log-close aria-label="Закрити">×</button></div><div class="flight-info-body" data-pies-log-body></div>`;
+    dialog.innerHTML = `<div class="modal-head"><h2>Logbook пиріжків — <span data-kpg-name="${esc(pilotId)}">${esc(profilePilotPlainName(pilotId))}</span></h2><button type="button" class="close" data-pies-log-close aria-label="Закрити">×</button></div><div class="flight-info-body" data-pies-log-body></div>`;
     document.body.appendChild(dialog);
     const body = dialog.querySelector('[data-pies-log-body]');
     const preference = ['weekToDate','previousWeek','monthToDate','previousMonth','today','all'];
@@ -438,11 +440,11 @@
   const pilotNameWithStreak = pilot => {
     const name = String(pilot?.name || 'Пілот').trim();
     const badge = flightStreakBadge(pilot?.id);
-    if (!badge) return esc(name);
+    if (!badge) return `<span data-kpg-name="${esc(pilot?.id||'')}">${esc(name)}</span>`;
     const parts = name.split(/\s+/);
     const last = parts.pop() || name;
     const head = parts.join(' ');
-    return `${head ? `${esc(head)} ` : ''}<span class="pilot-name-tail">${esc(last)}${badge}</span>`;
+    return `${head ? `<span data-kpg-name="${esc(pilot?.id||'')}">${esc(head)}</span> ` : ''}<span class="pilot-name-tail"><span data-kpg-name="${esc(pilot?.id||'')}">${esc(last)}</span>${badge}</span>`;
   };
   function profilePilotPlainName(pilotId) {
     const id = String(pilotId || '').trim();
@@ -1453,7 +1455,7 @@
     const inProgress = items.filter(item => item.ratio > 0 && item.status !== 'completed' && item.status !== 'unavailable').length;
     const unavailable = items.filter(item => item.status === 'unavailable').length;
     const pilotName = profilePilotPlainName(pilotId);
-    return `<div class="newsky-awards-head"><h2>Список Awards NewSky ${esc(pilotName)}</h2><button type="button" class="close" data-newsky-awards-close aria-label="Закрити">×</button></div>
+    return `<div class="newsky-awards-head"><h2>Список Awards NewSky <span data-kpg-name="${esc(pilotId)}">${esc(pilotName)}</span></h2><button type="button" class="close" data-newsky-awards-close aria-label="Закрити">×</button></div>
       <div class="newsky-awards-body">
         <div class="newsky-awards-counts">Виконано: <strong>${completed}</strong> <span>(внизу списка)</span> · В процесі: <strong>${inProgress}</strong> <span>(зверху списка)</span> · Не доступні: <strong>${unavailable}</strong> · Всього: <strong>${items.length}</strong></div>
         <div class="newsky-awards-list">${items.length ? items.map(newskyAwardBrowserDetailsHtml).join('') : '<div class="newsky-awards-empty-note">Awards не завантажились.</div>'}</div>
@@ -1578,9 +1580,9 @@
       if (remainingParts.length) blocks.push(`<div><strong>До ${esc(nextRule.label)} залишилось:</strong><br>${remainingParts.join(', з них ')}</div>`);
     }
     if (leader && leader.pilotId !== award.pilotId) {
-      blocks.push(`<div>До лідера «${esc(leader.pilotName)}» за кількістю рейсів на типі<br>залишилось виконати ${Math.max(0,leader.flights.length-award.flights.length)} ${flightWord(Math.max(0,leader.flights.length-award.flights.length))}.</div>`);
+      blocks.push(`<div>До лідера «<span data-kpg-name="${esc(leader.pilotId)}">${esc(leader.pilotName)}</span>» за кількістю рейсів на типі<br>залишилось виконати ${Math.max(0,leader.flights.length-award.flights.length)} ${flightWord(Math.max(0,leader.flights.length-award.flights.length))}.</div>`);
     } else if (follower) {
-      blocks.push(`<div>Найближчий переслідувач за <strong>рекордом</strong><br>по кількості рейсів на типі:<br>${esc(follower.pilotName)} — залишилось ${Math.max(0,award.flights.length-follower.flights.length)} ${flightWord(Math.max(0,award.flights.length-follower.flights.length))}.</div>`);
+      blocks.push(`<div>Найближчий переслідувач за <strong>рекордом</strong><br>по кількості рейсів на типі:<br><span data-kpg-name="${esc(follower.pilotId)}">${esc(follower.pilotName)}</span> — залишилось ${Math.max(0,award.flights.length-follower.flights.length)} ${flightWord(Math.max(0,award.flights.length-follower.flights.length))}.</div>`);
     } else {
       blocks.push('<div>Найближчих переслідувачів поки немає.</div>');
     }
@@ -2137,7 +2139,7 @@
 
   function pickerButtonsHtml(pilots) {
     return pilots.map((pilot,index) =>
-      `<a href="pilot-cabinet.html#profile/${encodeURIComponent(pilot.id)}" data-picker-pilot="${esc(pilot.id)}"><span class="picker-rank">#${index+1}</span><img class="picker-avatar" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"><strong>${pilotNameWithStreak(pilot)}</strong><span class="picker-hours">${compactTime(pilot.minutes)}</span></a>`
+      `<a href="pilot-cabinet.html#profile/${encodeURIComponent(pilot.id)}" data-picker-pilot="${esc(pilot.id)}"><span class="picker-rank">#${index+1}</span><img class="picker-avatar" data-kpg-avatar="${esc(pilot.id)}" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"><strong>${pilotNameWithStreak(pilot)}</strong><span class="picker-hours">${compactTime(pilot.minutes)}</span></a>`
     ).join('');
   }
 
@@ -2307,14 +2309,14 @@
     const rating = ui.flightRatingPresentation(flight);
     const profitVisual = ui.companyProfitVisual(flight,row.direct);
     const salaryVisual = ui.pilotSalaryVisual(flight,row.direct);
-    return `<tr>
+    return `<tr data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}">
       <td>${formatFlightDateLabel(flight)}<span class="date-flight-meta"><span class="date-flight-time">${formatFlightCloseTime(flight)}</span><a class="flight-number-link flight-number-${operation.key}" href="https://newsky.app/flight/${encodeURIComponent(flight.id)}" target="_blank" rel="noopener" title="${esc(operation.label)}">${esc(flight.flightNumber || '—')}</a></span></td>
       <td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + ui.airportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + ui.airportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + ui.airportWithFlag(flight.arrival) + '</span></span>' : ui.airportWithFlag(flight.departure) + ' → ' + ui.airportWithFlag(flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times?.durationMinutes)}</span></td>
       <td>${esc(flight.aircraft?.name || '—')}<span class="flight-note">${esc(ui.aircraftTableNote ? ui.aircraftTableNote(flight) : (flight.aircraft?.icao || ''))}</span></td>
       <td><span class="payload-value" title="${esc(payload.label)}">${esc(ui.flightLoad(flight))}<span class="load-kind-icon" aria-hidden="true">${payload.icon}</span></span></td>
       <td class="rating-cell profile-rating-detail" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="rating-badge ${rating.className}">${rating.label}</span><span class="landing-line">${ui.landingStats(flight)}</span></td>
       <td class="finance-click-cell profile-company-profit-detail ${profitVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${money(row.direct.companyProfit,true)}${profitVisual.notes.map(note => `<span class="profit-incident-note ${note.className}">${esc(note.text)}</span>`).join('')}</td>
-      <td class="finance-click-cell profile-pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="salary-amount-inline"><span class="salary-value">${money(row.direct.pilotSalary,true)}</span>${(() => { const icons = ui.flightRewardIconsHtmlForRow ? ui.flightRewardIconsHtmlForRow(flight,row.direct.guaranteedBonus) : ''; return icons ? `<span class="flight-reward-icons">${icons}</span>` : ''; })()}</span>${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass || ''}">${esc(salaryVisual.note)}</span>`:''}</td>
+      <td class="finance-click-cell profile-pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} role="button" tabindex="0"><span class="salary-amount-inline"><span class="salary-value">${money(row.direct.pilotSalary,true)}</span>${(() => { const icons = ui.flightRewardIconsHtmlForRow ? ui.flightRewardIconsHtmlForRow(flight,row.direct.guaranteedBonus) : ''; return icons ? `<span class="flight-reward-icons">${icons}</span>` : ''; })()}</span>${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass || ''}">${esc(salaryVisual.note)}</span>`:''}</td>
     </tr>`;
   }
 
@@ -2557,7 +2559,7 @@
     const membershipDays = profileMembershipDays(firstCompleted);
     const membershipText = membershipDays ? `${membershipDays} ${dayWord(membershipDays)}` : '—';
     page.content.innerHTML = `<div class="profile-v2">
-      <div class="profile-identity"><div class="profile-avatar-column"><div class="profile-avatar-wrap"><img class="profile-avatar" src="${esc(avatar)}" alt="${esc(lifetime.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}">${simBadge}</div>${profilePiesBalanceHtml(lifetime.id)}</div><div class="profile-person"><h3><span class="profile-title-name">${pilotNameWithStreak(lifetime)}</span></h3><div class="profile-newsky-row"><a class="profile-badge profile-tip" data-tooltip="Відкрити профіль пілота у NewSky" href="https://newsky.app/pilot/${encodeURIComponent(lifetime.id)}" target="_blank" rel="noopener noreferrer">NewSky</a><button type="button" class="profile-badge profile-tip profile-awards-list-button" data-tooltip="Відкрити локальний список Awards NewSky">Список Awards</button></div><small>В авіакомпанії: ${esc(membershipText)}</small>${profileFleetRoleHtml(lifetime.id)}</div>${aircraftAwardsHtml(lifetime)}</div>
+      <div class="profile-identity"><div class="profile-avatar-column"><div class="profile-avatar-wrap" data-kpg-profile-id="${esc(lifetime.id)}"><img class="profile-avatar" src="${esc(avatar)}" alt="${esc(lifetime.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}">${simBadge}</div>${profilePiesBalanceHtml(lifetime.id)}</div><div class="profile-person"><h3><span class="profile-title-name">${pilotNameWithStreak(lifetime)}</span></h3><div class="profile-newsky-row"><a class="profile-badge profile-tip" data-tooltip="Відкрити профіль пілота у NewSky" href="https://newsky.app/pilot/${encodeURIComponent(lifetime.id)}" target="_blank" rel="noopener noreferrer">NewSky</a><button type="button" class="profile-badge profile-tip profile-awards-list-button" data-tooltip="Відкрити локальний список Awards NewSky">Список Awards</button></div><small>В авіакомпанії: ${esc(membershipText)}</small>${profileFleetRoleHtml(lifetime.id)}</div>${aircraftAwardsHtml(lifetime)}</div>
       <div class="profile-section-title">ЗАГАЛЬНА ІНФОРМАЦІЯ ПРО ПІЛОТА</div>
       <table class="profile-overall"><colgroup><col style="width:14%"><col style="width:19%"><col style="width:16.7%"><col style="width:20%"><col style="width:calc(13.3% + 8px)"><col style="width:calc(17% - 8px)"></colgroup><tbody>
         <tr><th>Наліт за весь час</th><td class="profile-tip" data-tooltip="${esc(hoursValueTip)}">${compactTime(lifetime.minutes)}<span class="profile-divider">|</span>${rankHtml(hoursRank,hoursRanking.length)}</td><th>Прибуток для АК</th><td class="profile-tip" data-tooltip="${esc(profitValueTip)}">${money(lifetime.companyProfit,true)}<span class="profile-divider">|</span>${rankHtml(profitRank,profitRanking.length)}</td><th class="profile-tip" data-tooltip="${esc(cleanNameTip)}">Польотів без штрафів</th><td class="profile-tip" data-tooltip="${esc(cleanValueTip)}">${currentQuality.cleanPct.toFixed(0)}%<span class="profile-divider">|</span>${rankHtml(cleanRank,cleanRanking.length)}</td></tr>

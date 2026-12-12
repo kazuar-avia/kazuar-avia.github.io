@@ -11,7 +11,7 @@
   const TITLE_H = 34;
   const TOOLS_H = 62;                  // смужка інструментів під заголовком панелі (тільки під час редагування)
   const AUTH_KEY = 'devCabinetAuth';
-  const missionHdr = {on: false, at: 0, auth: ''};   // місія в шапці (checkMissionHdr)
+  const missionHdr = {on: false, ready: false, at: 0, auth: '', seq: 0};   // місія в шапці (checkMissionHdr)
   // підпис у шапці замість «Пілот UCAA» (з 27.11.2026): Kazuar Avia — СЕО, Nazar Pilot — адмін
   const ROLE_TITLES = {'6957b3673dc76275ba7e053e': 'СЕО UCAA', '695ce1b43dc76275ba0f240e': 'Адмін UCAA'};
   const BASE_DPR_KEY = 'devCabinetBaseDpr';
@@ -126,14 +126,342 @@
     {id: 'mountains', name: 'Гори', price: 8000},
     {id: 'sea', name: 'Море', price: 10000},
     {id: 'city', name: 'Місто', price: 12000},
-    {id: 'airport', name: 'Аеродром', price: 15000}
+    {id: 'airport', name: 'Аеродром', price: 15000},
+    {id: 'bukovel-winter', name: 'Засніжений Буковель', price: 0, frozenPies: 30}
   ];
+  // KAZUAR_HOME_VIEW_PRICES_V1 — prices and frozen balance from the authenticated API.
+  let homeViewPrices = null, homeFrozenBalance = null, homeWalletToken = null, homeWalletRequest = 0;
   const viewOf = id => HOME_VIEWS.find(v => v.id === id) || HOME_VIEWS[0];
+  const viewCost = v => homeViewPrices?.[v.id] || {usd:v.price, pies:v.pies||0, frozenPies:v.frozenPies||0};
+  const currencyKeys = ['usd','pies','frozenPies'];
+  const zeroViewCost = () => ({usd:0,pies:0,frozenPies:0});
+  const validViewCost = c => c && currencyKeys.every(k=>Number.isSafeInteger(c[k])&&c[k]>=0&&c[k]<=(k==='usd'?1000000000:1000000));
+  const viewWalletReady = () => homeWalletToken===localStorage.getItem(TOKEN_KEY) && homeViewPrices!==null && Number.isSafeInteger(homeFrozenBalance) && homeFrozenBalance>=0;
+  async function refreshHomeWallet(redraw=true) {
+    const token=localStorage.getItem(TOKEN_KEY), request=++homeWalletRequest;
+    if(token!==homeWalletToken){homeWalletToken=token;homeFrozenBalance=null;homeViewPrices=null;}
+    const res=await api('/home-views');
+    if(request!==homeWalletRequest||token!==localStorage.getItem(TOKEN_KEY))return false;
+    const d=res.data;
+    const valid=res.ok&&d.prices&&HOME_VIEWS.every(v=>validViewCost(d.prices[v.id]))&&Number.isSafeInteger(d.frozenBalance)&&d.frozenBalance>=0;
+    const changed=JSON.stringify([homeViewPrices,homeFrozenBalance])!==JSON.stringify(valid?[d.prices,d.frozenBalance]:[null,null]);
+    homeViewPrices=valid?d.prices:null;homeFrozenBalance=valid?d.frozenBalance:null;
+    if(redraw&&changed&&state.editing&&!state.preview)renderMenu();
+    return Boolean(valid);
+  }
+  function editHomeViewPrice(id) {
+    if(!isAdmin()||id==='sky'||!viewWalletReady())return;
+    const f=viewOf(id), c=viewCost(f);
+    modal('Ціна виду: '+f.name, `<label>Долари ($)<input name="usd" type="number" min="0" max="1000000000" step="1" value="${c.usd}"></label><label>Звичайні пиріжки<input name="pies" type="number" min="0" max="1000000" step="1" value="${c.pies}"></label><label>Заморожені пиріжки<input name="frozenPies" type="number" min="0" max="1000000" step="1" value="${c.frozenPies}"></label><div class="note">0 — валюта не використовується. Ненульові ціни додаються.</div>`, 'Зберегти ціну', async back=>{
+      const values=currencyKeys.map(k=>back.querySelector(`[name="${k}"]`).value);
+      const price=Object.fromEntries(currencyKeys.map((k,i)=>[k,Number(values[i])]));
+      if(values.some(v=>v.trim()==='')||!validViewCost(price))return 'Введіть цілі невід’ємні числа в дозволених межах.';
+      const res=await api('/home-views/price',{id,price});
+      if(!res.ok)return res.error;
+      if(!await refreshHomeWallet())return 'Ціну збережено, але не вдалося оновити каталог. Відкрийте меню повторно.';
+      renderMenu();return null;
+    });
+  }
   // Малюнок виду за ділянкою. Земля ділянки зверху йде під кутом (TOP_SLOPE, піднімається вправо), а горизонт — рівний.
   // Тому між ними: 1) перехідна смуга вздовж краю ділянки (пляж, галявина зі стежкою, тротуар…), її низ — під тим самим
   // кутом; 2) «клин» до рівного горизонту (море, поле, долина…), ширший зліва; 3) на горизонті — далекі речі (ліс, гори, місто).
   // pivotX / edgeY0 — точка краю ділянки на екрані (верхній кут ромба); без них (мініатюри в меню) край рівний.
+
+  function bukovelScene(prefix='b', extended=false){
+   const id=s=>prefix+'-'+s, url=s=>`url(#${id(s)})`, use=(name,x,y,scale=1)=>`<use href="#${id(name)}" transform="translate(${x} ${y}) scale(${scale})"/>`;
+   const rnd=k=>{let v=Math.sin(k*12.9898+78.233)*43758.5453;return v-Math.floor(v)};
+   const path=(d,fill,extra='')=>`<path d="${d}" fill="${fill}" ${extra}/>`;
+   const line=(d,c,w=1,extra='')=>path(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}`);
+   const txt=(x,y,t,size=12,fill='#fff',extra='')=>`<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="middle" ${extra}>${t}</text>`;
+   const rect=(x,y,w,h,f,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${extra}/>`;
+   const circ=(x,y,r,f,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${extra}/>`;
+   const poly=(p,c,ex='')=>`<polygon points="${p}" fill="${c}" ${ex}/>`;
+   const brand=`<path d="M-15 0V-15a6 6 0 0 1 12 0v3h6a11 11 0 0 1 0 22h-18v-6H3a5 5 0 1 0 0-10h-6v6z" fill="#ed454b"/>`;
+   let defs=`<defs><linearGradient id="${id('sky')}" x2="0" y2="1"><stop stop-color="#9acdf3"/><stop offset="1" stop-color="#eef7ff"/></linearGradient><linearGradient id="${id('snow')}" x2="0" y2="1"><stop stop-color="#d4e6f2"/><stop offset="1" stop-color="#f8fcff"/></linearGradient><linearGradient id="${id('run')}" x2="0.4" y2="1"><stop stop-color="#fdfefe"/><stop offset="1" stop-color="#e6f1fc"/></linearGradient><clipPath id="${id('clip')}"><rect y="0" width="900" height="500"/></clipPath><g id="${id('brand')}">${brand}</g><g id="${id('fir')}">${path('M-2 0V-35H2V0Z','#735e4c')}${poly('-14,-5 0,-47 14,-5 0,0','#4a7976')}${poly('-14,-5 0,-47 0,0','#326563')}${poly('-12,-11 0,-35 12,-11 5,-12 0,-8 -5,-12','#edf7fc')}${poly('-10,-22 0,-47 10,-22 4,-24 0,-20 -4,-24','#fff')}</g><g id="${id('chair')}">${line('M0 0V18Q0 22 -6 22H-15V34M15 22V34','#526775',2.2)}${rect(-16,31,32,5,'#e34a46','rx="2"')}${rect(-16,23,32,8,'#df5652','rx="2"')}${[-10,0,10].map((x,i)=>circ(x,21,3.1,['#eac34d','#4c8fc2','#d85b68'][i])+rect(x-3,24,6,8,['#d8a029','#407aa7','#b94452'][i],'rx="2"')+line(`M${x-2} 31l-1 7M${x+2} 31l2 7`,'#42516a',1.4)).join('')}${line('M-17 29H17','#b2c3d0',1.4)}</g></defs>`;
+   let s=(prefix==='kaz-buk-live'||extended)?'':rect(0,0,900,500,url('sky'));
+   // Distant low Carpathian ridges with rounded forested slopes, snow on crests.
+   if(!extended){
+   s+=path('M0 135 Q55 89 114 102 Q174 37 242 74 Q304 49 367 103 Q441 50 504 76 Q578 34 646 70 Q715 42 780 77 Q840 43 900 91 V500H0Z','#b3cddd');
+   s+=path('M0 172 Q63 111 141 139 Q207 81 286 119 Q349 94 421 144 Q492 89 570 121 Q643 75 714 112 Q797 73 900 127 V500H0Z','#95b3c6');
+   }
+   s+=path('M0 189 Q84 148 161 163 Q224 130 294 177 Q375 146 445 186 Q511 138 578 165 Q650 120 716 154 Q800 97 900 142 V500H0Z',extended?'#dbe9ef':'#c4dbe6');
+   s+=path('M0 215 Q110 178 230 202 Q340 172 445 212 Q550 185 650 205 Q775 163 900 182 V500H0Z',url('snow'));
+   // A continuous snowy woodland, visible behind the hotel district.
+   for(let row=0;row<4;row++)for(let i=0;i<44;i++){
+     const x=i*21-8+rnd(i+row*33)*12, y=155+row*20+13*Math.sin(x/100)+rnd(i+row*77)*14;
+     if(x>540)continue;
+     s+=`<g opacity="${.57+row*.10}">${use('fir',x,y,.28+row*.13+rnd(i+row*10)*.18)}</g>`;
+   }
+   // Ski mountain: entirely east of the resort. Two distinct runs and a separate lift corridor.
+   s+=path('M515 309 Q561 244 613 202 Q668 156 751 115 Q800 91 850 85 Q878 83 900 96 V270 L750 303 L600 350Z','#c7dce9');
+   s+=path('M552 303 Q575 249 626 213 Q690 165 784 124 L814 143 Q721 187 675 234 Q637 269 620 315Z','#f7fbff');
+   s+=path('M733 275 Q755 220 799 185 Q843 153 884 125 L900 151 Q854 179 838 210 Q809 249 794 264Z','#f8fcff');
+   s+=path('M552 303L620 315 640 331 568 348 526 327Z','#f4f9fc');
+   s+=path('M733 275L794 264 822 278 751 298 706 289Z','#f4f9fc');
+   s+=line('M588 299 Q620 245 660 215T800 137','#d2e3ed',2)+line('M761 270 Q793 207 846 171L894 139','#d3e5ef',1.7);
+   // Dense, distinct tree belt separating hotel grounds and ski zone, and separating pistes.
+   for(let i=0;i<15;i++){let x=519+(i%3)*16+rnd(i+90)*9,y=178+Math.floor(i/3)*29+rnd(i+60)*12;s+=use('fir',x,y,.42+rnd(i)*.3);}
+   for(let i=0;i<10;i++){let x=675+i*13,y=259-i*12+rnd(i+50)*12;s+=use('fir',x,y,.42+rnd(i+30)*.22);}
+   for(let i=0;i<8;i++){let x=884+rnd(i+800)*15,y=105+i*20;s+=use('fir',x,y,.37+rnd(i+830)*.24);}
+   const fence=(pts)=>{let z='';for(let i=0;i<pts.length-1;i++){let [x,y]=pts[i],[a,b]=pts[i+1];z+=poly(`${x},${y} ${a},${b} ${a},${b-9} ${x},${y-9}`,'#ec8880','opacity=".27"')+line(`M${x} ${y-9}L${a} ${b-9}M${x} ${y-4}L${a} ${b-4}`,'#df746b',.9);for(let j=0;j<4;j++){let t=j/4;z+=line(`M${x+(a-x)*t} ${y+(b-y)*t-10}v10`,'#c86c67',.7);}}return z;};
+
+   s+=fence([[555,303],[581,258],[625,215],[688,170],[741,141],[784,124]]);
+   s+=fence([[794,264],[821,218],[850,188],[880,163],[900,151]]);
+   const tower=(x,y,h)=>poly(`${x-5},${y} ${x+5},${y-1} ${x+2},${y-h} ${x-2},${y-h}`,'#718998')+line(`M${x-12} ${y-h}h24`,'#536c7d',3)+line(`M${x-9} ${y-h+4}h18`,'#718998',2)+circ(x-9,y-h,2.7,'#405d70')+circ(x+9,y-h,2.7,'#405d70');
+
+   // Lift towers stand in the corridor between the two runs, not above buildings.
+   const lift=[[660,293,30],[717,248,29],[770,185,27],[832,122,23]];
+   const cables=lift.map(([x,y,h])=>[x,y-h]);
+   const cable=cables.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ');
+   lift.forEach(([x,y,h])=>s+=tower(x,y,h));
+   s+=line(cable,'#536875',1.7)+`<g transform="translate(7 5)">${line(cable,'#78909d',1.1)}</g>`;
+   for(let j=0;j<cables.length-1;j++){
+     const [x,y]=cables[j],[u,v]=cables[j+1];
+     for(const t of [.30,.73]){const a=x+(u-x)*t,b=y+(v-y)*t;s+=use('chair',a,b,.58);}
+   }
+   const skier=(col)=>`<ellipse cx="0" cy="2" rx="8" ry="2" fill="#9ab8ca" opacity=".42"/>${line('M-9 2L6 -1M-7 5L8 2','#465e75',1.5)}${line('M0 -8L-3 -3L-4 1M1 -8L4 -5L5 -1','#354960',3)}${path('M-3 -17Q-6 -12 -2 -7L4 -8L5 -13L2 -18Z',col)}${line('M-2 -15L-8 -10M3 -14L8 -11','#4c5969',2)}${line('M-8 -10L-12 2M8 -11L11 1','#607888',.9)}${circ(0,-20,3.5,'#36495a')}${path('M-3 -20H3L2 -18H-2Z','#96d4ee')}`;
+
+   [[773,156,'#ed5c58'],[706,189,'#e8ac35'],[651,231,'#468cc4'],[602,279,'#ae74b3'],[858,179,'#4d9b83'],[794,240,'#df7d40']].forEach(([x,y,c])=>s+=`<g transform="translate(${x} ${y}) scale(.86)">${skier(c)}</g>`);
+   const gun=(x,y,k=1,dir=1)=>`<g class="snow-gun" transform="translate(${x} ${y}) scale(${k*dir} ${k})">
+   <ellipse rx="24" ry="9" fill="#c6d8e3" stroke="#b4cad7" stroke-width=".7"/><ellipse rx="20" ry="6" fill="#eaf3f8"/>
+   <ellipse cx="0" cy="3" rx="17" ry="5" fill="#8aa9bd" opacity=".36"/>
+   ${line('M-12 -1L10 3M0 -4L-14 4M0 -4L15 0','#637986',3)}${circ(-12,2,4.2,'#334957')}${circ(12,3,4.2,'#334957')}${circ(-12,2,1.8,'#a4b6bf')}${circ(12,3,1.8,'#a4b6bf')}
+   ${rect(-4,-17,8,16,'#d99b24','rx="2"')}${poly('-7,-1 7,-1 11,3 -10,3','#e5ac32')}${rect(-10,-15,5,7,'#f7c744','rx="1"')}
+   <g transform="translate(0 -19) rotate(-22)"><rect x="-14" y="-9" width="27" height="18" rx="5" fill="#edb32d" stroke="#a97d29" stroke-width=".8"/><ellipse cx="-13" cy="0" rx="4" ry="8" fill="#c99322"/><path d="M-10 -7H9" stroke="#ffe392" stroke-width="2"/><ellipse cx="13" cy="0" rx="6" ry="9" fill="#f8d254" stroke="#9d7625"/><ellipse cx="14" cy="0" rx="4.5" ry="7" fill="#233f50"/>${Array.from({length:6},(_,i)=>`<path d="M14 0l${(Math.cos(i*Math.PI/3)*3.8).toFixed(2)} ${(Math.sin(i*Math.PI/3)*6).toFixed(2)}" stroke="#a6beca" stroke-width="1.3"/>`).join('')}<ellipse cx="14" cy="0" rx="1.4" ry="2" fill="#cbdde5"/></g>
+   ${circ(1,-18,2.4,'#536e7e')}${line('M-6 -9Q-17 -5 -12 1','#496576',1.3)}
+   ${Array.from({length:13},(_,i)=>{let a=18+rnd(i)*29,b=-26-(a-18)*.35+(rnd(i+5)-.5)*12;return circ(a,b,1+rnd(i+8)*2,'#fff',`opacity="${.35+rnd(i)*.45}"`)}).join('')}
+   </g>`;
+
+   // Yellow fan guns on the outer snowbanks, aimed inward.
+   s+=gun(548,275,.82,1)+gun(640,188,.74,1)+gun(878,225,.77,-1)+gun(689,130,.66,1);
+   // Separate base and summit terminals; lift terminates at its stations.
+   const station=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${poly('0,0 54,-27 54,-48 0,-21','#7395a8')}${poly('0,0 -32,-16 -32,-37 0,-21','#526e84')}${poly('-35,-39 0,-21 57,-49 22,-67','#eff7fd')}${line('M0 -21L57 -49','#fff',2)}${poly('5,-6 47,-27 47,-41 5,-20','#b1d9e7')}${line('M19 -13V-27M34 -21V-35','#648ba1',1)}${use('brand',18,-40,.36)}</g>`;
+   s+=station(663,301,1.05)+station(835,129,.82);
+   // A pedestrian square with a continuous paved surface. Buildings stand on perimeter pads.
+   const plaza='24,352 325,254 514,318 210,428 25,413';
+   s+=`<defs><clipPath id="${id('plaza')}"><polygon points="${plaza}"/></clipPath></defs>`;
+   s+=poly(plaza,'#ced4d4','stroke="#b5c4cc" stroke-width="2"');
+   s+=`<g clip-path="${url('plaza')}">`;
+   for(let i=-16;i<24;i++)for(let j=-16;j<24;j++){const x=270+(i-j)*12,y=345+(i+j)*6;if(x<0||x>530||y<240||y>445)continue;let c=['#d9d9d4','#cdd2d3','#e0dfd9','#d4d4cf'][Math.floor(rnd(i*77+j+1000)*4)];s+=poly(`${x},${y-6} ${x+12},${y} ${x},${y+6} ${x-12},${y}`,c,'stroke="#b6bfc3" stroke-width=".65"');}
+   s+='</g>'+line('M24 352L325 254 514 318 210 428 25 413Z','#f4f8fb',3);
+   const pad=(x,y,w,d)=>poly(`${x},${y+5} ${x+w+9},${y-w/2+1} ${x+w-d},${y-(w+d)/2-6} ${x-d-9},${y-d/2+1}`,'#f5f9fb','stroke="#b9ccd7" stroke-width="1.5"');
+   // reusable architectural drawing primitives in local coordinates; projected facades.
+   const face=(x,y,side,inner)=>`<g transform="translate(${x} ${y}) matrix(${side} ${-0.5} 0 1 0 0)">${inner}</g>`;
+   const win=(x,y,w,h,glass='#e2bf78')=>rect(x,y,w,h,'#4d5254','rx=".7"')+rect(x+1,y+1,w-2,h-2,glass)+line(`M${x+w/2} ${y+1}v${h-2}M${x+1} ${y+h/2}h${w-2}`,'#837567',.7);
+   const balcony=(x,y,w)=>rect(x,y,w,2.4,'#e6e4dc')+line(`M${x} ${y-6}H${x+w}M${x} ${y-6}v6M${x+w} ${y-6}v6`,'#634b3f',1.2)+Array.from({length:Math.floor(w/5)},(_,i)=>line(`M${x+4+i*5} ${y-6}v6`,'#634b3f',.7)).join('');
+   function lodge(x,y,w,d,h,kind,label){
+    let q=pad(x,y,w,d)+`<g transform="translate(${x} ${y})">`;
+    const wood=kind==='hotel'?'#a88263':'#976c49', shade=kind==='hotel'?'#82674f':'#745039';
+    q+=poly(`0,0 ${w},${-w/2} ${w},${-w/2-h} 0,${-h}`,wood)+poly(`0,0 ${-d},${-d/2} ${-d},${-d/2-h} 0,${-h}`,shade);
+    const stone=kind==='hotel'?13:9;
+    q+=face(0,0,1,rect(0,-stone,w,stone,'#949797')+Array.from({length:Math.ceil(w/9)},(_,i)=>line(`M${i*9} -${stone}v${stone}`,'#727d82',.6)).join('')+line(`M0 -${stone/2}H${w}`,'#727d82',.65));
+    q+=face(0,0,-1,rect(0,-stone,d,stone,'#79878a')+line(`M0 -${stone/2}H${d}`,'#63747b',.8));
+    let inner='';
+    for(let yy=-stone-4;yy>-h;yy-=5)inner+=line(`M0 ${yy}H${w}`,'#6f523e',.6,'opacity=".43"');
+    if(kind==='hotel'){
+      for(let f=0;f<2;f++){const yy=-34-f*20;for(let j=6;j<w-13;j+=19){inner+=win(j,yy,11,13,f?'#dfd2b1':'#f5d799');inner+=balcony(j-2,yy+15,15);}}
+      for(let j=6;j<w-13;j+=20)inner+=win(j,-12,12,11);
+      inner+=rect(w*.42,-23,w*.16,23,'#584c42')+rect(w*.42+2,-21,w*.16-4,21,'#acc8d1')+line(`M${w*.5} -21V0`,'#5b635f',1.4);
+    }else{
+      for(let j=7;j<w-13;j+=19)inner+=win(j,-24,14,16,'#f4cd83');
+      inner+=rect(w*.43,-20,14,20,'#684b34')+rect(w*.43+2,-18,10,12,'#d9c496');
+    }
+    q+=face(0,0,1,inner);
+    let side='';for(let yy=-stone-4;yy>-h;yy-=5)side+=line(`M0 ${yy}H${d}`,'#513d32',.6,'opacity=".45"');
+    for(let j=7;j<d-8;j+=15){side+=win(j,-24,10,13,'#c3b58f');if(kind==='hotel')side+=win(j,-45,10,12,'#d5c7a1');}
+    q+=face(0,0,-1,side);
+    const rh=kind==='hotel'?27:23, a=-d/2,b=-d/4-h-rh;
+    q+=poly(`0,${-h} ${-d},${-d/2-h} ${a},${b}`,'#6b4c38');
+    q+=poly(`-4,${-h+2} ${w+5},${-w/2-h} ${w+a+3},${b-w/2-2} ${a},${b-3}`,'#f4f9fc');
+    q+=poly(`${-d-4},${-d/2-h} ${w-d},${-(w+d)/2-h} ${w+a+3},${b-w/2-2} ${a},${b-3}`,'#c3d8e6');
+    q+=line(`M${a} ${b-3}L${w+a+3} ${b-w/2-2}`,'#fff',2.3)+line(`M-4 ${-h+2}L${w+5} ${-w/2-h}`,'#796453',2);
+    // Roof dormers and chimney add a recognizable chalet silhouette.
+    if(kind==='hotel'){for(let j of [w*.26,w*.68]){const dx=j-d*.25,dy=-h-12-j/2;q+=poly(`${dx-9},${dy+6} ${dx+9},${dy-3} ${dx+9},${dy-13} ${dx-9},${dy-4}`,'#8b674b')+poly(`${dx-12},${dy-4} ${dx-1},${dy-19} ${dx+12},${dy-10} ${dx+9},${dy-7}`,'#f9fcff')+rect(dx-3,dy-6,5,6,'#eac684');}}
+    const cx=w*.67-d*.5,cy=b-w*.335;q+=poly(`${cx},${cy} ${cx+9},${cy-4.5} ${cx+9},${cy-21} ${cx},${cy-16.5}`,'#8a8d8f')+poly(`${cx},${cy} ${cx-7},${cy-3.5} ${cx-7},${cy-20} ${cx},${cy-16.5}`,'#68767c')+poly(`${cx-9},${cy-20} ${cx},${cy-15.5} ${cx+11},${cy-21} ${cx+2},${cy-25.5}`,'#f3f8fc');
+    const fs=kind==='hotel'?12.5:12;const ww=Math.min(w-14,label.length*fs*.68+16);q+=face(w*.5,-w*.25-h+12,1,rect(-ww/2,-7.5,ww,16,'#49392d','rx="1" stroke="#c6b18f" stroke-width=".5"')+txt(0,4.5,label,fs,'#fff8e5','letter-spacing=".15"'));
+    for(let j=5;j<w;j+=6)q+=circ(j,-h-j/2+3,1.15,'#ffe09a');
+    // Entrance canopy with steps and snow.
+    const ex=w*.5,ey=-ex/2, ch=kind==='hotel'?17:13;
+    q+=poly(`${ex-12},${ey-ch+6} ${ex+12},${ey-ch-6} ${ex+22},${ey-ch-1} ${ex-2},${ey-ch+11}`,'#7a6758')+poly(`${ex-12},${ey-ch+4} ${ex+12},${ey-ch-8} ${ex+22},${ey-ch-3} ${ex-2},${ey-ch+9}`,'#f2f8fc')+line(`M${ex-2} ${ey-ch+11}v${ch-6}M${ex+22} ${ey-ch-1}v${ch-6}`,'#624a3a',1.7)+poly(`${ex-10},${ey+2} ${ex+10},${ey-8} ${ex+20},${ey-3} ${ex},${ey+7}`,'#a6b2b9');
+    return q+'</g>';
+   }
+   function modern(x,y,w,d,h){let q=pad(x,y,w,d)+`<g transform="translate(${x} ${y})">`;
+   q+=poly(`0,0 ${w},${-w/2} ${w},${-w/2-h} 0,${-h}`,'#687e8a')+poly(`0,0 ${-d},${-d/2} ${-d},${-d/2-h} 0,${-h}`,'#526875');
+   q+=poly(`0,${-h} ${w},${-w/2-h} ${w-d},${-(w+d)/2-h} ${-d},${-d/2-h}`,'#f2f8fc');
+   let f='';for(let y0=-13;y0>-h+5;y0-=14){f+=rect(3,y0,w-6,10,'#4a6271');for(let x0=5;x0<w-5;x0+=11)f+=rect(x0,y0+1,8,8,(x0+y0)%3?'#a5cadc':'#f1d5a1');f+=rect(0,y0+10,w,2.2,'#d1d9db');}
+   q+=face(0,0,1,f);let l='';for(let yy=-13;yy>-h+5;yy-=14){for(let j=5;j<d-5;j+=12)l+=rect(j,yy,9,10,'#90b2c4');l+=rect(0,yy+10,d,2,'#b1c2ca');}q+=face(0,0,-1,l);
+
+   // Hipped alpine roof, distinct from the timber lodges: dark eaves, two snowy faces, dormers.
+   const roofP=(u,v,z)=>[u-v,-(u+v)/2-h-z];
+   const rp=(u,v,z)=>roofP(u,v,z).join(',');
+   const roofPoly=(pts,c,extra='')=>poly(pts.map(a=>rp(...a)).join(' '),c,extra);
+   const ridgeL=[12,d/2,30],ridgeR=[w-12,d/2,30];
+   const A=[-4,-4,0],B=[w+4,-4,0],C=[w+4,d+4,0],D=[-4,d+4,0];
+   q+=roofPoly([[-4,-4,-2],[w+4,-4,-2],B,A],'#425764');
+   q+=roofPoly([[-4,-4,-2],[-4,d+4,-2],D,A],'#374e5e');
+   q+=roofPoly([D,C,ridgeR,ridgeL],'#c4dbe9');
+   q+=roofPoly([A,D,ridgeL],'#a9c4d8','stroke="#849eaf" stroke-width=".7"');
+   q+=roofPoly([B,C,ridgeR],'#a3c1d3');
+   q+=roofPoly([A,B,ridgeR,ridgeL],'#e9f3f9','stroke="#bdd3e1" stroke-width=".7"');
+   // Fine standing seams beneath the snow and snow-capped ridge.
+   for(let j=15;j<w-8;j+=16){let t=(j+4)/(w+8);let ur=12+(w-24)*t;q+=line(`M${rp(j,-4,0)}L${rp(ur,d/2,30)}`,'#c8dce8',.75);}
+   q+=line(`M${rp(...ridgeL)}L${rp(...ridgeR)}`,'#fafdff',2.7)+line(`M${rp(...A)}L${rp(...B)}`,'#fbfdff',2.1);
+   // Three front-facing projecting dormers with individual pitched snow roofs.
+   for(const u of [w*.23,w*.50,w*.77]){
+     const [dx,dy]=roofP(u,7,8); // local facade, on the lower front slope
+     q+=`<g transform="translate(${dx} ${dy})">`;
+     q+=poly('-7,3 8,-4.5 8,-16 -7,-8.5','#526b7c','stroke="#435e6f" stroke-width=".5"');
+     q+=poly('-7,3 -15,-1 -15,-12 -7,-8.5','#668494');
+     q+=face(-7,3,1,rect(3,-9,9,7,'#e3c98c','stroke="#395566" stroke-width=".8"')+line('M7.5 -9v7','#536674',.7));
+     q+=poly('-10,-8 10,-18 3,-25 -17,-15','#f5fbff','stroke="#b0c8d9" stroke-width=".6"');
+     q+=poly('-17,-15 -10,-8 -13,-6 -20,-13','#a9c1d1');
+     q+='</g>';
+   }
+   // Rear chimney stack, separate from the dormers.
+   const [cx,cy]=roofP(w*.83,d*.69,16);
+   q+=poly(`${cx},${cy} ${cx+8},${cy-4} ${cx+8},${cy-18} ${cx},${cy-14}`,'#778690')+poly(`${cx},${cy} ${cx-6},${cy-3} ${cx-6},${cy-17} ${cx},${cy-14}`,'#516b7b')+poly(`${cx-8},${cy-17} ${cx},${cy-13} ${cx+10},${cy-18} ${cx+2},${cy-22}`,'#edf7fc');
+   // Dedicated sign fascia, below the roof overhang; paint last so the snow cannot cover letters.
+   q+=face(w*.5,-w*.25-h+13,1,rect(-w*.40,-7.5,w*.80,16,'#344d5b','stroke="#8da3b2" stroke-width=".5"')+txt(0,4.3,'MOUNTAIN RESIDENCE',11.5,'#f2f7fa','letter-spacing=".1"'));
+   return q+'</g>'; }
+   const yeti=(x,y)=>`<g transform="translate(${x} ${y})">${poly('0,0 126,-63 80,-86 -46,-23','#a78c74','stroke="#816b5a"')}${poly('0,0 126,-63 126,-57 0,6','#786858')}${poly('0,0 -46,-23 -46,-17 0,6','#8c7663')}${line('M-46 -23L0 0 126 -63','#e7e7df',1.4)}${Array.from({length:10},(_,i)=>line(`M${i*12} ${-i*6}l-46 -23`,'#796759',.65)).join('')}${poly('10,-20 126,-78 126,-116 10,-58','#405561')}${poly('10,-20 -13,-31.5 -13,-69.5 10,-58','#344550')}${poly('-16,-71 10,-56 129,-115 103,-130','#e8f2f8')}${face(10,-20,1,Array.from({length:7},(_,i)=>rect(5+i*16,-15,12,12,'#b4d3df','stroke="#283e4a" stroke-width="1"')).join('')+rect(9,-34,98,15.5,'#344b59','stroke="#9fb4c0" stroke-width=".5"')+txt(58,-22.5,'YETI TERRACE',11.5,'#f5f8fb'))}${Array.from({length:3},(_,i)=>{let a=-24+i*18,b=-8-i*9;return `<ellipse cx="${a}" cy="${b-6}" rx="7" ry="3.5" fill="#ddd7c3"/>`+line(`M${a} ${b-3}v5`,'#63564c',1.7)+rect(a-10,b-3,5,5,'#587484')+rect(a+7,b-9,5,5,'#587484')}).join('')}${line('M-46 -23v-10M-46 -33L0 -10 126 -73M0 0v-10M126 -63v-10','#4f666f',1.5)}${Array.from({length:12},(_,i)=>line(`M${i*10} ${-i*5}v-9`,'#5e747c',1)).join('')}</g>`;
+   const tree=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="3" rx="29" ry="13" fill="#929ea2"/><ellipse cy="-1" rx="28" ry="11" fill="#e9eef0"/><ellipse cy="-1" rx="22" ry="8" fill="#b3c5c6"/>${use('fir',0,-3,1.35)}${[[-10,-15],[12,-18],[0,-26],[-7,-36],[7,-43],[0,-53],[-13,-28],[8,-32]].map(([a,b],i)=>circ(a,b,2.1,['#e35d59','#ffd16d','#e79f42'][i%3])).join('')}${poly('0,-73 2,-68 8,-67 3,-63 4,-57 0,-61 -4,-57 -3,-63 -8,-67 -2,-68','#f3c351')}${rect(-15,0,10,8,'#dc6261')}${rect(-11,0,2,8,'#f9e4ac')}${rect(8,1,10,8,'#e0b450')}${rect(12,1,2,8,'#fff0c9')}</g>`;
+   const bench=(x,y)=>`<g transform="translate(${x} ${y})">${poly('0,0 25,-12.5 18,-16 -7,-3.5','#ad8662')}${line('M0 0v6M25 -12.5v6M-7 -3.5v-8M18 -16v-8','#52636b',1.7)}${poly('-7,-6 18,-18.5 18,-24 -7,-11.5','#916c50')}</g>`;
+   const lamp=(x,y)=>`<g transform="translate(${x} ${y})"><ellipse rx="5" ry="2.3" fill="#a8bac2"/>${line('M0 0V-32','#536974',2)}${poly('-5,-33 0,-38 5,-33 3,-25 -3,-25','#fce4a3','stroke="#596d74" stroke-width=".7"')}${line('M0 -36v10','#a29975',.8)}</g>`;
+   const person=(x,y,col,k=.85)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse rx="6" ry="2" fill="#879ba7" opacity=".35"/>${line('M-2 -6L-3 1M2 -6L4 0','#45596c',2)}${rect(-4,-15,8,9,col,'rx="2"')}${circ(0,-19,3,'#e3b99d')}${path('M-3 -20Q0 -25 3 -20Z','#526b80')}${line('M-4 -13L-6 -7M4 -13L6 -7',col,2)}</g>`;
+
+   // Two distinct hotels behind the square, two restaurant buildings along its sides.
+   // KAZUAR_BUKOVEL_LARGER_BUILDINGS_V6
+   // KAZUAR_BUKOVEL_BALANCED_SIGNS_V7
+   s+=lodge(94,323,172,64,84,'hotel','BUKOVEL HOTEL');
+   s+=modern(327,248,185,52,86);
+   s+=lodge(78,408,140,52,44,'restaurant','FILVAROK');
+   s+=yeti(386,324);
+   s+=bench(193,349)+bench(315,343)+lamp(185,367)+lamp(276,298)+lamp(391,355)+tree(246,367,1.06);
+   [[170,384,'#c85c63'],[187,389,'#3f86b5'],[292,326,'#d3a33d'],[305,331,'#668aa7'],[350,315,'#b95d78'],[362,319,'#4b9984'],[220,406,'#aa7e47'],[234,400,'#4e83ac'],[385,366,'#ce7650'],[402,360,'#376c98']].forEach(([x,y,c])=>s+=person(x,y,c,.88));
+   s+=`<g transform="translate(278 393) scale(1.06)">${poly('-7,1 95,-50 107,-44 5,7','#a4b6bf','opacity=".5"')}${line('M8 0V-47M84 -38V-85','#526d7b',5)}${line('M8 0V-47M84 -38V-85','#a1b7c1',1.4)}${poly('0,-25 100,-75 100,-116 0,-66','#2e4859')}${poly('0,-66 100,-116 107,-112 7,-62','#95aebd')}${poly('100,-75 107,-71 107,-112 100,-116','#466471')}${face(0,-25,1,rect(2,-39,96,37,'#f4f9fb','stroke="#d1e0e7" stroke-width="1"')+`<g transform="translate(18 -22) scale(.56)">${brand}</g>`+txt(61,-21,'BUKOVEL',15,'#c83842')+txt(61,-10,'СЕРЦЕ КАРПАТ',8,'#344b59'))}</g>`;
+
+   // Snowy foreground along the exact 1:4 plot edge.
+   s+=poly('0,482 900,257 900,500 0,500','#eaf2f7');
+   s+=line('M0 477L900 252','#c8dbe7',2);
+   [[17,456,.78],[140,431,.65],[465,351,.70],[505,342,.62],[695,303,.61],[870,258,.65]].forEach(([x,y,k])=>s+=use('fir',x,y,k));
+   return defs+`<g clip-path="${url('clip')}">${s}</g>`;
+  }
+
+  // Draw the distant resort in the spare vertical space, not by stretching the foreground.
+  function bukovelUpperValley(w, h, sceneY, sceneScale) {
+    const k=w/900, H=(sceneY+105*sceneScale)/k;
+    if(H<35) return '';
+    const rnd=i=>{const v=Math.sin(i*91.713+31.25)*43758.5453;return v-Math.floor(v)};
+    const p=(d,c,ex='')=>`<path d="${d}" fill="${c}" ${ex}/>`;
+    const l=(d,c,sw=1,ex='')=>p(d,'none',`stroke="${c}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" ${ex}`);
+    const poly=(points,c,ex='')=>`<polygon points="${points}" fill="${c}" ${ex}/>`;
+    const rect=(x,y,a,b,c,ex='')=>`<rect x="${x}" y="${y}" width="${a}" height="${b}" fill="${c}" ${ex}/>`;
+    const pt=(x,y)=>`${x.toFixed(1)},${y.toFixed(1)}`;
+    // Four wooded ridgelines, with valleys rather than vertically stretched peaks.
+    const nodes=[0,105,210,325,435,550,660,785,900];
+    const levels=[
+      [.34,.20,.26,.13,.27,.19,.09,.23,.16],
+      [.43,.33,.29,.40,.35,.23,.32,.28,.39],
+      [.64,.49,.55,.47,.61,.48,.41,.52,.45],
+      [.79,.70,.76,.63,.73,.79,.63,.68,.62]
+    ];
+    const ridge=(row,x)=>{
+      const i=Math.max(0,Math.min(nodes.length-2,nodes.findIndex((n,j)=>j>0&&Math.min(900,x)<=n)-1));
+      const t=Math.max(0,Math.min(1,(x-nodes[i])/(nodes[i+1]-nodes[i])));
+      return H*(levels[row][i]+(levels[row][i+1]-levels[row][i])*(t*t*(3-2*t)));
+    };
+    const shape=(row,down=0)=>{let d=`M0 ${ridge(row,0)+down}`;for(let i=0;i<nodes.length-1;i++){let a=nodes[i],b=nodes[i+1];d+=` C${a+(b-a)*.33} ${ridge(row,a)+down} ${a+(b-a)*.67} ${ridge(row,b)+down} ${b} ${ridge(row,b)+down}`;}return d+` V${H+160}H0Z`;};
+    let s='';
+    s+=p(shape(0),'#c2d7e5');
+    s+=p(shape(1),'#a2bfce');
+    // Small, pale snowfields on the distant ridge, no hard triangular peaks.
+    for(let i=0;i<9;i++){const a=18+i*102,b=a+45+rnd(i)*30, ya=ridge(1,a),yb=ridge(1,b);s+=p(`M${pt(a,ya+2)} Q${pt((a+b)/2,Math.min(ya,yb)-2)} ${pt(b,yb+2)} Q${pt(b-18,yb+15)} ${pt(a+20,ya+13)}Z`,'#d5e4ec','opacity=".8"');}
+    s+=p(shape(2),'#b1cbd7');
+    s+=p(shape(3),'#dbe9ee');
+    const tree=(x,y,sz,c,shade,snow)=>{
+      const a=sz*.29;
+      return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${p(`M-1 0V${-sz*.65}H1V0Z`,'#91a3a7')}${poly(`${-a},-2 0,${-sz} ${a},-2 0,0`,c)}${poly(`${-a},-2 0,${-sz} 0,0`,shade)}${poly(`${-a*.68},${-sz*.35} 0,${-sz} ${a*.68},${-sz*.35} ${a*.12},${-sz*.41} 0,${-sz*.34} ${-a*.25},${-sz*.42}`,snow)}${poly(`${-a*.94},${-sz*.15} ${-a*.5},${-sz*.48} 0,${-sz*.4} ${a*.5},${-sz*.48} ${a*.94},${-sz*.15} 0,${-sz*.21}`,snow,'opacity=".74"')}</g>`;
+    };
+    // Evergreen bands follow the contours. Clearings remain open for paths and the village.
+    if(H>85){
+      for(let row=0;row<2;row++)for(let i=0;i<66;i++){
+        const x=i*14+rnd(i+row*101)*7,y=ridge(2,x)+12+row*12+rnd(i+row*57)*10;
+        if(y>ridge(3,x)-5)continue;
+        s+=tree(x,y,13+rnd(i+3)*9,'#8aaab4','#799aa8','#e0ebf1');
+      }
+    }
+    if(H>155){
+      // A separate, distant snowy run in the background, nowhere near the foreground hotels.
+      const A=ridge(1,866)+7, B=H+65, mid=(A+B)*.5;
+      // Open-ended piste follows the hillside down behind the foreground ridge.
+      s+=p(`M858 ${A} Q807 ${A+22} 778 ${mid-8} Q728 ${mid+38} 640 ${B} L700 ${B} Q768 ${mid+39} 811 ${mid} Q854 ${A+18} 878 ${A+2}Z`,'#eef6fa');
+      s+=l(`M870 ${A+6} Q830 ${A+23} 798 ${mid-2} T671 ${B}`,'#d2e3ec',1.6);
+    }
+    // Nearer forest, with no uniform straight row; avoid the open run and village clearing.
+    for(let row=0;row<(H>155?3:1);row++)for(let i=0;i<54;i++){
+      const x=i*17-7+rnd(i+row*89)*12,y=ridge(3,x)+12+row*14+rnd(i+row*47)*11;
+      if(H>155&&((x>70&&x<485)||(x>625&&x<848)))continue;
+      s+=tree(x,y,15+row*3+rnd(i+row*19)*12,'#7ca1aa','#6c929e','#edf5f9');
+    }
+    if(H>205){
+      // A small upper chalet neighbourhood, with snowy terrace and pedestrian path.
+      const y0=H*.76;
+      s+=p(`M20 ${y0+22} Q105 ${y0-16} 207 ${y0-16} Q335 ${y0-24} 495 ${y0+2} L495 ${y0+47} Q325 ${y0+25} 165 ${y0+38} L20 ${y0+48}Z`,'#eaf1f4');
+      s+=l(`M30 ${y0+33} Q150 ${y0+9} 260 ${y0+17} T483 ${y0+22}`,'#bdccd2',9)+l(`M30 ${y0+33} Q150 ${y0+9} 260 ${y0+17} T483 ${y0+22}`,'#d6dfe2',6);
+      function cabin(x,y,a,b,height,roof,wall){
+        const u=a/2, v=b/2, r=height*.50;
+        let q=poly(`0,0 ${a},${-u} ${a},${-u-height} 0,${-height}`,wall)+poly(`0,0 ${-b},${-v} ${-b},${-v-height} 0,${-height}`,'#89989b');
+        q+=poly(`0,${-height} ${-b},${-v-height} ${-v},${-v/2-height-r}`,wall);
+        q+=poly(`-3,${-height} ${a+3},${-u-height} ${a-v},${-u-v/2-height-r} ${-v},${-v/2-height-r}`,roof);
+        q+=poly(`${-b-2},${-v-height} ${a-b},${-u-v-height} ${a-v},${-u-v/2-height-r} ${-v},${-v/2-height-r}`,'#bdcfd9');
+        q+=l(`M${-v} ${-v/2-height-r}L${a-v} ${-u-v/2-height-r}`,'#f9fcfd',1.5);
+        for(let j=6;j<a-7;j+=12){q+=poly(`${j},${-j/2-7} ${j+6},${-j/2-10} ${j+6},${-j/2-19} ${j},${-j/2-16}`,'#e8d7af');if(height>35)q+=poly(`${j},${-j/2-24} ${j+6},${-j/2-27} ${j+6},${-j/2-36} ${j},${-j/2-33}`,'#dae6e9');}
+        q+=poly(`${a*.45},${-a*.225} ${a*.45+8},${-a*.225-4} ${a*.45+8},${-a*.225-17} ${a*.45},${-a*.225-13}`,'#788e98');
+        return `<g transform="translate(${x} ${y})">${q}</g>`;
+      }
+      // Back row first, followed by distinct nearer lodges; gaps preserve silhouettes.
+      s+=cabin(137,y0-12,51,24,28,'#f2f7fa','#a69a87');
+      s+=cabin(288,y0-25,72,28,39,'#f3f8fb','#a4b0b2');
+      s+=cabin(400,y0-8,54,25,27,'#f4f8fb','#9e9284');
+      s+=cabin(61,y0+15,64,29,35,'#f2f7fa','#aa9d8a');
+      s+=cabin(214,y0+7,69,29,33,'#f4f9fc','#a89b89');
+      s+=cabin(342,y0+18,60,25,29,'#f1f7fa','#a0aaac');
+      [[24,35],[120,12],[177,27],[260,23],[310,40],[462,22],[502,30]].forEach(([x,dy],i)=>s+=tree(x,y0+dy,22+rnd(i)*11,'#799ea5','#658b97','#f4f8fb'));
+    }
+    // Clip-free background extends underneath the foreground; it cannot cover the hotels or plot.
+    return `<g transform="scale(${k})">${s}</g>`;
+  }
+
+  // KAZUAR_BUKOVEL_VIEW_V5 — adaptive upper valley, static foreground.
+  function bukovelViewSvg(w, h, horizon, pivotX, edgeY0, prefix = 'kaz-buk-live') {
+    const slope = pivotX == null ? 0 : TOP_SLOPE;
+    const center = (edgeY0 ?? horizon) - (w / 2 - (pivotX ?? w / 2)) * slope;
+    const edge = x => center - (x - w / 2) * slope;
+    const scale = Math.max(.01, Math.min(w / 900, (center - 3) / 370));
+    const x = (w - 900 * scale) / 2;
+    const y = center - 3 - 369.5 * scale;
+    const wing = `<defs><linearGradient id="${prefix}-wing-sky" x2="0" y2="1"><stop stop-color="#9acdf3"/><stop offset="1" stop-color="#eef7ff"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${prefix}-wing-sky)"/>`;
+    const ridge = (l,r,c) => `<path d="M0 ${y+(l-10)*scale} Q${x*.55} ${y+(l-8)*scale} ${x} ${y+l*scale} L${w-x} ${y+r*scale} Q${w-x*.45} ${y+(r+6)*scale} ${w} ${y+(r+12)*scale} V${h}H0Z" fill="${c}"/>`;
+    let wings=wing+bukovelUpperValley(w,h,y,scale)+(x>5?ridge(189,142,'#dbe9ef')+ridge(215,182,'#e7f1f8'):'');
+    wings+=`<path d="M0 ${edge(0)-3}L${w} ${edge(w)-3}V${h}H0Z" fill="#eaf2f7"/>`;
+    let trees='';
+    if(x>5)for(let j=0;j<22;j++){
+      const tx=(j<11?0:w-x)+(j*37%101)/101*x;
+      const ty=edge(tx)-8-((j*29)%45)*scale;
+      trees+=`<use href="#${prefix}-fir" transform="translate(${tx} ${ty}) scale(${scale*(.5+(j%4)*.15)})"/>`;
+    }
+    return wings+`<g transform="translate(${x} ${y}) scale(${scale})">${bukovelScene(prefix,(y+105*scale)/(w/900)>=35)}</g>`+trees;
+  }
+  function bukovelPreview() {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="72" viewBox="0 0 900 690" preserveAspectRatio="xMidYMid meet"><defs><clipPath id="buk-preview-edge"><polygon points="0,0 900,0 900,438 0,663"/></clipPath></defs><g clip-path="url(#buk-preview-edge)">${bukovelViewSvg(900,690,550,450,550,'kaz-buk-preview')}</g></svg>`;
+    return `url('data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, '%27')}') center/contain no-repeat`;
+  }
+  function availableHomeViews() {
+    return HOME_VIEWS;
+  }
+
   function viewSvg(id, w, h, horizon, pivotX, edgeY0, iso) {
+    if (id === 'bukovel-winter') return bukovelViewSvg(w, h, horizon, pivotX, edgeY0);
     const S = pivotX == null ? 0 : TOP_SLOPE;
     const px = pivotX ?? w / 2, e0 = edgeY0 ?? horizon;
     const E = x => e0 - (x - px) * S;            // край землі ділянки (під кутом)
@@ -585,6 +913,10 @@
   // Дві сторони однієї моделі (колишні «… А» / «… Б»): у меню — одна картка (сторона А, ціна А), над поставленою річчю
   // «↕» міняє сторону, «↔» — дзеркало; разом 4 положення. Поставлена річ зберігає id своєї сторони (uid той самий — не покупка).
   const SIDE_PAIRS = [
+    ['xmas-sleigh-xl-santa-reindeer-c', 'xmas-sleigh-xl-santa-reindeer-d'],
+    ['skier-front', 'skier-back'],
+    ['ice-skater-front', 'ice-skater-back'],
+    ['woman-skater-front', 'woman-skater-back'],
     ['desk-m-workplace-man-suit-laptop', 'desk-m-workplace-man-gray-laptop'],                    // Адвокат
     ['desk-m-workplace-woman-blue-laptop', 'desk-m-workplace-woman-laptop'],                     // Бухгалтер
     ['office-m-desk-woman-headset', 'office-m-desk-woman-laptop'],                               // Подруга з Дніпра (кол-центр)
@@ -675,7 +1007,14 @@
     if (a?.cost && b?.cost) Object.assign(b, {cur: a.cur, price: a.price, plusPies: a.plusPies, pricePies: a.pricePies, free: a.free, cost: {...a.cost}});
   }
   // видалені в тест-режимі речі не показуються в меню (крім «показати видалені»); сторона Б — тільки в тест-режимі (перевіряти розміри)
-  const itemsFor = zone => CATALOG.filter(c => (c.zone === zone || c.zone === 'both') && (!c.hidden || (state.testMode && state.showHidden)) && (!SIDE_B.has(c.id) || state.testMode));
+  // KAZUAR_WINTER_REWARDS_V1
+  const giftOnlyIds = new Set(["xmas-gift-xs-box", "xmas-sack-xs-red", "wall-garland", "xmas-snowman-s", "xmas-gifts-s-pile", "xmas-gift-shelf-m-half", "skier-front", "ice-skater-front", "woman-skater-front", "xmas-gift-shelf-m-stacked", "xmas-tree-s-decorated", "new-year-arch", "xmas-market-hut-l-closed", "xmas-sleigh-l-empty-a", "xmas-tree-l-decorated", "xmas-sleigh-xl-santa-reindeer-c", "bukovel-ferris-wheel", "skier-back", "ice-skater-back", "woman-skater-back", "xmas-sleigh-xl-santa-reindeer-d", "xmas-sleigh-xl-santa-reindeer-a"]);
+  // KAZUAR_WHEEL_GIFTS_V1: new models may be purchased, all gift items stay out of the wheel item pool.
+  const giftPurchasableIds = giftOnlyIds; // KAZUAR_WHEEL_GIFTS_V2
+  const giftBaseId = id => String(id).replace(/--stand$/,'');
+  const giftWheelExcluded = id => giftOnlyIds.has(giftBaseId(id));
+  const giftOnly = id => giftWheelExcluded(id) && !giftPurchasableIds.has(giftBaseId(id));
+  const itemsFor = zone => CATALOG.filter(c => (!giftOnly(c.id) || state.testMode) && (c.zone === zone || c.zone === 'both') && (!c.hidden || (state.testMode && state.showHidden)) && (!SIDE_B.has(c.id) || state.testMode));
   const allGroups = () => [...new Set(CATALOG.map(c => c._base?.group || c.group))];
   const groupsFor = zone => [...new Set(itemsFor(zone).map(c => c.group))];
   // «Всі категорії» — головна сторінка меню «Облаштувати»: картки категорій (у тому ж стилі, що й речі)
@@ -690,8 +1029,8 @@
         return card(g, `<div class="finprev" style="background:${finSw(finishOf(L, state.finish.draft[fk]))}"></div>`, `${L.length} варіантів`);
       }
       if (fk === 'view') {
-        const prev = `url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="72" viewBox="0 120 451 270" preserveAspectRatio="xMidYMid slice">${viewSvg(state.view.draft, 451, 340, 300).replace(/#/g, '%23')}</svg>`).replace(/%2523/g, '%23')}') center/cover`;
-        return card(g, `<div class="finprev" style="background:${prev}"></div>`, `${HOME_VIEWS.length} варіантів`);
+        const prev = state.view.draft === 'bukovel-winter' ? bukovelPreview() : `url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="72" viewBox="0 120 451 270" preserveAspectRatio="xMidYMid slice">${viewSvg(state.view.draft, 451, 340, 300).replace(/#/g, '%23')}</svg>`).replace(/%2523/g, '%23')}') center/cover`;
+        return card(g, `<div class="finprev" style="background:${prev}"></div>`, `${availableHomeViews().length} варіантів`);
       }
       if (fk === 'fence') {
         const f = FENCES[FENCES.length - 1];
@@ -736,7 +1075,28 @@
     item.pricePies = item.plusPies ? (o.pricePies ?? item._base.price) : 0;
     item.free = Boolean(o.free);
     item.cost = item.free ? {usd: 0, pies: 0} : item.cur === 'pies' ? {usd: 0, pies: item.price} : {usd: item.price, pies: item.pricePies};
+    item.cost.frozenPies = item.free ? 0 : (Number.isSafeInteger(o.frozenPies) && o.frozenPies >= 0 ? o.frozenPies : 0);
     syncSides(item);
+  }
+  // KAZUAR_CATALOG_FROZEN_V1: independent prices, one dialog, compatible with existing overrides.
+  function writeCatalogPrice(o, price) {
+    delete o.pies; delete o.plusPies; delete o.pricePies;
+    o.price=price.usd;
+    if(price.pies){o.plusPies=true;o.pricePies=price.pies;}
+    o.frozenPies=price.frozenPies;
+  }
+  function editCatalogPrice(id) {
+    if(!isAdmin())return;
+    const item=byId.get(sideA(id)); if(!item)return;
+    const o=overrides[item.id]||{};
+    const c={usd:item.cur==='pies'?0:item.price,pies:item.cur==='pies'?item.price:item.pricePies||0,frozenPies:o.frozenPies||0};
+    modal('Ціна товару: '+item.name, `<div class="note">Вкажіть будь-яку комбінацію валют. 0 — валюта не використовується.</div><label>Долари ($)<input name="usd" type="number" min="0" max="1000000000" step="1" value="${c.usd}"></label><label>Звичайні пиріжки<input name="pies" type="number" min="0" max="1000000" step="1" value="${c.pies}"></label><label>Заморожені пиріжки<input name="frozenPies" type="number" min="0" max="1000000" step="1" value="${c.frozenPies}"></label><div class="note">Заморожені пиріжки не повертаються при продажу. Прапорець «За рахунок профсоюза» має пріоритет над ціною.</div>`, 'Застосувати ціну', async back=>{
+      const values=currencyKeys.map(k=>back.querySelector(`[name="${k}"]`).value);
+      const price=Object.fromEntries(currencyKeys.map((k,i)=>[k,Number(values[i])]));
+      if(values.some(v=>!v.trim())||!validViewCost(price))return 'Введіть цілі невід’ємні числа в дозволених межах.';
+      writeCatalogPrice(overrides[item.id] ||= {},price);applyOverride(item);
+      markUnsaved([item.id]);renderMenuSafe();return null;
+    });
   }
   // стартова ціна в $: будинки — ціна за клітинку × реальна площа (більший будинок дорожчий), решта — фіксована
   const STAND_USD = 60;   // проста тумбочка-підставка
@@ -1093,6 +1453,7 @@
   .isozone-stage{position:relative;width:${STAGE_W}px;margin:6px;overflow:hidden;background:#fff}
   .isozone-stage::before{content:'';position:absolute;left:0;right:0;top:0;height:90px;z-index:9000;pointer-events:none;background:linear-gradient(#fff 0%,rgba(255,255,255,.85) 30%,rgba(255,255,255,0) 100%)}
   .isoscene{position:absolute;left:0;bottom:0;transform-origin:left bottom}
+  .isozone-stage.bukovel-view::before{height:24px}
   .isoback{position:absolute;inset:0;pointer-events:none}
   .isoback svg{display:block}
   .isoscene svg{position:absolute;left:0;top:0;overflow:visible}
@@ -1241,6 +1602,12 @@
   .isocard .p{font-weight:bold;font-size:12px;color:#1c3faa}
   .isocard .c{font-size:10px;color:#888}
   .isomenu .foot .money{line-height:1.45}
+  .kaz-home-wallet{display:inline-flex;flex-wrap:wrap;align-items:center;gap:5px}
+  .kaz-home-currency{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:middle;font-variant-numeric:tabular-nums}
+  .kaz-home-currency .kaz-home-pie{width:24px;height:24px;object-fit:contain;vertical-align:middle;flex:0 0 24px}
+  .isocard .kaz-home-currency .kaz-home-pie{width:19px;height:19px;flex-basis:19px}
+  .fincard [data-view-price]{font-size:11px;margin-top:4px;max-width:100%;white-space:normal}
+
   .isomenu .foot .spent{color:#c92a2a}
   .isomenu .foot .spent.plus{color:#2b8a3e}
   .isomenu .foot .spent small{color:#555;font-size:12px}
@@ -1285,6 +1652,70 @@
   .devauth .row button{padding:7px 14px;border-radius:5px;border:1px solid #bbb;background:#fff;cursor:pointer}
   .devauth .row .ok{background:#3b5bdb;border-color:#3b5bdb;color:#fff;font-weight:bold}
   .devtoast{position:fixed;z-index:10001;white-space:nowrap;background:#2b8a3e;color:#fff;padding:9px 16px;border-radius:6px;font:bold 14px Arial,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+  /* KAZUAR_HEADER_COMPACT_V1 */
+  .devlogin[data-mode^="in:"] .me{min-width:0;gap:3px;overflow:visible}
+  .devlogin[data-mode^="in:"] .devlogin-identity{gap:7px;min-width:0;flex:0 0 auto}
+  .devlogin[data-mode^="in:"] .devlogin-person{min-width:0;gap:3px;overflow:visible}
+  .devlogin[data-mode^="in:"] .devlogin-name-row{display:flex;align-items:center;gap:5px;min-width:0;min-height:19px}
+  .devlogin[data-mode^="in:"] .devlogin-name-row .nm{flex:1;min-width:0;max-width:none;font-size:15px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .devlogin[data-mode^="in:"] .devlogin-name-row .adm{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:2px;margin:0;padding:1px 3px;border:1px solid #c8d6da;border-radius:3px;background:#fff;color:#58666e;text-decoration:none;font:10px/13px Arial,sans-serif;white-space:nowrap}
+  .devlogin[data-mode^="in:"] .devlogin-name-row .adm:hover{background:#e5f2f4;color:#0b6f7a}
+  .devlogin[data-mode^="in:"] .devlogin-name-row .adm svg{width:11px;height:11px}
+  .devlogin[data-mode^="in:"] .me .cap{display:flex;flex-wrap:nowrap;align-items:center;gap:3px;min-width:0;line-height:16px}
+  .devlogin[data-mode^="in:"] .me .cap .capt{flex:0 0 auto;min-width:0;font-size:11px;letter-spacing:0}
+  .devlogin[data-mode^="in:"] .me .cap .mis{box-sizing:border-box;flex:0 1 auto;min-width:0;margin-left:auto;padding:0 3px;border:1px solid #e2d2a4;border-radius:3px;background:#fffaf0;color:#866011;font-size:11px;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .devlogin[data-mode^="in:"] .me .cap .mis.on{padding:0 3px;background:#fff0b5;border-color:#d7b14b;color:#795300}
+  .devlogin[data-mode^="in:"] .me .cap .fwheel{flex:0 0 16px;width:16px;height:16px;align-items:center;justify-content:center;margin:0}
+  .devlogin[data-mode^="in:"] .me .cap .fwheel img{width:16px;height:16px;object-fit:contain}
+  .devlogin[data-mode^="in:"] .me>.row{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;width:100%;box-sizing:border-box;padding-top:4px;flex:0 0 auto}
+  .devlogin[data-mode^="in:"] .me>.row>button{box-sizing:border-box;min-width:0;height:25px;min-height:25px;padding:2px 4px;gap:3px;font-size:11px;line-height:17px;white-space:nowrap;border-radius:4px}
+  .devlogin[data-mode^="in:"] .me>.row>.whl,.devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{flex:0 0 27px;width:27px;padding:0;background:#fff;border-color:#c8d6da}
+  .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{font-size:16px;line-height:18px}
+  .devlogin[data-mode^="in:"] .me>.row>.whl:hover,.devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch:hover{background:#fff6d6;border-color:#e0a800}
+  .devlogin[data-mode^="in:"] .me>.row>.prof{flex:1 1 auto;background:#dff1e2;border-color:#a4cbaa;color:#21582e}
+  .devlogin[data-mode^="in:"] .me>.row>.out{flex:0 0 auto;padding:2px 6px;background:#fff;border-color:#c8d6da;color:#a33b3b}
+  .devlogin[data-mode^="in:"] .me>.row>.prof:hover{background:#c2e9c7}
+  .devlogin[data-mode^="in:"] .me>.row>.out:hover{background:#fff0f0;border-color:#d5a0a0}
+  .devlogin[data-mode^="in:"] .me>.row>button svg{width:12px;height:12px}
+  .devlogin[data-mode^="in:"] :is(button,a):focus-visible{outline-offset:0}
+  body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row{gap:5px}
+  body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>button{height:29px;min-height:29px}
+  body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>.whl,body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{flex-basis:31px;width:31px}
+  @media(max-width:340px){body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row{gap:3px}body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>button{padding-left:2px;padding-right:2px}body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>.whl,body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{flex-basis:26px;width:26px}}
+  /* END KAZUAR_HEADER_COMPACT_V1 */
+  /* KAZUAR_HEADER_REWARDS_V2 */
+  .devlogin[data-mode^="in:"] .me>.row>.out{box-sizing:border-box;width:25px;height:25px;flex:0 0 25px;padding:0;background:#fce7e7;border-color:#df9999;color:#ad2626;justify-content:center}
+  .devlogin[data-mode^="in:"] .me>.row>.out:hover{background:#f8cccc;border-color:#c95a5a;color:#941d1d}
+  .devlogin[data-mode^="in:"] .me>.row>.out svg{width:15px;height:15px}
+  .devlogin[data-mode^="in:"] .me>.row>.whl,.devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{width:25px;flex-basis:25px}
+  body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>:is(.out,.whl,.kg-gift-launch){width:29px;height:29px;flex-basis:29px}
+  .devlogin[data-mode^="in:"] .me .cap .mis,.devlogin[data-mode^="in:"] .me .cap .mis.on{background:#fff;border-color:#c8d6da;color:#866011;box-shadow:none}
+  .devlogin[data-mode^="in:"] .me>.row>.whl.reward-ready,.devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch.reward-ready,.devlogin[data-mode^="in:"] .me .cap .mis.reward-ready{background:linear-gradient(180deg,#fff9cf,#ffdd70);border-color:#d6a020;color:#805000;animation:kazuar-header-gold-pulse 2.2s ease-in-out infinite}
+  @keyframes kazuar-header-gold-pulse{0%,100%{box-shadow:inset 0 0 3px #fff4b0,0 0 0 0 #e9ae2320}50%{box-shadow:inset 0 0 5px #fff7cd,0 0 5px 2px #e9ae2380}}
+  @media(prefers-reduced-motion:reduce){.devlogin[data-mode^="in:"] .me>.row>.whl.reward-ready,.devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch.reward-ready,.devlogin[data-mode^="in:"] .me .cap .mis.reward-ready{animation:none;box-shadow:inset 0 0 3px #fff4b0}}
+  /* KAZUAR_GIFT_HEADER_BALANCE_V1 */
+  .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch{position:relative;overflow:visible}
+  .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch .kg-gift-count{position:absolute;top:-5px;right:-3px;min-width:14px;height:14px;box-sizing:border-box;padding:0 2px;border:1px solid #fff;border-radius:8px;background:#f8c846;color:#563600;font:bold 9px/12px Arial,sans-serif;text-align:center;letter-spacing:-.2px;z-index:1;pointer-events:none}
+  .devlogin[data-mode^="in:"] .me>.row>.kg-gift-launch .kg-gift-count[hidden]{display:none!important}
+  /* END KAZUAR_HEADER_REWARDS_V2 */
+  /* KAZUAR_VIEWER_COSMETICS_V1 */
+  .devlogin[data-mode^="in:"] .me>.row>.view-settings{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;width:25px;height:25px;padding:0;background:#fff;color:#50666f;border:1px solid #c8d6da}
+  .devlogin[data-mode^="in:"] .me>.row>.view-settings svg{width:15px;height:15px;flex:none}
+  .devlogin[data-mode^="in:"] .me>.row>.view-settings:hover{background:#e5f2f4;color:#0b6f7a}
+  body.mobile-cabinet .devlogin[data-mode^="in:"] .me>.row>.view-settings{width:29px;height:29px;flex-basis:29px}
+  .devlogin[data-mode^="in:"] .me>.row>.prof{min-width:0;justify-content:center}
+  /* END KAZUAR_VIEWER_COSMETICS_V1 */
+  /* KAZUAR_GUEST_VIEW_PREFS_V1 */
+  .devlogin[data-mode="out"] .kpg-guest-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+  .devlogin[data-mode="out"] .kpg-guest-settings{display:inline-flex;flex:0 0 24px;align-items:center;justify-content:center;box-sizing:border-box;width:24px;height:24px;padding:0;background:#fff;color:#50666f;border:1px solid #c8d6da;border-radius:3px;cursor:pointer}
+  .devlogin[data-mode="out"] .kpg-guest-settings svg{width:15px;height:15px;flex:none}
+  .devlogin[data-mode="out"] .kpg-guest-settings:hover{background:#e5f2f4;color:#0b6f7a}
+  body.mobile-cabinet .devlogin[data-mode="out"] form{flex-wrap:wrap;gap:5px}
+  body.mobile-cabinet .devlogin[data-mode="out"] .kpg-guest-heading{flex:0 0 100%;justify-content:space-between}
+  body.mobile-cabinet .devlogin[data-mode="out"] .kpg-guest-heading .cap{font-size:12px!important}
+  body.mobile-cabinet .devlogin[data-mode="out"] .kpg-guest-heading .cap::before{content:none}
+  @media(max-width:400px){body.mobile-cabinet .devlogin[data-mode="out"] form>.row{flex:1 1 100%}}
+
   `;
   document.head.appendChild(css);
 
@@ -1338,10 +1769,21 @@
     if (!it) return '';
     if (it.free) return half ? '0' : '🎁 Профсоюзне $0';
     const f = n => half ? sellPrice(n) : n;
-    return [it.cur === 'usd' ? fmtUsd(f(it.cost.usd)) : '', it.cost.pies ? fmtPies(f(it.cost.pies)) : ''].filter(Boolean).join(' + ');
+    return viewMoneyHtml({usd:f(it.cost.usd),pies:f(it.cost.pies),frozenPies:half?0:it.cost.frozenPies||0});
   }
   const balUsd = () => baseUsd() - state.spentUsd;
   const balPies = () => basePies() - state.spent;
+  const frozenIcon = '<img class="kaz-home-pie" src="assets/icons/frost_pyrih.png" alt="заморожених пиріжків" title="Заморожені пиріжки">';
+  const ordinaryIcon = '<img class="kaz-home-pie" src="assets/icons/pyrih.png" alt="пиріжків" title="Звичайні пиріжки">';
+  const viewMoneyHtml=(c,all=false,sep=' + ',signed=false)=>currencyKeys.filter(k=>all||c[k]).map(k=>{
+    const v=c[k], known=Number.isFinite(v), n=known?(signed?Math.abs(v):v):null, sign=signed&&v?(v>0?'−':'+'):'';
+    return `<span class="kaz-home-currency">${sign}${k==='usd'?(known?fmtUsd(n):'…'):(known?n.toLocaleString('uk-UA'):'…')+' '+(k==='pies'?ordinaryIcon:frozenIcon)}</span>`;
+  }).join(sep)||'0';
+  const homeBalanceHtml=(net=zeroViewCost())=>viewMoneyHtml({usd:balUsd()-net.usd,pies:balPies()-net.pies,frozenPies:viewWalletReady()?homeFrozenBalance-(net.frozenPies||0):null},true,' · ');
+  const viewCostText=c=>[c.usd?fmtUsd(c.usd):'',c.pies?fmtPies(c.pies):'',c.frozenPies?`${c.frozenPies} заморожених пиріжків`:''].filter(Boolean).join(' + ')||'0';
+  function homeShort(c){return {usd:c.net.usd>balUsd(),pies:c.net.pies>balPies(),frozen:c.net.frozenPies>0&&(!viewWalletReady()||c.net.frozenPies>homeFrozenBalance),loading:(c.viewQuote.length>0||c.net.frozenPies>0)&&!viewWalletReady()};}
+  const homeShortText=s=>s.loading?'Не вдалося завантажити ціни / баланс.':[s.usd?'доларів':'',s.pies?'пиріжків':'',s.frozen?'заморожених пиріжків':''].filter(Boolean).join(' і ');
+
   // суми по двох валютах {usd, pies}: показуємо тільки ненульові
   const both = (o, sign = '') => [o.usd ? sign + fmtUsd(o.usd) : '', o.pies ? sign + fmtPies(o.pies) : ''].filter(Boolean).join(' + ') || '0';
   const signedBoth = o => [o.usd > 0 ? fmtUsd(o.usd) : o.usd < 0 ? '+' + fmtUsd(-o.usd) : '', o.pies > 0 ? fmtPies(o.pies) : o.pies < 0 ? '+' + fmtPies(-o.pies) : ''].filter(Boolean).join(' · ') || '0';
@@ -1414,16 +1856,20 @@
       history: [...(prev?.history || []), ...(note ? [{t: now, ...note}] : [])].slice(-300)};
   }
   // запис на сервер (тільки свій кабінет, з токеном входу) → {ok, error}
-  async function pushAccount(id, note) {
+  async function pushAccount(id, note, viewQuote = [], catalogFrozen = 0) {
     if (!id || id !== state.auth || !localStorage.getItem(TOKEN_KEY)) return {ok: false, error: 'Потрібно увійти.'};
     const prev = ACC.data[id];
     const doc = toDoc(id, prev, note);
-    const res = await api(`/cabinet/${encodeURIComponent(id)}`, {doc, baseUpdated: prev?.updated || null});
+    const res = await api(`/cabinet/${encodeURIComponent(id)}`, {doc, baseUpdated: prev?.updated || null, viewQuote, catalogFrozen});
     if (!res.ok) {
       if (res.status === 401) { logout(); return {ok: false, error: 'Вхід застарів — увійдіть знову.'}; }
       return {ok: false, error: res.error};
     }
     doc.updated = res.data.updated;
+    if(res.data.money){doc.money=res.data.money;state.spentUsd=doc.money.spentUsd;state.spent=doc.money.spentPies;}
+    if(Number.isSafeInteger(res.data.frozenBalance)){++homeWalletRequest;homeFrozenBalance=res.data.frozenBalance;homeWalletToken=localStorage.getItem(TOKEN_KEY);}
+    if(prev?.profileShop)doc.profileShop=prev.profileShop;
+    if (prev?.wheel) doc.wheel = clone(prev.wheel);
     ACC.data[id] = doc;
     return {ok: true};
   }
@@ -1486,31 +1932,150 @@
     return out;
   };
 
+  // KAZUAR_WALL_SURFACE_V1: wall occupancy in 4px cells, from actual sprite alpha.
+  const WALL_UNIT = 4, WALL_HIT_STEP = 8;
+  const wallImages = new Map(), wallShapes = new Map();
+  let wallRefreshTimer = 0;
+  function wallRefresh() {
+    clearTimeout(wallRefreshTimer);
+    wallRefreshTimer = setTimeout(() => {
+      if (state.editing === 'office' && !state.preview) { renderScene('office'); renderMenu(); }
+    }, 80);
+  }
+  function wallAlpha(src) {
+    const url = new URL(src, document.baseURI).href;
+    if (wallImages.has(url)) return wallImages.get(url);
+    const entry = {ready: false, alpha: null};
+    wallImages.set(url, entry);
+    const read = img => {
+      try {
+        // Bound memory use for unusually large custom sprites.
+        const scale = Math.min(1, 512 / Math.max(img.naturalWidth, img.naturalHeight));
+        const w = Math.max(1, Math.round(img.naturalWidth * scale)), h = Math.max(1, Math.round(img.naturalHeight * scale));
+        const canvas = Object.assign(document.createElement('canvas'), {width: w, height: h});
+        const ctx = canvas.getContext('2d', {willReadFrequently: true});
+        ctx.drawImage(img, 0, 0, w, h);
+        entry.alpha = {w, h, data: ctx.getImageData(0, 0, w, h).data};
+      } catch (_) { entry.alpha = null; }
+      entry.ready = true; wallRefresh();
+    };
+    const existing = [...document.images].find(im => im.src === url && im.complete && im.naturalWidth && new URL(url).origin === location.origin);
+    if (existing) { read(existing); return entry; }
+    const img = new Image();
+    if (new URL(url).origin !== location.origin && /^https?:/.test(url)) img.crossOrigin = 'anonymous';
+    img.onload = () => read(img);
+    img.onerror = () => { entry.ready = true; wallRefresh(); }; // CORS/missing image: conservative rectangle.
+    img.src = url;
+    return entry;
+  }
+  function wallShape(item, wall, flip) {
+    const cfg = {W: 1, D: 1, topPad: 0};
+    const origin = tileTop(cfg, 0, 0), dir = wall === 'L' ? -1 : 1;
+    const s = spriteAt(cfg, item, {wall, k: 0, flip});
+    const url = s.src || item.src;
+    const entry = wallAlpha(url);
+    const key = JSON.stringify([url, wall, s.flip, s.x, s.y, item.dw, item.dh, entry.ready, Boolean(entry.alpha)]);
+    if (wallShapes.has(key)) return wallShapes.get(key);
+    const cells = new Map(), a = entry.alpha;
+    // Sample the displayed sprite at ~1px intervals, projecting each occupied point onto the wall plane.
+    // Use conservative 4px bins so thin cables and trim also reserve space.
+    const w = Math.max(1, Math.min(768, Math.ceil(item.dw))), h = Math.max(1, Math.min(768, Math.ceil(item.dh)));
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      let fx = (x + .5) / w, fy = (y + .5) / h;
+      if (a) {
+        const ix = Math.min(a.w - 1, Math.floor((s.flip ? 1 - fx : fx) * a.w));
+        const iy = Math.min(a.h - 1, Math.floor(fy * a.h));
+        if (a.data[(iy * a.w + ix) * 4 + 3] <= 40) continue;
+      }
+      const u = dir * (s.x + fx * item.dw - origin.x);
+      const v = origin.y + u * TH / TW - (s.y + fy * item.dh);
+      const col = Math.floor(u / WALL_UNIT), row = Math.floor(v / WALL_UNIT);
+      cells.set(`${col},${row}`, [col, row]);
+    }
+    const points = [...cells.values()];
+    const shape = {ready: entry.ready, points, min: points.length ? Math.min(...points.map(p => p[1])) * WALL_UNIT : 0,
+      max: points.length ? (Math.max(...points.map(p => p[1])) + 1) * WALL_UNIT : 0};
+    if (wallShapes.size > 512) wallShapes.clear();
+    wallShapes.set(key, shape);
+    return shape;
+  }
+  const wallLiftOf = p => Number.isFinite(p.wallLift) ? Math.max(-512, Math.min(512, Math.round(p.wallLift / WALL_UNIT) * WALL_UNIT)) : 0;
+  function wallPlacement(cfg, item, pos, flip) {
+    const p = {wall: pos.wall, k: pos.k};
+    if (!Number.isFinite(pos.wallY)) { if (Number.isFinite(pos.wallLift)) p.wallLift = wallLiftOf(pos); return p; }
+    const shape = wallShape(item, p.wall, flip);
+    const low = -shape.min, high = cfg.wallH - shape.max;
+    const want = Math.round((pos.wallY - (shape.min + shape.max) / 2) / WALL_UNIT) * WALL_UNIT;
+    p.wallLift = item.door ? 0 : low <= high ? Math.min(high, Math.max(low, want)) : 0;
+    return p;
+  }
+  function wallFootprint(item, p) {
+    const shape = wallShape(item, p.wall, Boolean(p.flip));
+    const x = p.k * TW / 2 / WALL_UNIT, y = wallLiftOf(p) / WALL_UNIT;
+    return {ready: shape.ready, points: shape.points.map(([a,b]) => [a+x,b+y])};
+  }
+  function wallHighlight(cfg, item, p, cls) {
+    const len = (p.wall === 'L' ? cfg.D : cfg.W) * TW / 2;
+    const origin = tileTop(cfg, 0, 0), dir = p.wall === 'L' ? -1 : 1;
+    const rows = new Map();
+    for (const [x,y] of wallFootprint(item,p).points) {
+      if (x < 0 || x * WALL_UNIT >= len || y < 0 || y * WALL_UNIT >= cfg.wallH) continue;
+      if (!rows.has(y)) rows.set(y, []);
+      rows.get(y).push(x);
+    }
+    const point = (u,v) => `${origin.x + dir*u},${origin.y + u*TH/TW-v}`;
+    let d = '';
+    for (const [y,cols] of rows) {
+      cols.sort((a,b)=>a-b);
+      let start=cols[0], end=start;
+      const append=()=>{const a=start*WALL_UNIT,b=(end+1)*WALL_UNIT,c=y*WALL_UNIT,e=c+WALL_UNIT;d+=`M${point(a,c)}L${point(b,c)}L${point(b,e)}L${point(a,e)}Z`;};
+      for (const x of cols.slice(1)) { if (x===end+1) end=x; else { append(); start=end=x; } }
+      append();
+    }
+    return `<path ${cls ? `class="${cls}"` : 'fill="rgba(64,192,87,.38)"'} d="${d}"/>`;
+  }
+  function wallContains(item, p, pos) {
+    if (p.wall !== pos.wall) return false;
+    if (!Number.isFinite(pos.wallU) || !Number.isFinite(pos.wallPickY ?? pos.wallY)) return pos.k >= p.k && pos.k < p.k + item.fw;
+    const x=Math.floor(pos.wallU/WALL_UNIT), y=Math.floor((pos.wallPickY ?? pos.wallY)/WALL_UNIT);
+    return wallFootprint(item,p).points.some(([a,b])=>a===x&&b===y);
+  }
+
   function occupied(zone, list, exceptUid) {
     const cfg = cfgOf(zone);
     const floor = new Set(), wallL = new Set(), wallR = new Set();
+    let wallsReady = true;
     list.forEach(p => {
       if (p.uid === exceptUid) return;
       const item = byId.get(p.id);
-      if (!item || item.flat) return;   // на килим можна ставити інші речі
+      if (!item || (item.flat && !p.wall)) return;   // килими не блокують підлогу
       if (p.wall) {
-        for (let n = 0; n < item.fw; n++) (p.wall === 'L' ? wallL : wallR).add(p.k + n);
+        const footprint = wallFootprint(item,p);
+        wallsReady = wallsReady && footprint.ready;
+        for (const [x,y] of footprint.points) (p.wall === 'L' ? wallL : wallR).add(`${x},${y}`);
       } else {
         cellsOf(item, p.flip).forEach(([a, b]) => floor.add(`${p.i + a},${p.j + b}`));
       }
     });
-    return {floor, wallL, wallR, cfg};
+    return {floor, wallL, wallR, wallsReady, cfg};
   }
 
   function fits(zone, item, pos, flip, exceptUid) {
     const occ = occupied(zone, state.draft[zone], exceptUid);
     const cfg = occ.cfg;
     if (item.place === 'wall') {
-      if (!cfg.walls || !pos.wall) return false;
+      if (!cfg.walls || !['L','R'].includes(pos.wall) || !Number.isInteger(pos.k)) return false;
       const len = pos.wall === 'L' ? cfg.D : cfg.W;
       if (pos.k < 0 || pos.k + item.fw > len) return false;
-      for (let n = 0; n < item.fw; n++) if ((pos.wall === 'L' ? occ.wallL : occ.wallR).has(pos.k + n)) return false;
-      return true;
+      const p = {...wallPlacement(cfg,item,pos,flip), flip};
+      const fp = wallFootprint(item,p), used = pos.wall === 'L' ? occ.wallL : occ.wallR;
+      if (!fp.ready || !occ.wallsReady || !fp.points.length) return false;
+      // Do not invalidate old saved positions just because their art extends a little beyond the wall.
+      if (Number.isFinite(pos.wallY) || Number.isFinite(pos.wallLift)) {
+        const limit = len * TW / 2 / WALL_UNIT, h = cfg.wallH / WALL_UNIT;
+        if (fp.points.some(([x,y])=>x < -2 || x >= limit+2 || y < -2 || y >= h+2)) return false;
+      }
+      return !fp.points.some(([x,y]) => used.has(`${x},${y}`));
     }
     if (pos.wall) return false;
     const [fw, fd] = dims(item, flip);
@@ -1544,12 +2109,12 @@
     if (p.wall) {
       const a = p.wall === 'L' ? tileTop(cfg, 0, p.k) : tileTop(cfg, p.k, 0);
       const b = p.wall === 'L' ? tileTop(cfg, 0, p.k + item.fw) : tileTop(cfg, p.k + item.fw, 0);
-      const lift = item.door ? 0 : 22;
+      const lift = (item.door ? 0 : 22) + wallLiftOf(p);
       const flipW = (p.wall === 'R') !== Boolean(p.flip);
       // центр відрізка стіни = точка (ax, ay) на картинці; зсув у тест-режимі рухає річ по стіні і вгору/вниз
       // є окрема картинка для правої стіни (нові моделі з нахилом) — беремо її і НЕ дзеркалимо (текст не перевертається)
       const useR = flipW && Boolean(item.srcR);
-      return {x: (a.x + b.x) / 2 - (flipW ? item.dw - item.ax : item.ax), y: (a.y + b.y) / 2 - item.ay - lift, z: 1 + p.k, flip: flipW && !useR, src: useR ? item.srcR : null};
+      return {x: (a.x + b.x) / 2 - (flipW ? item.dw - item.ax : item.ax), y: (a.y + b.y) / 2 - item.ay - lift, z: 1 + Math.max(0,Math.min(47,Math.round((lift + item.ay - item.dh / 2) / 3))), flip: flipW && !useR, src: useR ? item.srcR : null};
     }
     const [fw, fd] = dims(item, p.flip);
     // передній кут площі = передній кут на картинці (ax, ay з каталогу); у дзеркалі кут теж дзеркалиться
@@ -1626,13 +2191,12 @@
   function miniHtml(item, boxW, boxH, trim) {
     if (item.place === 'wall') {
       const n = item.fw;
-      const cfg = {W: 1, D: n + 2, topPad: item.dh + 30};
+      const cfg = {W: 1, D: n + 2, wallH: 128, topPad: Math.max(132, item.dh + 30)};
       const size = sceneSize(cfg);
       const k = Math.min(1, boxW / size.w, boxH / size.h);
       const t = (i, j) => tileTop(cfg, i, j);
       let svg = `<polygon points="${t(0, 0).x},${t(0, 0).y} ${t(0, n + 2).x},${t(0, n + 2).y} ${t(0, n + 2).x},${t(0, n + 2).y - 128} ${t(0, 0).x},${t(0, 0).y - 128}" fill="${trim ? '#495057' : '#efe9df'}"/>`;
-      const a = t(0, 1), b = t(0, n + 1);
-      svg += `<polygon points="${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y - 128} ${a.x},${a.y - 128}" fill="rgba(64,192,87,.35)" stroke="#2b8a3e"/>`;
+      svg += wallHighlight(cfg,item,{wall:'L',k:1,flip:false},null);
       const s = spriteAt(cfg, item, {wall: 'L', k: 1});
       return `<div class="mini" style="height:${miniH(boxH, size.h * k, trim)}px"><div class="mini-in" style="width:${size.w}px;height:${size.h}px;transform:scale(${k});left:${(boxW - size.w * k) / 2}px">
         <svg width="${size.w}" height="${size.h}">${svg}</svg>
@@ -1794,7 +2358,7 @@
     const p = img && (state.editing === zone ? state.draft : state.owned)[zone].find(q => q.uid === img.dataset.uid);   // у перегляді «👁» — чернетка
     const item = p && byId.get(p.id);
     if (!item) { hoverTip.hidden = true; return; }
-    hoverTip.innerHTML = `<b>${esc(item.name)}</b><br>${costText(item)}${wonUids().has(p.uid) ? '<br>🎡 Виграш у колесі удачі' : ''}`;
+    hoverTip.innerHTML = `<b>${esc(item.name)}</b><br>${costText(item)}${wonHover(p.uid)}`;
     hoverTip.hidden = false;
     const tw = hoverTip.offsetWidth, th = hoverTip.offsetHeight;
     hoverTip.style.left = `${Math.min(innerWidth - tw - 4, e.clientX + 14)}px`;
@@ -1815,7 +2379,52 @@
   });
 
   const infoTitle = () => [...(profileView()?.querySelectorAll('.profile-section-title') || [])].find(el => /загальна інформація/i.test(el.textContent));
+  // KAZUAR_PROFILE_SHOP_V3
+  function syncProfileEditButton() {
+    const links = profileView()?.querySelector('.profile-person .profile-newsky-row:not(.profile-edit-row)');
+    const canOpen = () => isMine() && Boolean(localStorage.getItem(TOKEN_KEY)) && !state.editing && Boolean(profileView()?.querySelector('.profile-person .profile-newsky-row:not(.profile-edit-row)'));
+    window.KazuarProfileShop?.syncProfile(profileView()?.querySelector('.profile-avatar-wrap'),ACC.data[profilePilotId()]?.profileShop?.active);
+    window.KazuarProfileShop?.sync();
+    if (!links) return;
+    const row = links.parentElement.querySelector('.profile-edit-row');
+    if (!isMine()) {
+      row?.remove();
+      return;
+    }
+    let button = row?.querySelector('.profile-edit-button');
+    if (!button) {
+      row?.remove();
+      const editRow = document.createElement('div');
+      editRow.className = 'profile-newsky-row profile-edit-row';
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'profile-badge profile-edit-button';
+      button.textContent = 'Редагувати профіль';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.onclick = () => window.KazuarProfileShop?.open({
+        canOpen,
+        isAdmin: () => isAdmin(),
+        catalogApi: api,
+        /* kps-cart-v1 */
+        /* kpg-global-v1 */
+        purchaseCart: async (items,active,password) => {
+          const id=state.auth;
+          if(!canOpen()) return {ok:false,error:'Потрібно увійти у власний профіль.'};
+          const res=await api('/profile-shop/purchase',{items,active,password,baseUpdated:ACC.data[id]?.updated||null});
+          if(res.ok&&res.data.doc){window.KazuarPilotCosmetics?.refresh();ACC.data[id]=res.data.doc;if(state.auth===id&&profilePilotId()===id&&!state.editing){state.loadedFor=undefined;state.changedThisSession=true;render();}}
+          return res;
+        },
+        balance: () => state.loadedFor === profilePilotId() && profilePilotId() in ACC.data && pieStrong()
+          ? {usd:fmtUsd(balUsd()),usdAmount:balUsd(),pies:balPies()} : null
+      }, button);
+      editRow.appendChild(button);
+      links.after(editRow);
+    }
+    button.disabled = !canOpen() || !window.KazuarProfileShop;
+  }
+
   function ensureOpenButton() {
+    syncProfileEditButton();
     const title = infoTitle();
     if (!title || !profilePilotId()) return;
     let btn = title.querySelector('.devcab-open');
@@ -2010,9 +2619,14 @@
     const stage = zones[zone].querySelector('.isozone-stage');
     const stageH = parseFloat(stage.style.height) || 660;
     const cfg = ZONE_CFG[zone];
-    const k = Math.round(HOME_K * (state.editing === zone ? state.zoom.draft : state.zoom.owned) * 1000) / 1000;
+    let k = Math.round(HOME_K * (state.editing === zone ? state.zoom.draft : state.zoom.owned) * 1000) / 1000;
     // передній (нижній) кут ділянки — по центру внизу панелі, під ним ще дорога
     const pl = plotOf();
+    const vid = state.editing === zone ? state.view.draft : state.view.owned;
+    if (vid === 'bukovel-winter') {
+      const reserve = Math.min(270, Math.max(48, stageH * .53));
+      k = Math.max(.04, Math.min(k, (stageH - 46 - reserve) / (pl.n * TH + TOP_EXTRA * TH / 2)));
+    }
     const f = tileTop(cfg, pl.x0 + pl.n, pl.y0 + pl.n);
     const left = Math.round(STAGE_W / 2 - f.x * k), top = Math.round(stageH - 46 - f.y * k);
     const peak = tileTop(cfg, pl.x0, pl.y0);                    // верхній кут ромба = лінія горизонту для «виду»
@@ -2086,6 +2700,9 @@
     const back = zones[zone].querySelector('.isoback');
     if (view) {
       const vid = state.editing === zone ? state.view.draft : state.view.owned;
+      const stage = back.parentElement;
+      stage.classList.toggle('bukovel-view', vid === 'bukovel-winter');
+      Object.assign(scene.style, {transformOrigin: '0 0', transform: `scale(${view.k})`, left: `${view.left}px`, top: `${view.top}px`, bottom: 'auto'});
       // вид видно лише над похилою лінією зверху і над лівою дорогою (під дорогою — біле)
       const pl0 = plotOf(), cfgH = ZONE_CFG[zone];
       const S = (i, j) => { const t = tileTop(cfgH, i, j); return {x: view.left + t.x * view.k, y: view.top + t.y * view.k}; };
@@ -2174,10 +2791,8 @@
     if (placingItem && state.hover) {
       const ok = fits(zone, placingItem, state.hover, placingFlip, exceptUid);
       if (placingItem.place === 'wall' && state.hover.wall) {
-        const k = state.hover.k, n = placingItem.fw, h = 70;
-        const a = state.hover.wall === 'L' ? tileTop(cfg, 0, k) : tileTop(cfg, k, 0);
-        const b = state.hover.wall === 'L' ? tileTop(cfg, 0, k + n) : tileTop(cfg, k + n, 0);
-        svg += `<polygon class="${ok ? 'hl-ok' : 'hl-bad'}" points="${a.x},${a.y - 10} ${b.x},${b.y - 10} ${b.x},${b.y - 10 - h} ${a.x},${a.y - 10 - h}"/>`;
+        const p = {...wallPlacement(cfg,placingItem,state.hover,placingFlip),flip:placingFlip};
+        svg += wallHighlight(cfg,placingItem,p,ok ? 'hl-ok' : 'hl-bad');
       } else if (placingItem.place === 'floor' && !state.hover.wall) {
         const {i, j} = state.hover;
         cellsOf(placingItem, placingFlip).forEach(([a, b]) => {
@@ -2205,11 +2820,13 @@
       for (let i = 0; i < cfg.W; i++) for (let j = 0; j < cfg.D; j++) if (visible(i, j) && inside(i, j) && (!pl || inPlot(pl, i, j)))
         svg += `<polygon class="hit" data-i="${i}" data-j="${j}" points="${pt(i, j)} ${pt(i + 1, j)} ${pt(i + 1, j + 1)} ${pt(i, j + 1)}"/>`;
       if (cfg.walls) {
-        const h = cfg.wallH;
-        for (let k = 0; k < cfg.D; k++) { const a = tileTop(cfg, 0, k), b = tileTop(cfg, 0, k + 1);
-          svg += `<polygon class="hit" data-wall="L" data-k="${k}" points="${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y - h} ${a.x},${a.y - h}"/>`; }
-        for (let k = 0; k < cfg.W; k++) { const a = tileTop(cfg, k, 0), b = tileTop(cfg, k + 1, 0);
-          svg += `<polygon class="hit" data-wall="R" data-k="${k}" points="${a.x},${a.y} ${b.x},${b.y} ${b.x},${b.y - h} ${a.x},${a.y - h}"/>`; }
+        for (const wall of ['L','R']) for (let k=0; k<(wall==='L'?cfg.D:cfg.W); k++) {
+          const a=wall==='L'?tileTop(cfg,0,k):tileTop(cfg,k,0), b=wall==='L'?tileTop(cfg,0,k+1):tileTop(cfg,k+1,0);
+          for (let y=0;y<cfg.wallH;y+=WALL_HIT_STEP) {
+            const top=Math.min(cfg.wallH,y+WALL_HIT_STEP);
+            svg += `<polygon class="hit" data-wall="${wall}" data-k="${k}" data-wall-y="${(y+top)/2}" points="${a.x},${a.y-y} ${b.x},${b.y-y} ${b.x},${b.y-top} ${a.x},${a.y-top}"/>`;
+          }
+        }
       }
     }
     svg += '</svg>';
@@ -2225,7 +2842,8 @@
     }).join('');
     let ghost = '';
     if (placingItem && state.hover && ((placingItem.place === 'wall') === Boolean(state.hover.wall))) {
-      const s = spritePos(zone, placingItem, {...state.hover, flip: placingFlip});
+      const ghostPos = placingItem.place === 'wall' ? wallPlacement(cfg,placingItem,state.hover,placingFlip) : state.hover;
+      const s = spritePos(zone, placingItem, {...ghostPos, flip: placingFlip});
       ghost = standHtml(cfg, placingItem, {...state.hover, flip: placingFlip}, 7999, ' ghost') + `<img class="it ghost${s.flip ? ' flip' : ''}" src="${s.src || placingItem.src}" alt="" style="left:${s.x}px;top:${s.y}px;width:${s.w}px;height:${s.h}px;z-index:8000">`;
     }
     // паркани гравця: кожен відрізок — окремий шар із глибиною, як у речей (річ позаду ховається за парканом)
@@ -2248,15 +2866,22 @@
         h.onmouseenter = () => { if (state.painting) paintFence(zone, h.dataset.e); };
         return;
       }
-      const pos = h.dataset.wall ? {wall: h.dataset.wall, k: Number(h.dataset.k)} : {i: Number(h.dataset.i), j: Number(h.dataset.j)};
-      h.onmouseenter = () => {
-        if (state.brush && state.painting) { paintCell(zone, pos); return; }
+      const pos = h.dataset.wall ? {wall: h.dataset.wall, k: Number(h.dataset.k), wallY: Number(h.dataset.wallY)} : {i: Number(h.dataset.i), j: Number(h.dataset.j)};
+      const pickPos = e => {
+        if (!pos.wall || !e) return pos;
+        const r=h.ownerSVGElement.getBoundingClientRect(), origin=tileTop(cfg,0,0);
+        const x=(e.clientX-r.left)*size.w/r.width, y=(e.clientY-r.top)*size.h/r.height;
+        const u=(pos.wall==='L'?-1:1)*(x-origin.x);
+        return {...pos, wallU:u, wallPickY:origin.y+u*TH/TW-y};
+      };
+      h.onmouseenter = e => {
+        if (state.brush && state.painting) { paintCell(zone, pickPos(e)); return; }
         if (JSON.stringify(state.hover) === JSON.stringify(pos)) return;
         state.hover = pos;
         if (state.placing || state.moving) renderScene(zone);
       };
-      h.onmousedown = e => { if (state.brush) { e.preventDefault(); state.painting = true; paintCell(zone, pos); } };
-      h.onclick = () => { if (!state.brush) clickCell(zone, pos); };
+      h.onmousedown = e => { if (state.brush) { e.preventDefault(); state.painting = true; paintCell(zone, pickPos(e)); } };
+      h.onclick = e => { if (!state.brush) clickCell(zone, pickPos(e)); };
     });
     renderToolbar(zone);
   }
@@ -2264,7 +2889,7 @@
   // Відобразити: якщо в дзеркалі тут не влазить — все одно віддзеркалюємо і пропонуємо перемістити в інше місце
   function flipItem(zone, p) {
     const item = byId.get(p.id);
-    const ok = p.wall || fits(zone, item, p, !p.flip, p.uid);
+    const ok = fits(zone, item, p, !p.flip, p.uid);
     p.flip = !p.flip;
     if (!ok) {
       state.moving = p.uid; state.hover = null;
@@ -2276,7 +2901,7 @@
   function sideItem(zone, p) {
     const other = otherSide(p.id);
     if (!other) return;
-    const ok = p.wall || fits(zone, other, p, p.flip, p.uid);
+    const ok = fits(zone, other, p, p.flip, p.uid);
     const oldId = p.id;
     p.id = other.id;
     if (!ok) {
@@ -2330,7 +2955,7 @@
         flipItem(zone, p);
       }
       if (act === 'side') sideItem(zone, p);
-      if (act === 'dup') { state.placingUid = null; state.placing = p.id; state.placingFlip = Boolean(p.flip); state.selected = null; state.hover = null; }
+      if (act === 'dup') { if (giftOnly(p.id)) { toast('Цей предмет випадає лише з подарунка', zone); return; } state.placingUid = null; state.placing = p.id; state.placingFlip = Boolean(p.flip); state.selected = null; state.hover = null; }
       if (act === 'del') toBin(zone, p);
       if (act === 'stock') { toStock(zone, p); toast(`«${item?.name || ''}» — у 🎒 Куплене`, zone); }
       renderScene(zone); renderMenu(); layout();
@@ -2344,7 +2969,7 @@
     return [...state.draft[zone]].reverse().sort((a, b) => Number(Boolean(byId.get(a.id)?.flat)) - Number(Boolean(byId.get(b.id)?.flat))).find(p => {
       const item = byId.get(p.id);
       if (!item) return false;
-      if (pos.wall) return p.wall === pos.wall && pos.k >= p.k && pos.k < p.k + item.fw;
+      if (pos.wall) return wallContains(item,p,pos);
       if (p.wall) return false;
       return cellsOf(item, p.flip).some(([a, b]) => pos.i === p.i + a && pos.j === p.j + b);
     });
@@ -2360,7 +2985,7 @@
   // прибрати річ у «Куплене» — не продається, лишається вашою
   function toStock(zone, p) {
     state.draft[zone] = state.draft[zone].filter(x => x.uid !== p.uid);
-    state.draft.stock.push({uid: p.uid, id: p.id, ...(wonUids().has(p.uid) ? {from: 'wheel'} : {})});
+    state.draft.stock.push({uid: p.uid, id: p.id, ...(wonSource(p.uid) ? {from: wonSource(p.uid)} : {})});
     if (state.selected === p.uid) state.selected = null;
   }
   function paintCell(zone, pos) {
@@ -2413,9 +3038,10 @@
       const mp = state.draft[zone].find(x => x.uid === state.moving);
       const item = mp && byId.get(mp.id);
       if (!item) { state.moving = null; return; }
-      const p = item.place === 'wall' ? {wall: pos.wall, k: pos.k} : {i: pos.i, j: pos.j};
-      if (!fits(zone, item, p, mp.flip, mp.uid)) return;
-      delete mp.wall; delete mp.k; delete mp.i; delete mp.j;
+      if ((item.place === 'wall') !== Boolean(pos.wall)) return;
+      if (!fits(zone,item,pos,mp.flip,mp.uid)) return;
+      const p = item.place === 'wall' ? wallPlacement(cfgOf(zone),item,pos,mp.flip) : {i:pos.i,j:pos.j};
+      delete mp.wall; delete mp.k; delete mp.i; delete mp.j; delete mp.wallLift;
       Object.assign(mp, p);
       state.moving = null; state.moveUndoFlip = null; state.moveUndoSide = null;
       renderScene(zone); renderMenu();
@@ -2423,9 +3049,9 @@
     }
     const placing = state.placing ? byId.get(state.placing) : null;
     if (placing) {
-      const p = placing.place === 'wall' ? {wall: pos.wall, k: pos.k} : {i: pos.i, j: pos.j};
       const flip = Boolean(state.placingFlip);
-      if (!fits(zone, placing, p, flip)) return;
+      if ((placing.place === 'wall') !== Boolean(pos.wall) || !fits(zone,placing,pos,flip)) return;
+      const p = placing.place === 'wall' ? wallPlacement(cfgOf(zone),placing,pos,flip) : {i:pos.i,j:pos.j};
       // з «Куплене» — та сама річ (той самий uid), тож не купується вдруге
       const fromStock = state.placingUid && state.draft.stock.find(s => s.uid === state.placingUid && s.id === placing.id);
       if (fromStock) state.draft.stock = state.draft.stock.filter(s => s !== fromStock);
@@ -2442,7 +3068,7 @@
     const hit = [...state.draft[zone]].reverse().sort((a, b) => Number(Boolean(byId.get(a.id)?.flat)) - Number(Boolean(byId.get(b.id)?.flat))).find(p => {
       const item = byId.get(p.id);
       if (!item) return false;
-      if (pos.wall) return p.wall === pos.wall && pos.k >= p.k && pos.k < p.k + item.fw;
+      if (pos.wall) return wallContains(item,p,pos);
       if (p.wall) return false;
       return cellsOf(item, p.flip).some(([a, b]) => pos.i === p.i + a && pos.j === p.j + b);
     });
@@ -2498,18 +3124,18 @@
     if (zone === 'office') for (let n = state.size.draft + 1; n <= state.size.owned; n++) roomRefund += sellPrice(ROOM_UPGRADES[n] || 0);
     if (zone === 'home') for (let n = state.plot.draft.n; n < state.plot.owned.n; n++) plotRefund += sellPrice(plotUpgradePrice(n));
     // види дому — як оздоблення: куплений лишається вашим
-    let view = null, viewSold = [];
+    let view = null, viewSold = [], viewQuote = [];
     if (zone === 'home') {
       const O = new Set(state.lib.owned.view), D = new Set(state.lib.draft.view);
-      const nb = [...D].filter(id => !O.has(id)).map(viewOf);
-      if (nb.length) view = {name: nb.map(v => v.name).join(', '), price: nb.reduce((s, v) => s + v.price, 0), refund: 0};
-      viewSold = [...O].filter(id => !D.has(id)).map(id => ({name: viewOf(id).name, refund: sellPrice(viewOf(id).price)}));
+      const nb = [...D].filter(id => !O.has(id) && id!=='sky').map(viewOf);
+      viewQuote = nb.map(v=>({id:v.id,...viewCost(v)}));
+      if(nb.length) view={name:nb.map(v=>v.name).join(', '),cost:viewQuote.reduce((sum,v)=>{currencyKeys.forEach(k=>sum[k]+=v[k]);return sum;},zeroViewCost())};
     }
-    const buy = {usd: room + finishes.reduce((s, f) => s + f.price, 0) + covers.buy + plot + (view?.price || 0) + fences.buy, pies: 0};
-    const refund = {usd: finSold.reduce((s, f) => s + f.refund, 0) + viewSold.reduce((s, v) => s + v.refund, 0) + covers.refund + fences.refund + plotRefund + roomRefund, pies: 0};
-    bought.forEach(i => { buy.usd += i.cost.usd; buy.pies += i.cost.pies; });
+    const buy = {usd: room + finishes.reduce((s, f) => s + f.price, 0) + covers.buy + plot + (view?.cost.usd || 0) + fences.buy, pies: view?.cost.pies||0, frozenPies:view?.cost.frozenPies||0};
+    const refund = {usd: finSold.reduce((s, f) => s + f.refund, 0) + covers.refund + fences.refund + plotRefund + roomRefund, pies: 0};
+    bought.forEach(i => { buy.usd += i.cost.usd; buy.pies += i.cost.pies; buy.frozenPies += i.cost.frozenPies||0; });
     sold.forEach(i => { refund.usd += sellPrice(i.cost.usd); refund.pies += sellPrice(i.cost.pies); });
-    return {bought, sold, room, roomRefund, finishes, finSold, covers, plot, plotRefund, view, viewSold, fences, buy, refund, net: {usd: buy.usd - refund.usd, pies: buy.pies - refund.pies}};
+    return {bought, sold, room, roomRefund, finishes, finSold, covers, plot, plotRefund, view, viewSold, viewQuote, fences, buy, refund, net: {usd: buy.usd - refund.usd, pies: buy.pies - refund.pies, frozenPies:buy.frozenPies}};
   }
 
   // ---------- меню ----------
@@ -2549,7 +3175,7 @@
     state.group[zone] = group;
     // сортування за ціною: за замовчуванням від дешевих; спершу речі за $, потім за 🥧 (валюти не змішуємо)
     const dir = state.sortDesc ? -1 : 1;
-    const byPrice = (a, b) => ((a.cur === 'pies') - (b.cur === 'pies')) || dir * ((a.cost.usd || a.cost.pies) - (b.cost.usd || b.cost.pies));
+    const byPrice = (a, b) => dir*(a.cost.usd-b.cost.usd||a.cost.pies-b.cost.pies||(a.cost.frozenPies||0)-(b.cost.frozenPies||0));
     // «🎒 Куплене»: ваші речі, що зараз ніде не стоять (по одній картці на модель, з кількістю) + безкоштовні від профсоюзу
     const zoneOk = it => it && !it.hidden && (it.zone === zone || it.zone === 'both');
     const stockBy = new Map();
@@ -2575,7 +3201,7 @@
     const sel = state.selected && state.draft[zone].find(p => p.uid === state.selected);
     const selItem = sel && byId.get(sel.id);
     const selOwned = sel && state.owned[zone].some(p => p.uid === sel.uid);
-    const net = c.net, short = {usd: net.usd > balUsd(), pies: net.pies > balPies()};
+    const net = c.net, short = homeShort(c), blocked = Object.values(short).some(Boolean);
     // оздоблення офісу / налаштування ділянки — у панельці вгорі своєї панелі (згортається)
     // склад парканів / покриття (скільки лежить після поточних змін) і «💰» для ручного продажу
     const fInv = zone === 'home' ? invCalc('fence').res : {}, cInv = zone === 'home' ? invCalc('cover').res : {};
@@ -2610,13 +3236,13 @@
         ${rs < ROOM_MAX ? `<button type="button" data-act="grow" class="buy" title="Розширити кімнату до ${rs + 1}×${rs + 1}">⬆ Розширити ${money(ROOM_UPGRADES[rs + 1])}</button>` : '<span style="color:#888">максимум</span>'}
         ${rs > ROOM_BASE ? `<button type="button" data-act="shrink" class="sell" title="${rs > state.size.owned ? 'Скасувати розширення' : `Продати частину офісу (до ${rs - 1}×${rs - 1}) за півціни`}">⬇ ${rs > state.size.owned ? 'Скасувати' : 'Продати'} +${money(roomSellGet)}</button>` : ''}`}</div>`;
     // зверху — ваш баланс (сталий), нижче — скільки витрачено цими змінами і який баланс буде після
-    const foot = `<div class="foot"><span class="money">Баланс: <b>${fmtUsd(balUsd())}</b> · <b>${fmtPies(balPies())}</b>
-        <br><span class="spent${net.usd < 0 || net.pies < 0 ? ' plus' : ''}">${net.usd <= 0 && net.pies <= 0 && (net.usd || net.pies) ? 'Повернеться' : 'Витрачено'}: <b>${spentText(net)}</b>${net.usd || net.pies ? ` <small>(баланс після: ${fmtUsd(balUsd() - net.usd)} · ${fmtPies(balPies() - net.pies)})</small>` : ''}</span></span>
+    const foot = `<div class="foot"><span class="money"><span class="kaz-home-wallet">Баланс: <b>${homeBalanceHtml()}</b></span>
+        <br><span class="spent${net.usd < 0 || net.pies < 0 ? ' plus' : ''}">${net.usd <= 0 && net.pies <= 0 && !net.frozenPies && (net.usd || net.pies) ? 'Повернеться' : 'Витрачено'}: <b>${viewMoneyHtml(net,false,' · ',true)}</b>${net.usd || net.pies || net.frozenPies ? ` <small>(баланс після: ${homeBalanceHtml(net)})</small>` : ''}</span></span>
         <span><button type="button" data-act="undo" ${UNDO.stack.length ? '' : 'disabled'} title="Відмінити останню дію (Ctrl+Z)">↶ Відмінити дію</button> <button type="button" data-act="cancel">Скасувати</button> <button type="button" data-act="preview">👁 Переглянути</button>
-        <button type="button" class="save" ${short.usd || short.pies ? 'disabled' : ''}>💾 Зберегти</button></span>
-        ${short.usd || short.pies ? `<span class="warn">Не вистачає ${[short.usd ? 'доларів' : '', short.pies ? 'пиріжків' : ''].filter(Boolean).join(' і ')}</span>` : ''}</div>`;
+        <button type="button" class="save" ${blocked ? 'disabled' : ''}>💾 Зберегти</button></span>
+        ${blocked ? `<span class="warn">${short.loading?'': 'Не вистачає '}${homeShortText(short)}</span>` : ''}</div>`;
     const fenceList = [...[...FENCES].sort((a, b) => dir * (a.price - b.price)), {id: 'erase', name: '🧽 Прибрати паркан', price: 0}];
-    const finishList = key => [...(key === 'wall' ? WALL_FINISHES : key === 'floor' ? FLOOR_FINISHES : HOME_VIEWS)].sort((a, b) => dir * (a.price - b.price));
+    const finishList = key => [...(key === 'wall' ? WALL_FINISHES : key === 'floor' ? FLOOR_FINISHES : availableHomeViews())].sort((a,b)=>key==='view'?dir*(viewCost(a).frozenPies-viewCost(b).frozenPies||viewCost(a).pies-viewCost(b).pies||viewCost(a).usd-viewCost(b).usd):dir*(a.price-b.price));
     const renderFenceCard = f => {
           // паркани: клік — пензель цього паркану (ще раз — сховати); на складі — «🎒 N шт.» і продаж за 50%
           const on = state.brush === 'fence:' + f.id, inv = fInv[f.id]?.inv || 0;
@@ -2629,10 +3255,11 @@
         };
     const renderFinishCard = (f, finKey) => {
           const cur = (finKey === 'view' ? state.view.draft : state.finish.draft[finKey]) === f.id, own = state.lib.draft[finKey].includes(f.id);
-          const prev = finKey === 'view' ? `url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="72" viewBox="0 120 451 270" preserveAspectRatio="xMidYMid slice">${viewSvg(f.id, 451, 340, 300).replace(/#/g, '%23')}</svg>`).replace(/%2523/g, '%23')}') center/cover` : finSw(f);
+          const prev = finKey === 'view' && f.id === 'bukovel-winter' ? bukovelPreview() : finKey === 'view' ? `url('data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="72" viewBox="0 120 451 270" preserveAspectRatio="xMidYMid slice">${viewSvg(f.id, 451, 340, 300).replace(/#/g, '%23')}</svg>`).replace(/%2523/g, '%23')}') center/cover` : finSw(f);
           return `<div class="isocard fincard${cur ? ' on' : ''}" data-fin="${f.id}" data-fkey="${finKey}" title="${esc(f.name)}">
             <div class="finprev" style="background:${prev}"></div><div class="n">${esc(f.name)}</div>
-            <div class="p">${cur && own ? '✓ зараз' : own ? '🎒 ваше' : f.price ? money(f.price) : '🎁 Профсоюзне $0'}</div>
+            <div class="p">${cur && own ? '✓ зараз' : own ? '🎒 ваше' : finKey==='view' ? (viewWalletReady()?(currencyKeys.some(k=>viewCost(f)[k])?viewMoneyHtml(viewCost(f)):'Безкоштовно'):'Ціна завантажується…') : f.price ? money(f.price) : '🎁 Профсоюзне $0'}</div>
+            ${finKey==='view'&&isAdmin()&&state.testMode&&f.id!=='sky'?`<button type="button" class="sw" data-view-price="${esc(f.id)}" ${viewWalletReady()?'':'disabled'}>✎ Ціна${viewWalletReady()?' · '+viewMoneyHtml(viewCost(f)):''}</button>`:''}
 </div>`;   // фарбування / підлога не продаються — куплене просто лишається вашим
         };
     const searchFinHtml = searching && !state.showStock ? groups.filter(g => FIN_G[g]).map(g => {
@@ -2644,7 +3271,7 @@
       ${foot}
       ${state.brush === 'eraser' ? '<div class="hint">🧽 Гумка: ведіть мишкою з натиснутою кнопкою — речі під курсором йдуть у кошик. Вимкнути — ще раз «🧽 Гумка» біля назви панелі.</div>' : ''}
       <div class="bar"><button type="button" data-wheel="${wheel.last || 'pies'}" class="sw wbtn" title="Колесо фортуни: спроба за 1 пиріжок або за ${fmtUsd(PIE_USD)} (вибір — у вікні колеса)">🎡 Колесо фортуни за 1 🥧 / $${PIE_USD / 1000}к</button>
-        <button type="button" data-act="won" class="sw" style="padding:5px 9px;white-space:nowrap;font-weight:bold" title="Усе, що ви виграли в колесі удачі (зручно для скріншота)">🎡 Виграш (${wonList().length})</button>
+        <button type="button" data-act="won" class="sw" style="padding:5px 9px;white-space:nowrap;font-weight:bold" title="Усі речі з подарунків та колеса удачі">🎁🎡 Виграш (${wonList().length})</button>
         <button type="button" data-act="bin" class="sw" style="padding:5px 10px;white-space:nowrap;font-weight:bold${state.bin.length ? ';border-color:#e03131;color:#c92a2a;background:#fff5f5' : ''}" title="Прибране з екрана: повернути на місце, у «Куплене» або продати">🗑 Кошик (${state.bin.length})</button>
         <button type="button" data-act="stock" class="sw${state.showStock ? ' on' : ''}" style="padding:5px 10px;white-space:nowrap;font-weight:bold" title="Ваші придбані речі, які зараз не виставлені, і безкоштовні від профсоюзу">🎒 Куплене (${stockCount})</button>
         <select${state.showStock ? ' disabled' : ''}>${groups.map(g => `<option${g === group ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select>
@@ -2652,7 +3279,7 @@
       <div class="bar searchbar"><input type="text" data-catalog-search value="${esc(searchValue)}" placeholder="${state.showStock ? 'Пошук у купленому…' : 'Пошук предметів у всіх категоріях…'}" aria-label="Пошук предметів" autocomplete="off" spellcheck="false"><button type="button" data-act="clearsearch" title="Очистити пошук" aria-label="Очистити пошук"${searchValue ? '' : ' disabled'}>✕</button></div>
       ${selItem ? `<div class="sel">Обрано: <b>${esc(selItem.name)}</b>
           <button type="button" data-act="flip">↔ Дзеркально</button>
-          <button type="button" data-act="remove">${wonSet.has(state.selected) ? '🎒 Прибрати (🎡 виграш не продається)' : `🗑 ${selOwned ? `Продати (+${costText(selItem, true)})` : 'Прибрати'}`}</button></div>`
+          <button type="button" data-act="remove">${wonSet.has(state.selected) ? '🎒 Прибрати (виграш не продається)' : `🗑 ${selOwned ? `Продати (+${costText(selItem, true)})` : 'Прибрати'}`}</button></div>`
         : `<div class="hint">${state.placing ? `Клацніть на ${byId.get(state.placing)?.place === 'wall' ? 'стіну' : 'вільну клітинку'}, щоб поставити «${esc(byId.get(state.placing)?.name || '')}». <button type="button" data-act="stop" style="padding:2px 8px;border:1px solid #bbb;border-radius:4px;background:#fff;cursor:pointer">✕ Досить ставити</button>` : 'Оберіть річ нижче, потім клацніть клітинку в кімнаті. Клік по речі в кімнаті — вибрати її.'}</div>`}
       <div class="testbar"${isAdmin() ? '' : ' hidden'}>
         <label style="cursor:pointer"><input type="checkbox" data-act="test" ${state.testMode ? 'checked' : ''}> 🛠 Редагувати каталог</label>
@@ -2668,17 +3295,14 @@
       <div class="isogrid${state.testMode && !finKey && !allCats ? ' test' : ''}">${allCats ? catCardsHtml(zone, groups.slice(1), FIN_G, finSw) : finKey === 'fence' ? fenceList.map(renderFenceCard).join('') : finKey ? finishList(finKey).map(f => renderFinishCard(f, finKey)).join('') : filteredItems.map(it => { const su = state.showStock ? stockBy.get(it.id) : null;
         return `<div class="isocard${state.placing === it.id && (state.placingUid || null) === (su ? su[0] : null) ? ' on' : ''}${state.testMode && it.ok ? ' ok' : ''}${it.hidden ? ' gone' : ''}" data-id="${esc(it.id)}"${su ? ` data-stock="${esc(su[0])}"` : ''}>
           ${state.testMode ? miniHtml(it, 230, 200, true) : miniHtml(it, MINI_W, MINI_H)}<div class="n">${!su && !it.free && haveN.get(it.id) ? `<span title="Уже є у вас: ${haveN.get(it.id)} шт. (можна купити ще)">🎒${haveN.get(it.id) > 1 ? `×${haveN.get(it.id)}` : ''}</span> ` : ''}${otherSide(it.id) ? '<span class="sides4" title="4 положення: ↔ дзеркально, ↕ інша сторона (кнопки над поставленою річчю)">↔↕</span> ' : ''}${esc(it.name)}${state.testMode && SIDE_B.has(it.id) ? ' <i style="color:#c92a2a">(сторона Б)</i>' : ''}</div>
-          <div class="p">${su ? `${state.draft.stock.some(s => s.id === it.id && s.from === 'wheel') ? '<span title="Виграно в колесі удачі">🎡</span> ' : ''}🎒 ваше${su.length > 1 ? ` × ${su.length}` : ''}` : costText(it)}</div>
+          <div class="p">${su ? `${(su.some(u => wonSource(u) === 'gift') ? '<span title="Випало з подарунка">🎁</span> ' : '') + (su.some(u => wonSource(u) === 'wheel') ? '<span title="Виграно в колесі удачі">🎡</span> ' : '')}🎒 ваше${su.length > 1 ? ` × ${su.length}` : ''}` : costText(it)}</div>
           ${su ? (su.find(u => !wonSet.has(u))
             ? `<button type="button" class="sellstock" data-sellstock="${esc(su.find(u => !wonSet.has(u)))}" title="Продати одну за півціни (гроші — при «Зберегти»)">💰 Продати за 50%<br><b>+${costText(it, true)}</b></button>`
-            : `<div class="c" style="color:#b07d00" title="Виграні в колесі речі не продаються">🎡 виграш · не продається<br>вартість ${costText(it)}</div>`) : ''}<div class="c">${it.place === 'wall' ? `стіна · ${it.fw} кл.` : `${it.fw}×${it.fd} кл.`}</div>
+            : `<div class="c" style="color:#b07d00" title="Виграні речі не продаються">виграш · не продається<br>вартість ${costText(it)}</div>`) : ''}<div class="c">${it.place === 'wall' ? `стіна · ${it.fw} кл.` : `${it.fw}×${it.fd} кл.`}</div>
           ${state.testMode ? `<div class="tst">
             <div class="full"><input data-tin="name" value="${esc(it.name)}" title="Назва (Enter — зберегти)" style="width:100%;box-sizing:border-box;padding:3px 5px;border:1px solid #bbb;border-radius:4px;font:inherit"></div>
             <div class="full"><select data-tin="group" title="Перенести в іншу категорію" style="width:100%;box-sizing:border-box;padding:3px 5px;border:1px solid #bbb;border-radius:4px;font:inherit">${allGroups().map(g => `<option${g === it.group ? ' selected' : ''}>${esc(g)}</option>`).join('')}</select></div>
-            ${it.cur === 'pies' ? '' : `<span>ціна $</span><span><input data-tin="price" type="number" min="0" step="1" value="${it.price}" style="width:5.5em;padding:2px 4px;border:1px solid #bbb;border-radius:4px;font:inherit"></span>`}
-            ${it.cur === 'pies' || it.plusPies ? `<span>ціна 🥧</span><span><input data-tin="${it.cur === 'pies' ? 'price' : 'pricePies'}" type="number" min="0" step="1" value="${it.cur === 'pies' ? it.price : it.pricePies}" style="width:5.5em;padding:2px 4px;border:1px solid #bbb;border-radius:4px;font:inherit"></span>` : ''}
-            <div class="full"><label style="cursor:pointer" title="Тільки пиріжки (без галочок — тільки долари)"><input type="checkbox" data-tin="pies" ${it.cur === 'pies' ? 'checked' : ''}> 🥧 за пиріжки</label></div>
-            <div class="full"><label style="cursor:pointer" title="І долари, і пиріжки"><input type="checkbox" data-tin="plusPies" ${it.plusPies ? 'checked' : ''}> ➕ пиріжки (і $, і 🥧)</label></div>
+            <div class="full"><button type="button" data-t="editprice" style="width:100%;padding:6px" ${SIDE_B.has(it.id)?'disabled':''}>✎ Редагувати ціну</button><div style="margin-top:4px">${costText(it)}</div><small>Долари · звичайні · заморожені</small></div>
             <div class="full"><label style="cursor:pointer" title="Безкоштовно для всіх"><input type="checkbox" data-tin="free" ${it.free ? 'checked' : ''}> 🎁 За рахунок профсоюза UCAA</label></div>
             ${it.place === 'wall' ? '' : it.standOf ? '<div class="full" style="color:#8a6542">🗄 варіант на підставці (прибрати — зняти галочку в оригіналі)</div>'
               : `<div class="full"><label style="cursor:pointer" title="Додає в список окрему річ «… на підставці»"><input type="checkbox" data-tin="stand" ${overrides[it.id + STAND_SUFFIX] ? 'checked' : ''}> 🗄 на підставці</label></div>`}
@@ -2775,6 +3399,7 @@
       const t = event.target.closest('[data-t]')?.dataset.t;
       if (state.testMode && t) {
         const id = card.dataset.id, item = byId.get(id), d = Number(event.target.dataset.d || 0);
+        if (t === 'editprice') { editCatalogPrice(id); return; }
         if (t === 'editmodel') { if (item?.custom) modelEditor(item.custom); return; }
         const o = overrides[id] ||= {};
         if (t === 'fw') o.fw = Math.max(1, Math.min(9, item.fw + d));
@@ -2937,7 +3562,7 @@
     });
     // картки «Стіни» / «Підлога» у сітці: клік — застосувати (куплене раніше — безкоштовно)
     ui.querySelectorAll('.fincard').forEach(card => card.onclick = e => {
-      if (e.target.closest('[data-sellfin],[data-sellinv]')) return;
+      if (e.target.closest('[data-sellfin],[data-sellinv],[data-view-price]')) return;
       const key = card.dataset.fkey, id = card.dataset.fin;
       if (key === 'fence') { const b = 'fence:' + id; state.brush = state.brush === b ? null : b; state.placing = null; state.selected = null; renderMenu(); renderScene(zone); return; }
       if (key === 'view') { pick(state.lib.draft.view, state.view.draft, id, state.lib.owned.view); state.view.draft = id; renderScene(zone); renderMenu(); return; }
@@ -2945,10 +3570,11 @@
       state.finish.draft[key] = id;
       renderScene(zone); renderMenu();
     });
+    ui.querySelectorAll('[data-view-price]').forEach(b=>b.onclick=e=>{e.stopPropagation();editHomeViewPrice(b.dataset.viewPrice);});
     // ручний продаж (💰): оздоблення / вид — прибрати з «бібліотеки»; склад парканів / покриття — продати весь запас цього виду
     const sellIn = (sel, fn) => ui.querySelectorAll(sel).forEach(s => s.onclick = e => { e.stopPropagation(); fn(s); renderMenu(); });
     sellIn('[data-sellfin]', s => { const [key, id] = s.dataset.sellfin.split(':'); const L = state.lib.draft[key], i = L.indexOf(id); if (i >= 0 && state.finish.draft[key] !== id) L.splice(i, 1); toast('Буде продано при «Зберегти»', zone); });
-    sellIn('[data-sellview]', s => { const id = s.dataset.sellview, L = state.lib.draft.view, i = L.indexOf(id); if (i >= 0 && state.view.draft !== id) L.splice(i, 1); toast('Буде продано при «Зберегти»', zone); });
+    // Purchased views remain in the permanent library.
     sellIn('[data-sellinv]', s => { const [kind, id] = s.dataset.sellinv.split(':'); const m = state.lib.draft[kind === 'fence' ? 'sellFence' : 'sellCover']; m[id] = (m[id] || 0) + 9999; toast('Запас буде продано при «Зберегти»', zone); });
     ui.querySelectorAll('[data-act="zoom"]').forEach(b => b.onclick = () => {
       state.zoom.draft = Math.round(Math.max(0.5, Math.min(2.5, state.zoom.draft + Number(b.dataset.d))) * 10) / 10;
@@ -2997,7 +3623,7 @@
       title.innerHTML = `<span>${esc(ZONE_CFG[zone].title)}</span>` +
         (mine ? `<button class="isozone-btn" type="button"${state.editing ? ' style="visibility:hidden"' : ''}>${esc(ZONE_CFG[zone].button)}</button>` : '') +
         // виграш у колесі — бачать усі (щоб ділитись), тільки над «Дім»
-        (zone === 'home' && wonList().length && !state.editing ? `<button class="wonlink" type="button" title="Що цей пілот виграв у колесі удачі">🎡 Виграш (${wonList().length})</button>` : '');
+        (zone === 'home' && wonList().length && !state.editing ? `<button class="wonlink" type="button" title="Що цей пілот виграв у подарунках та колесі удачі">🎁🎡 Виграш (${wonList().length})</button>` : '');
       title.querySelector('.isozone-btn')?.addEventListener('click', () => openEdit(zone));
       title.querySelector('.wonlink')?.addEventListener('click', wonModal);
       if (CATALOG.length) renderScene(zone);
@@ -3026,7 +3652,8 @@
     state.editing = zone;
     state.preview = false; state.placing = null; state.selected = null; state.hover = null;
     UNDO.stack = []; UNDO.cur = null;   // історія дій — з нуля
-    render();
+    homeFrozenBalance=null;homeViewPrices=null;
+    render();refreshHomeWallet();
   }
   // ---------- чернетка в браузері: автозбереження раз на 30 с, перед закриттям вкладки — ще раз ----------
   const DRAFT_KEY = id => `devIsoDraft1:${id}`;
@@ -3079,6 +3706,7 @@
   }
   const dropDraft = () => { if (state.auth) localStorage.removeItem(DRAFT_KEY(state.auth)); lastDraftJson = ''; };
   setInterval(() => persistDraft(false), 30e3);
+  setInterval(()=>{if(state.editing&&!document.hidden)refreshHomeWallet();},30000);
   // закриття / перезавантаження вкладки: зберегти чернетку і, якщо є незбережене, — стандартне питання браузера «Покинути сторінку?»
   addEventListener('beforeunload', e => {
     if (!state.editing) return;
@@ -3233,6 +3861,7 @@
     } catch (e) { return 'default'; }
   }
   function setAuth(id, name, token) {
+    resetHeaderRewards();
     state.auth = id;
     state.loadedFor = undefined;                             // перечитати профіль з урахуванням входу
     localStorage.setItem(AUTH_KEY, id);
@@ -3289,37 +3918,38 @@
   }
 
   function ensureHeaderLogin() {
+    window.KazuarPilotCosmetics?.syncViewer?.();
     const head = document.querySelector('header.topline');
     if (!head) return;
     let box = head.querySelector('.devlogin');
     if (!box) { box = Object.assign(document.createElement('div'), {className: 'devlogin'}); head.appendChild(box); }
     const free = freeSpinNow();
-    const mode = state.auth ? `in:${state.auth}:${isAdmin() ? 'a' : ''}:${free ? 'f' : ''}:${missionHdr.on ? 'M' : 'm'}` : 'out';
+    const missionOn = missionHdr.auth === state.auth && missionHdr.on;
+    const missionReady = missionHdr.auth === state.auth && missionHdr.ready;
+    const mode = state.auth ? `in:${state.auth}:${isAdmin() ? 'a' : ''}:${free ? 'f' : ''}:${missionOn ? 'M' : 'm'}:${missionReady ? 'r' : ''}` : 'out';
     document.body.classList.toggle('ucaa-logged-in', !!state.auth);   // увійшли — кнопку «Як долучитись до UCAA?» у шапці ховаємо
     if (box.dataset.mode === mode) return;
     box.dataset.mode = mode;
     if (state.auth) {
       const av = localStorage.getItem(AUTH_AVA_KEY) || 'default';
       // з 🎡 рядок не влазить у 260 px — тоді коротко «(адм.)»
-      const adm = isAdmin() ? `<a class="adm" href="${API}/admin" target="_blank" rel="noopener" title="Адмінка сервера кабінету"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><path d="m9 12 2 2 4-4"/></svg>Адм.</a>` : '';
+      const adm = isAdmin() ? `<a class="adm" aria-label="Адмінка сервера кабінету" href="${API}/admin" target="_blank" rel="noopener" title="Адмінка сервера кабінету"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-12V5l-8-3-8 3v5c0 8 8 12 8 12z"/><path d="m9 12 2 2 4-4"/></svg>Адм.</a>` : '';
       // 🎯 місія (з 27.11.2026): «Моя місія» (є активна / запропонована) або «Взяти місію»; в адмінів коротко «Місія» — клік відкриває рулетку на «Флот і рейси»
-      const mis = `<a class="mis${missionHdr.on ? ' on' : ''}" href="#company" title="${missionHdr.on ? 'Ваша місія за пиріжки — відкрити' : 'Взяти місію за пиріжки (рулетка на «Флот і рейси»)'}">🎯 ${isAdmin() ? 'Місія' : missionHdr.on ? 'Моя місія' : 'Взяти місію'}</a>`;
+      const mis = `<a class="mis${missionOn ? ' on' : ''}${missionReady ? ' reward-ready' : ''}" href="#company" title="${missionOn ? 'Ваша місія за пиріжки — відкрити' : 'Взяти місію за пиріжки (рулетка на «Флот і рейси»)'}">🎯 ${isAdmin() ? 'Місія' : missionOn ? 'Моя місія' : 'Взяти місію'}</a>`;
       // 🎡 — є безкоштовна прокрутка на сьогодні: клік = свій профіль → «Облаштувати» → вікно колеса
-      const fw = free ? `<button type="button" class="fwheel" title="Сьогодні є безкоштовна прокрутка колеса фортуни — натисніть, щоб крутити"><img class="pieic" src="${WHEEL_ICON}" alt="🎡"></button>` : '';
       box.innerHTML = `<div class="me"><div class="devlogin-identity">
-        <img class="ava" alt="" src="https://newsky.app/api/pilot/avatar/${encodeURIComponent(av)}"
+        <img class="ava" data-kpg-avatar="${esc(state.auth)}" alt="" src="https://newsky.app/api/pilot/avatar/${encodeURIComponent(av)}"
           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://newsky.app/api/pilot/avatar/default'}">
-        <div class="devlogin-person"><b class="nm" title="${esc(localStorage.getItem(AUTH_NAME_KEY) || state.auth)}">${esc(localStorage.getItem(AUTH_NAME_KEY) || state.auth)}</b>
-          <span class="cap"><span class="capt">✈ ${esc(ROLE_TITLES[state.auth] || 'Пілот UCAA')}</span>${fw}${mis}${adm}</span></div></div>
-        <div class="row"><button type="button" class="whl" title="🎡 Колесо фортуни"><img class="pieic" src="${WHEEL_ICON}" alt="🎡"></button><button type="button" class="prof"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Мій профіль</button><button type="button" class="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5m5 5H3m11-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg>Вийти</button></div></div>`;
+        <div class="devlogin-person"><div class="devlogin-name-row"><b class="nm" data-kpg-name="${esc(state.auth)}" title="${esc(localStorage.getItem(AUTH_NAME_KEY) || state.auth)}">${esc(localStorage.getItem(AUTH_NAME_KEY) || state.auth)}</b>${adm}</div>
+          <span class="cap"><span class="capt">✈ ${esc(ROLE_TITLES[state.auth] || 'Пілот UCAA')}</span>${mis}</span></div></div>
+        <div class="row"><button type="button" class="whl${free ? ' reward-ready' : ''}" aria-label="Колесо фортуни" title="${free ? 'Є безкоштовна прокрутка колеса фортуни' : 'Колесо фортуни'}"><img class="pieic" src="${WHEEL_ICON}" alt="🎡"></button><button type="button" class="kg-gift-launch" title="Новорічний подарунок" aria-label="Новорічний подарунок">🎁</button><button type="button" class="prof" title="Мій профіль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Мій профіль</button><button type="button" class="view-settings" title="Налаштування" aria-label="Налаштування" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.6 2.4 2 .9 2.2-1.3 2.2 3.8-1.8 1.7v2.9l1.8 1.7-2.2 3.8-2.2-1.3-2 .9L14 21h-4l-.6-2.5-2-.9-2.2 1.3-2.2-3.8 1.8-1.7v-2.9L3 8.8 5.2 5l2.2 1.3 2-.9L10 3Z"/></svg></button><button type="button" class="out" title="Вийти" aria-label="Вийти"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17l5-5-5-5m5 5H3m11-8h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-5"/></svg></button></div></div>`;
       box.querySelector('.out').onclick = logout;
+      box.querySelector('.view-settings').onclick = () => window.KazuarPilotCosmetics?.openViewSettings();
       // аватарка в шапці → налаштування NewSky (там міняється аватарка)
       const avaImg = box.querySelector('.ava');
       avaImg.title = 'Змінити аватарку';
       avaImg.onclick = () => window.open('https://newsky.app/pilot/settings', '_blank', 'noopener');
       box.querySelector('.prof').onclick = () => { location.hash = `#profile/${encodeURIComponent(state.auth)}`; };
-      const fwb = box.querySelector('.fwheel');
-      if (fwb) fwb.onclick = openFreeWheel;
       box.querySelector('.whl').onclick = openFreeWheel;   // колесо завжди (значок біля ніка — лише коли є безкоштовна спроба)
       box.querySelector('.mis').onclick = async e => {
         e.preventDefault();
@@ -3344,7 +3974,7 @@
       return;
     }
     box.innerHTML = `<form method="post" action="#" autocomplete="on">
-      <span class="cap">✈ Вхід для пілотів</span>
+      <div class="kpg-guest-heading"><span class="cap">✈ Вхід для пілотів</span><button type="button" class="kpg-guest-settings" data-kpg-guest-settings title="Налаштування відображення" aria-label="Налаштування відображення" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.6 2.4 2 .9 2.2-1.3 2.2 3.8-1.8 1.7v2.9l1.8 1.7-2.2 3.8-2.2-1.3-2 .9L14 21h-4l-.6-2.5-2-.9-2.2 1.3-2.2-3.8 1.8-1.7v-2.9L3 8.8 5.2 5l2.2 1.3 2-.9L10 3Z"/></svg></button></div>
       <div class="row"><input name="username" type="text" autocomplete="username" placeholder="ID NewSky або нікнейм" required><span class="help" tabindex="0" aria-label="Що вводити?">?<span class="tip">
         <b>Логін</b> — ваш ID пілота NewSky (як в адресі профілю: #profile/…) або нікнейм, як у NewSky. Великі чи малі букви — неважливо.<br>
         <b>Пароль</b> — надсилає адміністратор в особисті NewSky. При першому вході сайт попросить змінити його на свій.</span></span></div>
@@ -3401,6 +4031,15 @@
   }
 
   function logout() {
+    // KAZUAR_AUDIT_LOGOUT_V1: preserve the token before clearing storage; no retry or extra polling.
+    try {
+      const auditToken = localStorage.getItem(TOKEN_KEY);
+      if (auditToken) {
+        fetch(API + '/audit/logout', {method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+auditToken},body:'{}',keepalive:true}).catch(()=>{});
+      }
+    } catch (_) {}
+
+    resetHeaderRewards();
     Object.assign(state, {auth: null, editing: null, preview: false, changedThisSession: false, loadedFor: undefined});
     [AUTH_KEY, AUTH_NAME_KEY, AUTH_AVA_KEY, AUTH_ADMIN_KEY, TOKEN_KEY].forEach(k => { localStorage.removeItem(k); sessionStorage.removeItem(k); });
     sessionStorage.removeItem('devCabinetChanged');
@@ -3411,6 +4050,7 @@
   function save() {
     const zone = state.editing;
     const c = cart(zone);
+    if(Object.values(homeShort(c)).some(Boolean)){toast('Перевірте ціни та баланс.',zone);return;}
     const moved = JSON.stringify(state.draft[zone]) !== JSON.stringify(state.owned[zone]) || JSON.stringify(state.draft.stock) !== JSON.stringify(state.owned.stock) || (zone === 'office' && state.size.draft !== state.size.owned) || c.finishes.length > 0 || state.zoom.draft !== state.zoom.owned || c.covers.cells > 0 || (zone === 'home' && state.plot.draft.n !== state.plot.owned.n) || Boolean(c.view) || c.fences.segs > 0
       || JSON.stringify(state.finish.draft) !== JSON.stringify(state.finish.owned) || state.view.draft !== state.view.owned
       || JSON.stringify(state.lib.draft) !== JSON.stringify(libDraft(state.lib.owned));
@@ -3420,12 +4060,12 @@
     const lvl = n => n - PLOT_BASE.n + 1;
     // однакові речі — одним рядком «× N»
     const grouped = (list, half) => { const m = new Map(); list.forEach(i => { const k = i.id; m.set(k, {i, n: (m.get(k)?.n || 0) + 1}); });
-      return [...m.values()].map(({i, n}) => [`${esc(i.name)}${n > 1 ? ` × ${n}` : ''}`, half ? both({usd: sellPrice(i.cost.usd) * n, pies: sellPrice(i.cost.pies) * n}) : i.free ? '🎁 $0' : both({usd: i.cost.usd * n, pies: i.cost.pies * n})]); };
+      return [...m.values()].map(({i, n}) => [`${esc(i.name)}${n > 1 ? ` × ${n}` : ''}`, half ? both({usd: sellPrice(i.cost.usd) * n, pies: sellPrice(i.cost.pies) * n}) : i.free ? '🎁 $0' : viewMoneyHtml({usd: i.cost.usd * n, pies: i.cost.pies * n,frozenPies:(i.cost.frozenPies||0)*n})]); };
     buyRows.push(...grouped(c.bought, false));
     if (c.room) buyRows.push([`Розширення офісу до ${state.size.draft}×${state.size.draft}`, money(c.room)]);
     if (c.plot) buyRows.push([`Розширення ділянки до ${lvl(state.plot.draft.n)} рівня`, money(c.plot)]);
     c.finishes.forEach(f => buyRows.push([`${f.label}: «${esc(f.name)}»`, money(f.price)]));
-    if (c.view) buyRows.push([`Вид: «${esc(c.view.name)}»`, money(c.view.price)]);
+    if (c.view) buyRows.push([`Вид: «${esc(c.view.name)}»`, viewMoneyHtml(c.view.cost)]);
     if (c.covers.buy) buyRows.push([`Покриття землі (${c.covers.cells} кл.)`, money(c.covers.buy)]);
     if (c.fences.buy) buyRows.push([`Паркани`, money(c.fences.buy)]);
     sellRows.push(...grouped(c.sold, true));
@@ -3443,16 +4083,15 @@
       ...(c.covers.toInv ? [[`Покриття — на склад`, `${c.covers.toInv} кл.`]] : []), ...(c.covers.fromInv ? [[`Покриття зі складу (без оплати)`, `${c.covers.fromInv} кл.`]] : [])];
     const rowsHtml = (rows, plus) => `<div class="rows">${rows.map(([a, b]) => `<div class="r${plus ? ' plus' : ''}"><span>${a}</span><span>${plus ? '+' : ''}${b}</span></div>`).join('')}</div>`;
     const net = c.net;
-    const after = {usd: balUsd() - net.usd, pies: balPies() - net.pies};
     modal('Зберегти зміни', `
       ${buyRows.length ? `<div class="sec">🛒 Купуєте</div>${rowsHtml(buyRows)}` : ''}
       ${sellRows.length ? `<div class="sec">💰 Продаєте (за півціни)</div>${rowsHtml(sellRows, true)}` : ''}
       ${toStockN || fromStockN || invRows.length ? `<div class="sec">🎒 Куплене</div><div class="rows">${toStockN ? `<div class="r"><span>Прибрано без продажу</span><span>${toStockN} шт.</span></div>` : ''}${fromStockN ? `<div class="r"><span>Поставлено з купленого (без оплати)</span><span>${fromStockN} шт.</span></div>` : ''}${invRows.map(([a, b]) => `<div class="r"><span>${a}</span><span>${b}</span></div>`).join('')}</div>` : ''}
       ${state.bin.length ? `<div class="binwarn">⚠ У 🗑 кошику ${state.bin.length} шт. — їх буде <b>продано</b> за 50%. Не хочете продавати? <button type="button" data-openbin>Відкрити кошик</button></div>` : ''}
       ${!buyRows.length && !sellRows.length && !toStockN && !fromStockN && !invRows.length ? '<div>Тільки переставлено речі — нічого не купується і не продається.</div>' : ''}
-      <div class="sum"><span>Баланс зараз:</span><b>${fmtUsd(balUsd())} · ${fmtPies(balPies())}</b>
-        <span>${net.usd <= 0 && net.pies <= 0 && (net.usd || net.pies) ? 'Повернеться:' : 'Витрачено:'}</span><b class="${net.usd > 0 || net.pies > 0 ? 'neg' : 'pos'}">${spentText(net)}</b>
-        <span>Баланс після:</span><b>${fmtUsd(after.usd)} · ${fmtPies(after.pies)}</b></div>
+      <div class="sum"><span>Баланс зараз:</span><b>${homeBalanceHtml()}</b>
+        <span>${net.usd <= 0 && net.pies <= 0 && !net.frozenPies && (net.usd || net.pies) ? 'Повернеться:' : 'Витрачено:'}</span><b class="${net.usd > 0 || net.pies > 0 || net.frozenPies>0 ? 'neg' : 'pos'}">${viewMoneyHtml(net,false,' · ',true)}</b>
+        <span>Баланс після:</span><b>${homeBalanceHtml(net)}</b></div>
       <label>Пароль для підтвердження<input type="password" autocomplete="current-password" placeholder="Пароль"></label>`, '💾 Зберегти', async back => {
       const pw = back.querySelector('input[type="password"]').value;
       if (!pw) return 'Введіть пароль.';
@@ -3472,17 +4111,17 @@
       state.owned.stock = clone(state.draft.stock);
       if (zone === 'office') { state.size.owned = state.size.draft; state.finish.owned = {...state.finish.draft}; }
       if (zone === 'home') { state.zoom.owned = state.zoom.draft; state.cover.owned = {...state.cover.draft}; state.plot.owned = {...state.plot.draft}; state.view.owned = state.view.draft; state.fence.owned = {...state.fence.draft}; state.bin = []; }
-      state.spentUsd += net.usd; state.spent += net.pies;
+      state.spentUsd += net.usd-(c.view?.cost.usd||0); state.spent += net.pies-(c.view?.cost.pies||0); // View charges are added by server.
       // запис на сервер: новий стан + що куплено / продано і на скільки
-      const res = await pushAccount(state.auth, {zone, usd: net.usd, pies: net.pies, bought: c.bought.map(i => i.id), sold: c.sold.map(i => i.id),
-        extra: [c.room && 'office-size', c.plot && 'plot', c.finishes.length && 'finish', c.view && 'view', c.covers.buy && 'covers', c.fences.buy && 'fences'].filter(Boolean)});
+      const res = await pushAccount(state.auth, {zone, usd: net.usd, pies: net.pies, frozenPies:net.frozenPies, views:c.viewQuote.map(v=>v.id), bought: c.bought.map(i => i.id), sold: c.sold.map(i => i.id),
+        extra: [c.room && 'office-size', c.plot && 'plot', c.finishes.length && 'finish', c.view && 'view', c.covers.buy && 'covers', c.fences.buy && 'fences'].filter(Boolean)},c.viewQuote,c.bought.reduce((sum,i)=>sum+(i.cost.frozenPies||0),0));
       if (!res.ok) { Object.assign(state, snap); return `Не збережено: ${res.error}`; }
       localStorage.setItem(SAVE_KEY(state.auth), JSON.stringify(saveObj()));   // запасна копія в браузері
       Object.assign(state, {editing: null, preview: false, placing: null, selected: null, changedThisSession: true});
       sessionStorage.setItem('devCabinetChanged', '1');
       render();
       localStorage.removeItem(DRAFT_KEY(state.auth)); lastDraftJson = '';   // збережено — чернетка більше не потрібна
-      toast(net.usd || net.pies ? `Збережено ✓ ${signedBoth(net)}` : 'Збережено ✓', zone);
+      toast(net.usd || net.pies || net.frozenPies ? `Збережено ✓ ${signedBoth(net)}${net.frozenPies?' · '+net.frozenPies+' заморожених пиріжків':''}` : 'Збережено ✓', zone);
       return null;
     }, 'receipt');
     // «Відкрити кошик» з попередження: закриваємо чек і відкриваємо кошик
@@ -3498,31 +4137,54 @@
   const wheel = {data: null, tried: 0, busy: false, rot: {pies: 0, usd: 0}};
   // виграні речі пілота, чий профіль відкрито (сервер веде doc.wheel.won [{uid, id, t, wheel}])
   // + речі з «Куплене» з позначкою from: 'wheel', виграні до появи списку won (без дати)
+  // KAZUAR_GIFT_WINNINGS_V2
   function wonList() {
     const d = ACC.data[profilePilotId()];
-    const won = d?.wheel?.won || [], have = new Set(won.map(x => x.uid));
-    return [...(d?.stock || []).filter(s => s.from === 'wheel' && !have.has(s.uid)).map(s => ({uid: s.uid, id: s.id, t: null, wheel: ''})), ...won];
+    const won = Array.isArray(d?.wheel?.won) ? d.wheel.won : [];
+    const sources = new Map();
+    // Legacy records without dates can be recovered from the inventory.
+    for (const s of (d?.stock || [])) {
+      if (s.uid && (s.from === 'wheel' || s.from === 'gift'))
+        sources.set(s.uid, {uid: s.uid, id: s.id, t: null, wheel: s.from === 'gift' ? 'gift' : ''});
+    }
+    // The server's authoritative history stores both kinds of win in wheel.won.
+    for (const x of won) if (x.uid) {
+      const prior = sources.get(x.uid);
+      sources.set(x.uid, {...x, wheel: x.wheel || prior?.wheel || ''});
+    }
+    return [...sources.values()].sort((a,b) => String(a.t || '').localeCompare(String(b.t || '')));
   }
   function wonUids() { return new Set(wonList().map(x => x.uid)); }
+  function wonSource(uid) {
+    const x = wonList().find(w => w.uid === uid);
+    return x ? (x.wheel === 'gift' ? 'gift' : 'wheel') : null;
+  }
+  function wonHover(uid) {
+    const source = wonSource(uid);
+    return source === 'gift' ? '<br>🎁 Випало з подарунка' : source === 'wheel' ? '<br>🎡 Виграш у колесі удачі' : '';
+  }
   // «🎡 Мій виграш» — усі виграні речі однією сіткою (зручно для скріншота)
   function wonModal() {
     const won = [...wonList()].reverse();
     const where = new Map();
     [['office', 'в офісі'], ['home', 'вдома'], ['stock', 'у «Куплене»']].forEach(([k, label]) => (state.editing ? state.draft : state.owned)[k]?.forEach(p => where.set(p.uid, label)));
     const sum = won.reduce((s, x) => s + ((byId.get(x.id)?.cost.usd || 0) + (byId.get(x.id)?.cost.pies || 0) * PIE_USD), 0);
-    const cards = won.map(x => { const it = byId.get(x.id); if (!it) return '';
-      return `<div class="wwon${where.has(x.uid) ? '' : ' gone'}"><img src="${it.src}" alt=""><b>${esc(it.name)}</b><span>${costText(it)}</span>
-        <i>${x.t ? `${new Date(x.t).toLocaleDateString('uk-UA', {day: '2-digit', month: '2-digit'})} · ` : ''}${x.wheel ? `${x.wheel === 'pies' ? 'за 🥧' : 'за $'} · ` : ''}${where.get(x.uid) || 'продано'}</i></div>`; }).join('');
-    modal(`🎡 Виграш у колесі: ${esc(profileName())}`, won.length
+    const cards = won.map(x => {
+      const it = byId.get(x.id);
+      const source = x.wheel === 'gift' ? '🎁 З подарунка' : x.wheel === 'pies' ? '🎡 За 🥧' : x.wheel === 'usd' ? '🎡 За $' : x.wheel === 'free' ? '🎡 Безкоштовний прокрут' : '🎡 Колесо удачі';
+      const date = x.t ? `${new Date(x.t).toLocaleDateString('uk-UA', {day: '2-digit', month: '2-digit'})} · ` : '';
+      return `<div class="wwon${where.has(x.uid) ? '' : ' gone'}">${it ? `<img src="${esc(it.src)}" alt="">` : ''}<b>${esc(it?.name || x.id || 'Предмет')}</b>${it ? `<span>${costText(it)}</span>` : ''}<i>${date}${source} · ${where.get(x.uid) || 'не розміщено'}</i></div>`;
+    }).join('');
+    modal(`🎁🎡 Виграні речі: ${esc(profileName())}`, won.length
       ? `<div class="note">Усього ${won.length} шт. на ~${fmtUsd(sum)}.</div><div class="wwongrid">${cards}</div>`
-      : '<div class="note">Поки нічого не виграно — крутніть колесо 🎡</div>', 'Закрити', () => null, 'receipt wide');
+      : '<div class="note">Поки нічого не виграно — відкрийте подарунок 🎁 або крутніть колесо 🎡</div>', 'Закрити', () => null, 'receipt wide');
     const b = [...document.querySelectorAll('.devauth-back')].pop();
     const c = b?.querySelector('[data-act="cancel"]');
     if (c) c.hidden = true;
   }
   // список призів для сервера: усе з каталогу, що можна купити (без видалених, безкоштовних, «на підставці», сторони Б)
   async function pushPrizePool() {
-    const items = CATALOG.filter(c => !c.hidden && !c.free && !c.standOf && !SIDE_B.has(c.id) && (c.cost.usd + c.cost.pies) > 0)
+    const items = CATALOG.filter(c => !giftWheelExcluded(c.id) && !c.hidden && !c.free && !c.standOf && !SIDE_B.has(c.id) && !c.cost.frozenPies && (c.cost.usd + c.cost.pies) > 0)
       .map(c => ({id: c.id, group: c.group, usd: c.cost.usd, pies: c.cost.pies}));
     const res = await api('/prize-pool', {items});
     if (!res.ok) { toast(`⚠ ${res.error}`, state.editing); return; }
@@ -3538,8 +4200,9 @@
     const ov = existing ? overrides[existing.id] || {} : {};
     const m = existing ? {...existing} : {id: '', name: '', group: groupsAll[0], zone: 'office', place: 'floor', flat: false, fw: 2, fd: 2, usd: 1000};
     // ціна: $ (з каталогу) / 🥧 / $ + 🥧 — як галочки на картці (overrides: pies, price, plusPies, pricePies)
-    m.cur = ov.pies ? 'pies' : ov.plusPies ? 'both' : 'usd';
-    m.pies = ov.pies ? ov.price ?? 1 : ov.plusPies ? ov.pricePies ?? 1 : 1;
+    m.usd = ov.pies ? 0 : ov.price ?? m.usd;
+    m.pies = ov.pies ? ov.price ?? 1 : ov.plusPies ? ov.pricePies ?? 1 : 0;
+    m.frozenPies = ov.frozenPies || 0;
     let mirror = false, trimmed = null;                 // trimmed — canvas з обрізаними прозорими краями (оригінальні пікселі)
     // «викривити під стіну»: пласку (фронтальну) картинку нахиляємо як ліву стіну (−26,565°, права частина вище); на правій стіні сайт сам віддзеркалює
     let skew = false;
@@ -3800,9 +4463,9 @@
           <span>Клітинки</span><span class="mcells">${m.place === 'wall' ? `ширина ${cellBtns('fw')}` : `↗ fw ${cellBtns('fw')} &nbsp; ↖ fd ${cellBtns('fd')}`}</span>
           ${m.place === 'wall' ? '' : `<span></span><label style="cursor:pointer" title="Для пласкої картинки «зверху» (килим, мат, плитка): натягнути на клітинки підлоги. Уже ізометричну модель — не ставте галочку."><input type="checkbox" class="mskew" ${skew ? 'checked' : ''} ${trimmed ? '' : 'disabled'}> ⬦ Покласти на підлогу (якщо картинка пласка — килим, мат)${trimmed ? '' : ' — спершу виберіть картинку'}</label>
           <span></span><label style="cursor:pointer"><input type="checkbox" class="mf" data-k="flat" ${m.flat ? 'checked' : ''}> пласка (килим, доріжка — на неї можна ставити меблі)</label>`}
-          <span>Валюта</span><select class="mf" data-k="cur">${opt('usd', m.cur, 'Тільки $')}${opt('pies', m.cur, 'Тільки 🥧 пиріжки')}${opt('both', m.cur, '$ і 🥧 разом')}</select>
-          ${m.cur !== 'pies' ? `<span>Ціна $</span><input class="mf" data-k="usd" type="number" min="0" step="10" value="${m.usd}" style="width:8em">` : ''}
-          ${m.cur !== 'usd' ? `<span>Ціна 🥧</span><input class="mf" data-k="pies" type="number" min="0" step="1" value="${m.pies}" style="width:8em">` : ''}
+          <span>Долари ($)</span><input class="mf" data-k="usd" type="number" min="0" max="1000000000" step="1" value="${m.usd}" style="width:8em">
+          <span>Звичайні пиріжки</span><input class="mf" data-k="pies" type="number" min="0" max="1000000" step="1" value="${m.pies}" style="width:8em">
+          <span>Заморожені пиріжки</span><input class="mf" data-k="frozenPies" type="number" min="0" max="1000000" step="1" value="${m.frozenPies}" style="width:8em">
           <div style="grid-column:1/-1;font-size:12px;color:#555;line-height:1.45;margin-top:4px">Після збереження модель одразу з'явиться в каталозі в усіх (картинка — з сервера). Потім її можна підправити на картці в «🛠 Редагувати каталог».<br>
             Щоб картинка йшла з сайту: ${blobR ? '<b>⬇ Скачати</b> під обома мініатюрами (2 файли)' : '<b>⬇ Скачати WebP</b>'} → завантажити у папку <b>${CUSTOM_DIR}</b> репозиторію сайту на GitHub → <b>🔍 Перевірити на GitHub</b>.</div>
           <div class="mgh" style="grid-column:1/-1;font-size:12px">${m.gh ? '✓ Картинка вже є на GitHub — береться з сайту' : ''}</div>
@@ -3884,11 +4547,12 @@
       };
       body.querySelector('.msave').onclick = async e => {
         if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(m.id)) { toast('⚠ ID: латиниця, цифри, дефіс (3–60)'); return; }
+        if(!validViewCost({usd:m.usd,pies:m.pies,frozenPies:m.frozenPies})){toast('⚠ Перевірте ціни: тільки цілі невід’ємні числа.');return;}
         if (!existing && byId.has(m.id)) { toast('⚠ Модель з таким ID уже є'); return; }
         e.target.disabled = true;
         const item = {id: m.id, name: m.name || m.id, group: m.group, zone: m.zone, place: m.place, flat: m.place === 'wall' ? false : m.flat,
           fw: m.fw, fd: m.place === 'wall' ? 0 : m.fd, w: Math.round(m.w), h: Math.round(m.h), ax: Math.round(m.ax * 10) / 10, ay: Math.round(m.ay * 10) / 10,
-          usd: m.cur === 'pies' ? 0 : m.usd, gh: Boolean(m.gh)};
+          usd: m.usd, gh: Boolean(m.gh)};
         // стіна з нахилом — ще й картинка для правої стіни (не дзеркало, а нахил в інший бік)
         const blobR = blob && anySkew() ? await toBlob(outCanvas('R')) : null;
         const res = await api('/custom-item', {item, ...(blob ? {image: await blobToData(blob)} : {}), ...(blobR ? {imageRight: await blobToData(blobR)} : {}), ...(blob && !blobR ? {noRight: true} : {})});
@@ -3898,8 +4562,7 @@
         // ціна в 🥧 — як галочки на картці (overrides); розмір і місце — у самій моделі, тому старі зсуви/масштаб скидаємо
         const o = {...(overrides[m.id] || {})};
         ['pies', 'price', 'plusPies', 'pricePies', 'fw', 'fd', 'dx', 'dy', 'scale'].forEach(k => delete o[k]);
-        if (m.cur === 'pies') Object.assign(o, {pies: true, price: Math.max(0, Math.round(m.pies))});
-        if (m.cur === 'both') Object.assign(o, {plusPies: true, pricePies: Math.max(0, Math.round(m.pies)), price: Math.round(m.usd)});
+        writeCatalogPrice(o,{usd:m.usd,pies:m.pies,frozenPies:m.frozenPies});
         if (Object.keys(o).length) overrides[m.id] = o; else delete overrides[m.id];
         saveOverrides([m.id]);
         const ci = res.data.item, fresh = customToCatalog(ci);
@@ -3916,7 +4579,9 @@
   }
   async function loadWheel() {
     wheel.tried = Date.now();
+    const auth = state.auth, token = localStorage.getItem(TOKEN_KEY);
     const res = await api(`/wheel?salary=${Math.round(baseUsd())}`);
+    if (state.auth !== auth || localStorage.getItem(TOKEN_KEY) !== token) return {ok: false, status: 0, data: {}, error: 'Сесію змінено'};
     if (res.ok) wheel.data = res.data;
     return res;
   }
@@ -3925,7 +4590,12 @@
     const cash = (o.cash || []).map(c => ({group: `💵 ${fmtUsd(c.usd)}`, p: c.p, cash: c.usd}));   // сектори «просто гроші»
     // кути секторів — ТІЛЬКИ для малюнка (шанси вибирає сервер, вони не змінюються): розмір ∝ √шансу, мінімум MIN°,
     // тож видно підписи всіх категорій, а сектор із більшим шансом завжди більший (або рівний) за сектор із меншим
-    const list = [...o.cats, cons, ...cash];
+    const gifts = (o.gifts || []).map(g => ({group: `🎁 ${g.quantity} подарун${g.quantity === 5 ? 'ків' : 'ки'}`, p:g.p, gifts:g.quantity}));
+    // Keep gift sectors separated around the entire circle, including the wraparound.
+    const regular = [...o.cats, cons, ...cash];
+    const list = gifts.length ? gifts.flatMap((gift, i) => [gift,
+      ...regular.slice(Math.floor(i * regular.length / gifts.length), Math.floor((i + 1) * regular.length / gifts.length))
+    ]) : regular;
     const MIN = Math.min(9, 300 / Math.max(1, list.length));
     let v = list.map(c => Math.sqrt(Math.max(0, c.p)));
     const fixed = new Set();
@@ -3946,7 +4616,7 @@
     cats.forEach((c, n) => {
       const a = c.a0, a1 = c.a1, da = a1 - a;
       const [x0, y0] = pt(a, R - 3), [x1, y1] = pt(a1, R - 3);
-      const col = c.cons ? '#dee2e6' : c.cash ? '#40c057' : WHEEL_COLORS[n % WHEEL_COLORS.length];
+      const col = c.cons ? '#dee2e6' : c.cash ? '#40c057' : c.gifts ? '#f1a6d1' : WHEEL_COLORS[n % WHEEL_COLORS.length];
       out += da >= 359.9 ? `<circle cx="${R}" cy="${R}" r="${R - 3}" fill="${col}"/>`
         : `<path d="M${R} ${R}L${x0.toFixed(2)} ${y0.toFixed(2)}A${R - 3} ${R - 3} 0 ${da > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${col}" stroke="#fff" stroke-width="1.5"/>`;
       if (da >= 4) {   // підпис уздовж радіуса (сектори тепер не менші за ~8°, тож підписані всі)
@@ -3987,14 +4657,14 @@
     // безкоштовна щоденна спроба (колесо за 🥧, нічого не списує); старий сервер її не знає — тоді кнопки нема
     const freeL = wheel.data?.limits?.free;
     const freeBtn = freeL ? (freeL.spinsLeft > 0
-      ? '<button type="button" class="wspin wfree" data-spin="pies" data-free="1" title="Раз на день для кожного пілота: колесо за 🥧, але нічого не списується">🎁 Крутити безкоштовно</button>'
+      ? '<button type="button" class="wspin wfree" data-spin="pies" data-free="1" title="Щоденна спроба, потім накопичені прокрути з подарунків">🎁 Крутити безкоштовно (' + freeL.spinsLeft + ')</button>'
       : '<button type="button" class="wspin wfree" disabled title="Наступна безкоштовна спроба — завтра з 00:00 UTC">🎁 Безкоштовна — завтра</button>') : '';
     body.innerHTML = `<div class="wstage" style="height:${D + 10}px"><div class="wwrap" style="width:${D}px;height:${D}px"><div class="wptr"></div>
         <div class="wrot" style="transform:rotate(${wheel.rot[w]}deg)">${wheelSvg(w, D)}</div></div></div>
       <div class="wctrl">${freeBtn}<button type="button" class="wspin" data-spin="pies">Крутити за 1 🥧</button>
         <button type="button" class="wspin" data-spin="usd">Крутити за $${PIE_USD / 1000}к</button>
         ${isAdmin() ? '<button type="button" class="wspin wdry" title="Тестова спроба: приз показується, але нічого не списується і нікуди не зараховується">🧪 Крутити як адмін</button>' : ''}</div>
-      <div class="wctrl"><span class="wleft">${freeL ? `🎁 Безкоштовна спроба: ${freeL.spinsLeft > 0 ? 'є 1 на сьогодні' : 'наступна завтра (з 00:00 UTC)'}<br>` : ''}${wheelLeftText('pies')}<br>${wheelLeftText('usd')}</span>
+      <div class="wctrl"><span class="wleft">${freeL ? `🎁 Безкоштовна спроба: ${freeL.spinsLeft > 0 ? `доступно ${freeL.spinsLeft} (з подарунків: ${freeL.giftSpins || 0})` : 'наступна завтра (з 00:00 UTC)'}<br>` : ''}${wheelLeftText('pies')}<br>${wheelLeftText('usd')}</span>
         <a href="#" class="wodds">Шанси</a><button type="button" class="wclose">Закрити</button></div>`;
     // колеса за 🥧 і за $ відрізняються лише сірим сектором (втішний приз) — перемальовуємо перед обертанням
     let shown = w;
@@ -4012,11 +4682,11 @@
   function oddsModal(w) {
     const o = wheel.data?.odds?.[w];
     if (!o) return;
-    const rows = wheelCats(w).map(c => `<div class="r"><span>${esc(c.group)}${c.n ? ` <i style="color:#888">(${c.n} шт., до ${fmtUsd(c.max)})</i>` : ''}</span><span>${(c.p * 100).toFixed(1).replace('.', ',')}%</span></div>`).join('');
+    const rows = wheelCats(w).map(c => `<div class="r"><span>${esc(c.group)}${c.n ? ` <i style="color:#888">(${c.n} шт., до ${fmtUsd(c.max)})</i>` : ''}</span><span>${(c.p * 100).toLocaleString('uk-UA',{minimumFractionDigits:1,maximumFractionDigits:2})}%</span></div>`).join('');
     modal(`🎡 Шанси: колесо ${w === 'pies' ? 'за 🥧' : 'за $'}`, `<div class="note">Спочатку колесо вибирає категорію, потім — річ з неї.
       Найчастіше випадають речі вартістю близько ставки (${fmtUsd(o.center || 0)}); дуже дешеві й дуже дорогі — рідко
       (річ удесятеро дешевша і вдесятеро дорожча за ставку мають однаковий шанс).
-      Половина спроб дає щонайменше ${fmtUsd(o.median || 0)}, у середньому — ${fmtUsd(o.ev)} (1 🥧 = ${fmtUsd(PIE_USD)}). Найгірший випадок — ${o.cons.usd ? fmtUsd(o.cons.usd) : `${o.cons.pies} 🥧`}, тобто просто обмін 🥧 ↔ $.
+      Половина спроб дає щонайменше ${fmtUsd(o.median || 0)}, у середньому — ${fmtUsd(o.ev)} (1 🥧 = ${fmtUsd(PIE_USD)}). ${o.gifts?.length ? "Вартість подарунків у цих оцінках не враховано; подарунки зараховуються на баланс подарунків." : ""} Втішний приз — ${o.cons.usd ? fmtUsd(o.cons.usd) : `${o.cons.pies} 🥧`}.
       Виграні речі — у «🎒 Куплене» з позначкою 🎡. Можуть бути дублі.</div><div class="rows">${rows}</div>`, 'Закрити', () => null, 'receipt');
     const b = [...document.querySelectorAll('.devauth-back')].pop();
     const c = b?.querySelector('[data-act="cancel"]');
@@ -4027,6 +4697,7 @@
     const id = profilePilotId();
     ACC.data[id] = doc;
     if (wheel.data) wheel.data.limits = limits;
+    ensureHeaderLogin();
     if (state.editing) {
       const s = prize.uid && (doc.stock || []).find(x => x.uid === prize.uid);
       if (s) { state.owned.stock.push({...s}); state.draft.stock.push({...s}); }
@@ -4036,6 +4707,17 @@
     } else { state.loadedFor = undefined; render(); }
   }
   // dry — «🧪 Крутити як адмін»: приз показується, але нічого не списується і не зараховується
+  window.KazuarWinterGiftBridge = {
+    itemInfo: id => { const it = byId.get(id); return it?.cost ? {name:it.name, price:viewCostText(it.cost), image:it.src} : null; },
+    canOpen: () => Boolean(state.auth) && !state.editing && !wheel.busy && !document.querySelector('.wheelover'),
+    apply: (doc, token) => {
+      if (!doc || doc.pilotId !== state.auth || localStorage.getItem(TOKEN_KEY) !== token) return;
+      ACC.data[doc.pilotId] = doc;
+      wheel.data = null; freeCheck = {at:0,auth:null};
+      if (!state.editing && profilePilotId() === doc.pilotId) { state.loadedFor = undefined; render(); }
+      ensureHeaderLogin(); checkFreeSpin();
+    }
+  };
   async function spinIn(back, w, dry = false, free = false) {
     if (wheel.busy) return;
     const id = profilePilotId();
@@ -4044,14 +4726,16 @@
     const btns = [...body.querySelectorAll('button')];
     const wasOff = btns.map(b => b.disabled);
     wheel.busy = true; btns.forEach(b => { b.disabled = true; });
+    const spinToken = localStorage.getItem(TOKEN_KEY);
     const res = await api('/spin', {wheel: w, salaryUsd: Math.round(baseUsd()), piesEarned: basePies(), ...(dry ? {test: true} : {}), ...(free ? {free: true} : {})});
     if (!res.ok) { wheel.busy = false; btns.forEach((b, i) => { b.disabled = wasOff[i]; }); toast(`⚠ ${res.error}`); return; }
-    const {prize, doc, limits} = res.data;
-    if (!dry) applySpin(doc, prize, limits);
+    if (spinToken !== localStorage.getItem(TOKEN_KEY) || id !== profilePilotId()) { wheel.busy = false; back.remove(); return; }
+    const {prize, doc, limits, giftBalance} = res.data;
+    if (!dry) { applySpin(doc, prize, limits); if (Number.isSafeInteger(giftBalance)) window.dispatchEvent(new CustomEvent('kazuar-wheel-gifts',{detail:{balance:giftBalance,pilotId:doc.pilotId}})); }
     // колесо: зупиняємось на секторі категорії (випадкове місце всередині сектора)
     const cats = wheelCats(w);
     const cat = (prize.type === 'cons' ? cats.find(c => c.cons) : prize.type === 'cash' ? cats.find(c => c.cash === prize.usd)
-      : cats.find(c => c.group === prize.group)) || cats[0];
+      : prize.type === 'gifts' ? cats.find(c => c.gifts === prize.quantity) : cats.find(c => c.group === prize.group)) || cats[0];
     const span = cat.a1 - cat.a0, theta = cat.a0 + span * (0.15 + Math.random() * 0.7);
     const base = wheel.rot[w] - (wheel.rot[w] % 360);
     wheel.rot[w] = base + 360 * 6 + (360 - theta);
@@ -4059,10 +4743,10 @@
     rot.style.transition = 'transform 5s cubic-bezier(.1,.7,.1,1)';
     requestAnimationFrame(() => { rot.style.transform = `rotate(${wheel.rot[w]}deg)`; });
     await new Promise(r => setTimeout(r, 5300));
-    if (prize.type === 'cons' || prize.type === 'cash') { showPrize(back, w, null, prize, dry, free); return; }   // гроші / пиріжок — без стрічки
+    if (['cons','cash','gifts'].includes(prize.type)) { showPrize(back, w, null, prize, dry, free); return; }   // гроші / пиріжок — без стрічки
     // стрічка з предметами категорії (випадковий порядок, однакова ширина карток), зупиняється на виграші
     const CARD = 120, WIN_AT = 42, N = 50;
-    const pool = CATALOG.filter(c => c.group === prize.group && !c.hidden && !c.free && !c.standOf && !SIDE_B.has(c.id));
+    const pool = CATALOG.filter(c => !giftWheelExcluded(c.id) && c.group === prize.group && !c.hidden && !c.free && !c.standOf && !SIDE_B.has(c.id));
     const win = byId.get(prize.id) || pool[0];
     // без повторів: кожна річ категорії — один раз за «коло» (коло щоразу перемішане, на стику кіл — не підряд);
     // виграна річ — тільки одна, там, де зупиниться стрічка. Категорія з ≥50 речей — узагалі без повторів.
@@ -4092,10 +4776,11 @@
   function showPrize(back, w, item, prize, dry, free = false) {
     wheel.busy = false;
     const body = back.querySelector('.wbody');
+    const isGifts = prize.type === 'gifts';
     const isItem = item && !item.cash;                       // річ (а не гроші / пиріжок)
-    const got = (free ? '🎁 Безкоштовна спроба · ' : '') + (dry ? '🧪 Тест адміна — нічого не списано і не зараховано' : isItem ? `лежить у «🎒 Куплене» 🎡` : 'Зараховано на рахунок');
-    body.innerHTML = `<div class="wprize"><div class="wbig">${dry ? '🧪 Випало б:' : '🎉 Вам випало!'}</div>${item ? `<img src="${item.src}" alt="">` : ''}
-        <b>${isItem ? esc(item.name) : `${prize.usd ? fmtUsd(prize.usd) : `${prize.pies} 🥧`} на рахунок`}</b>
+    const got = (free ? '🎁 Безкоштовна спроба · ' : '') + (dry ? '🧪 Тест адміна — нічого не списано і не зараховано' : isItem ? `лежить у «🎒 Куплене» 🎡` : isGifts ? 'Зараховано на баланс подарунків' : 'Зараховано на рахунок');
+    body.innerHTML = `<div class="wprize"><div class="wbig">${dry ? '🧪 Випало б:' : '🎉 Вам випало!'}</div>${item ? `<img src="${item.src}" alt="">` : isGifts ? `<div style="font-size:42px;line-height:1.25">${'🎁'.repeat(prize.quantity)}</div>` : ''}
+        <b>${isItem ? esc(item.name) : isGifts ? `${prize.quantity} подарун${prize.quantity === 5 ? 'ків' : 'ки'}` : `${prize.usd ? fmtUsd(prize.usd) : `${prize.pies} 🥧`} на рахунок`}</b>
         <span>${isItem ? `Вартість: ${costText(item)} · ` : ''}${got}</span></div>
       <div class="wctrl"><button type="button" class="wspin">${dry ? '🧪 Ще раз як адмін' : '🎡 Ще раз'}</button><span class="wleft">${wheelLeftText(w)}</span><button type="button" class="wclose">Закрити</button></div>`;
     body.querySelector('.wspin').onclick = async () => {
@@ -4130,14 +4815,28 @@
   setTimeout(render, 500);
   // ---------- 🎡 у шапці: чи є сьогодні безкоштовна прокрутка (сервер /wheel → limits.free) ----------
   let freeCheck = {at: 0, auth: null};
+  function resetHeaderRewards() {
+    Object.assign(missionHdr, {on: false, ready: false, at: 0, auth: '', seq: missionHdr.seq + 1});
+    freeCheck = {at: 0, auth: null};
+    wheel.data = null;
+    wheel.tried = 0;
+  }
   // місія в шапці: є активна / запропонована → «Моя місія»; раз на 2 хв і після змін у рулетці
   function checkMissionHdr(force) {
     if (!state.auth) return;
     if (!force && missionHdr.auth === state.auth && Date.now() - missionHdr.at < 120e3) return;
-    Object.assign(missionHdr, {at: Date.now(), auth: state.auth});
+    const auth = state.auth, token = localStorage.getItem(TOKEN_KEY);
+    const seq = ++missionHdr.seq;
+    if (missionHdr.auth !== auth) Object.assign(missionHdr, {on: false, ready: false});
+    Object.assign(missionHdr, {at: Date.now(), auth});
     api('/missions/state').then(res => {
-      const on = Boolean(res.ok && (res.data.active || res.data.offered));
-      if (on !== missionHdr.on) { missionHdr.on = on; ensureHeaderLogin(); }
+      if (state.auth !== auth || localStorage.getItem(TOKEN_KEY) !== token || missionHdr.seq !== seq) return;
+      if (!res.ok) { missionHdr.ready = false; missionHdr.at = Date.now() - 105e3; ensureHeaderLogin(); return; }
+      const on = Boolean(res.data.active || res.data.offered);
+      const ready = res.data.canSpin === true && res.data.attempt === 1 && !on;
+      if (on !== missionHdr.on || ready !== missionHdr.ready) {
+        Object.assign(missionHdr, {on, ready}); ensureHeaderLogin();
+      }
     });
   }
   addEventListener('ucaa-missions-updated', () => checkMissionHdr(true));
@@ -4146,7 +4845,12 @@
     if (!state.auth || wheel.busy) return;
     if (freeCheck.auth === state.auth && Date.now() - freeCheck.at < 5 * 60e3) return;   // раз на 5 хв (і одразу після входу)
     freeCheck = {at: Date.now(), auth: state.auth};
-    loadWheel().then(() => ensureHeaderLogin());
+    const check = freeCheck;
+    loadWheel().then(res => {
+      if (freeCheck !== check || state.auth !== check.auth) return;
+      if (!res.ok) { wheel.data = null; freeCheck.at = Date.now() - 285e3; }
+      ensureHeaderLogin();
+    });
   }
   // клік по 🎡: свій профіль → «Облаштувати» (офіс) → вікно колеса
   async function openFreeWheel() {

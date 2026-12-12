@@ -1,3 +1,4 @@
+/* kpg-global-v1 */
 const DB_FILES = {
   archive: 'flights-archive.json',
   current: 'flights-current.json'
@@ -20,6 +21,7 @@ const app = {
   piesLedger: null,
   airportCoordinates: {},
   adCoordinates: {},
+  newskyAirportCoordinates: {},
   flights: [],
   referenceNow: null,
   period: 'today',
@@ -118,7 +120,7 @@ const profileHashPilotId = () => {
   return match ? decodeURIComponent(match[1]) : null;
 };
 const pilotProfileUrl = id => `pilot-cabinet.html#profile/${encodeURIComponent(id)}`;
-const dashboardPilotCellHtml = pilot => `<td class="dashboard-pilot-cell" data-pilot-id="${esc(pilot.id)}" role="button" tabindex="0"><span class="dashboard-pilot-card"><img class="dashboard-pilot-avatar" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"><span class="dashboard-pilot-name">${pilotNameWithStreak(pilot)}</span></span></td>`;
+const dashboardPilotCellHtml = pilot => `<td class="dashboard-pilot-cell" data-pilot-id="${esc(pilot.id)}" role="button" tabindex="0"><span class="dashboard-pilot-card"><img class="dashboard-pilot-avatar" data-kpg-avatar="${esc(pilot.id)}" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"><span class="dashboard-pilot-name">${pilotNameWithStreak(pilot)}</span></span></td>`;
 const liveNewSkyAuthToken = 'UKR_uSTNynarbU8B8A61nvDLqmSl7Ji8xK';
 const bindDashboardPilotCells = () => {
   $$('.dashboard-pilot-cell').forEach(cell => {
@@ -317,7 +319,7 @@ function renderLiveDashboardRows() {
     const id = String(flight._id || flight.id || '');
     const flightNumber = String(flight.flightNumber || '—');
     const flightLink = id ? `https://newsky.app/flight/${encodeURIComponent(id)}` : 'https://newsky.app/';
-    return `<tr class="dashboard-live-row">
+    return `<tr class="dashboard-live-row" data-kpg-flight-pilot="${esc(flight.pilot?._id || flight.pilot?.id || flight.pilot?.pilot_id || '')}">
       <td>${liveFlightDateLabel(flight)}<span class="date-flight-meta"><span class="date-flight-time">${liveFlightTimeLabel(flight)}</span><a class="flight-number-link flight-number-${operation.key}" href="${flightLink}" target="_blank" rel="noopener" title="LIVE ${operation.label}">${esc(flightNumber)}</a></span></td>
       ${dashboardPilotCellHtml(pilot)}
       <td class="route"><span class="route-airports">${airportWithFlag(dep)} → ${airportWithFlag(arr)}</span><span class="route-duration">${liveFlightDurationLabel(flight)}</span></td>
@@ -650,11 +652,11 @@ function flightStreakBadge(pilotId, flights = app.flights, now = app.referenceNo
 function pilotNameWithStreak(pilot) {
   const name = String(pilot?.name || 'Пілот').trim();
   const badge = flightStreakBadge(pilot?.id);
-  if (!badge) return esc(name);
+  if (!badge) return `<span data-kpg-name="${esc(pilot?.id||'')}">${esc(name)}</span>`;
   const parts = name.split(/\s+/);
   const last = parts.pop() || name;
   const head = parts.join(' ');
-  return `${head ? `${esc(head)} ` : ''}<span class="pilot-name-tail">${esc(last)}${badge}</span>`;
+  return `${head ? `<span data-kpg-name="${esc(pilot?.id||'')}">${esc(head)}</span> ` : ''}<span class="pilot-name-tail"><span data-kpg-name="${esc(pilot?.id||'')}">${esc(last)}</span>${badge}</span>`;
 }
 
 function completedDateOf(flight) {
@@ -1812,7 +1814,7 @@ function renderPilotsCardsPage() {
     const awards = pilotCardAwardsHtml(pilot, period);
     const awardsBlock = awards ? `<div class="pilot-card-awards">${awards}</div>` : '';
     const lifetime = lifetimeRows.get(pilot.id) || pilot;
-    return `<article class="pilot-card" data-pilot-id="${esc(pilot.id)}"><div class="pilot-card-row pilot-card-row-open pilot-card-name"><span class="pilot-card-rank">#${index+1}</span> ${pilotNameWithStreak(pilot)}</div><div class="pilot-card-row pilot-card-row-open pilot-card-visual-row"><div class="pilot-card-main"><img class="pilot-card-avatar" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"></div><div class="pilot-card-stats"><div class="pilot-card-side">${pilot.completedFlights.length}<small>рейсів</small></div><div class="pilot-card-rating"><span class="rating-badge ${pilotCardsRatingClass(pilot.rating)}">${rating}</span></div><div class="pilot-card-side">${hours}<small>годин</small></div></div></div><div class="pilot-card-row pilot-card-row-open pilot-card-money">Прибуток АК: <span class="${pilot.companyProfit>=0?'positive':'negative'}">${money(pilot.companyProfit,true)}</span><br>Зарплата: ${money(pilot.salary)}</div><div class="pilot-card-row pilot-card-awards">${awards}</div><div class="pilot-card-row pilot-card-dates">Перший політ: ${lifetime.first?dateOf(lifetime.first).toLocaleDateString('uk-UA',{timeZone:'UTC'}):'—'}<br>Крайній політ: ${lifetime.last?dateOf(lifetime.last).toLocaleDateString('uk-UA',{timeZone:'UTC'}):'—'}</div></article>`;
+    return `<article class="pilot-card" data-pilot-id="${esc(pilot.id)}"><div class="pilot-card-row pilot-card-row-open pilot-card-name"><span class="pilot-card-rank">#${index+1}</span> ${pilotNameWithStreak(pilot)}</div><div class="pilot-card-row pilot-card-row-open pilot-card-visual-row"><div class="pilot-card-main"><img class="pilot-card-avatar" data-kpg-avatar="${esc(pilot.id)}" src="${esc(pilotAvatarUrl(pilot.avatar))}" alt="${esc(pilot.name)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://newsky.app/api/pilot/avatar/default'}"></div><div class="pilot-card-stats"><div class="pilot-card-side">${pilot.completedFlights.length}<small>рейсів</small></div><div class="pilot-card-rating"><span class="rating-badge ${pilotCardsRatingClass(pilot.rating)}">${rating}</span></div><div class="pilot-card-side">${hours}<small>годин</small></div></div></div><div class="pilot-card-row pilot-card-row-open pilot-card-money">Прибуток АК: <span class="${pilot.companyProfit>=0?'positive':'negative'}">${money(pilot.companyProfit,true)}</span><br>Зарплата: ${money(pilot.salary)}</div><div class="pilot-card-row pilot-card-awards">${awards}</div><div class="pilot-card-row pilot-card-dates">Перший політ: ${lifetime.first?dateOf(lifetime.first).toLocaleDateString('uk-UA',{timeZone:'UTC'}):'—'}<br>Крайній політ: ${lifetime.last?dateOf(lifetime.last).toLocaleDateString('uk-UA',{timeZone:'UTC'}):'—'}</div></article>`;
   }).join('') : `<div class="loading">За період «${esc(pilotCardsPeriodLabel(period))}» завершених рейсів немає</div>`}</div>`;
   $$('#pilotsView [data-pilots-period]').forEach(button => button.onclick = () => {
     app.pilotsPeriod = button.dataset.pilotsPeriod || 'all';
@@ -2446,6 +2448,7 @@ function openFlightInfo(flight, type) {
     body.innerHTML = pilotSalaryDetails(flight);
     arrangeSalaryDetails(body, flight);
   }
+  window.KazuarFlightReactions?.detail(body, flight);
   showCompanyLiveryDialog(dialog);
 }
 
@@ -2577,7 +2580,7 @@ function renderDashboardPilotFilter(completed) {
   const selected = app.dashboardPilotId ? counts.get(app.dashboardPilotId) : null;
   const button = $('#dashboardPilotFilterButton');
   const list = $('#dashboardPilotFilterList');
-  button.textContent = selected ? `${selected.name} ▾` : 'Пілот ▾';
+  button.innerHTML = selected ? `<span data-kpg-name="${esc(selected.id)}">${esc(selected.name)}</span> ▾` : 'Пілот ▾';
   button.title = selected ? `Фільтр: ${selected.name}` : 'Вибрати пілота';
   button.classList.toggle('active', Boolean(selected));
   list.innerHTML = `<button type="button" data-dashboard-pilot="" class="${selected?'':'active'}"><span>Усі пілоти</span><small>${completed.length} рейсів</small></button>${pilots.map(pilot => `<button type="button" data-dashboard-pilot="${esc(pilot.id)}" class="${pilot.id===app.dashboardPilotId?'active':''}"><span>${pilotNameWithStreak(pilot)}</span><small>${pilot.flights}</small></button>`).join('')}`;
@@ -2610,7 +2613,7 @@ function renderDashboardFlightsOld(completed) {
     const operation = flightOperation(flight);
     const payloadKind = flightPayloadKind(flight);
     const rating = flightRatingPresentation(flight);
-    return `<tr>
+    return `<tr data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}">
       <td>${formatFlightDateLabel(flight)}<span class="date-flight-meta"><span class="date-flight-time">${formatFlightCloseTime(flight)}</span><a class="flight-number-link flight-number-${operation.key}" href="https://newsky.app/flight/${encodeURIComponent(flight.id)}" target="_blank" rel="noopener" title="${operation.label}">${esc(flight.flightNumber||'—')}</a></span></td>
       ${dashboardPilotCellHtml(flight.pilot)}
       <td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + airportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + airportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + airportWithFlag(flight.arrival) + '</span></span>' : airportWithFlag(flight.departure) + ' → ' + airportWithFlag(flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times.durationMinutes)}</span></td>
@@ -2618,7 +2621,7 @@ function renderDashboardFlightsOld(completed) {
       <td><span class="payload-value" title="${payloadKind.label}">${esc(flightLoad(flight))}<span class="load-kind-icon" aria-hidden="true">${payloadKind.icon}</span></span></td>
       <td class="num rating-cell rating-detail" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="rating-badge ${rating.className}">${rating.label}</span><span class="landing-line">${landingStats(flight)}</span></td>
       <td class="finance-click-cell company-profit-detail ${profitVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${money(direct.companyProfit,true)}${profitVisual.notes.map(note=>`<span class="profit-incident-note ${note.className}">${esc(note.text)}</span>`).join('')}</td>
-      <td class="finance-click-cell pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${salaryAmountWithRewardsHtml(flight, direct.guaranteedBonus, direct.pilotSalary)}${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass||''}">${esc(salaryVisual.note)}</span>`:''}</td>
+      <td class="finance-click-cell pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} role="button" tabindex="0">${salaryAmountWithRewardsHtml(flight, direct.guaranteedBonus, direct.pilotSalary)}${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass||''}">${esc(salaryVisual.note)}</span>`:''}</td>
     </tr>`;
   }).join('') : '<tr><td colspan="8" class="loading">За вибраний період завершених рейсів немає</td></tr>';
   bindDashboardPilotCells();
@@ -2888,7 +2891,7 @@ function renderDashboardFlights(completed) {
     }));
     const completedRowsHtml = rows.length ? rows.map(row => {
       const flight = row.flight;
-      return `<tr>
+      return `<tr data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}">
         <td>${formatFlightDateLabel(flight)}<span class="date-flight-meta"><span class="date-flight-time">${formatFlightCloseTime(flight)}</span><a class="flight-number-link flight-number-${row.operation.key}" href="https://newsky.app/flight/${encodeURIComponent(flight.id)}" target="_blank" rel="noopener" title="${row.operation.label}">${esc(flight.flightNumber||'—')}</a></span></td>
         ${dashboardPilotCellHtml(flight.pilot)}
         <td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + airportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + airportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + airportWithFlag(flight.arrival) + '</span></span>' : airportWithFlag(flight.departure) + ' → ' + airportWithFlag(flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times.durationMinutes)}</span></td>
@@ -2896,7 +2899,7 @@ function renderDashboardFlights(completed) {
         <td><span class="payload-value" title="${row.payloadKind.label}">${esc(flightLoad(flight))}<span class="load-kind-icon" aria-hidden="true">${row.payloadKind.icon}</span></span></td>
         <td class="num rating-cell rating-detail" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="rating-badge ${row.rating.className}">${row.rating.label}</span><span class="landing-line">${landingStats(flight)}</span></td>
         <td class="finance-click-cell company-profit-detail ${row.profitVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${money(row.direct.companyProfit,true)}${row.profitVisual.notes.map(note=>`<span class="profit-incident-note ${note.className}">${esc(note.text)}</span>`).join('')}</td>
-        <td class="finance-click-cell pilot-salary-detail ${row.salaryVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${salaryAmountWithRewardsHtml(flight, row.direct.guaranteedBonus, row.direct.pilotSalary)}${row.salaryVisual.note?`<span class="profit-incident-note ${row.salaryVisual.noteClass||''}">${esc(row.salaryVisual.note)}</span>`:''}</td>
+        <td class="finance-click-cell pilot-salary-detail ${row.salaryVisual.className}" data-flight-id="${esc(flight.id)}" ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} role="button" tabindex="0">${salaryAmountWithRewardsHtml(flight, row.direct.guaranteedBonus, row.direct.pilotSalary)}${row.salaryVisual.note?`<span class="profit-incident-note ${row.salaryVisual.noteClass||''}">${esc(row.salaryVisual.note)}</span>`:''}</td>
       </tr>`;
     }).join('') : '<tr><td colspan="8" class="loading">За вибраний період завершених рейсів немає</td></tr>';
     $('#dashboardFlights').innerHTML = `${renderLiveDashboardRows()}${completedRowsHtml}`;
@@ -2924,7 +2927,7 @@ function renderDashboardFlightsLegacy(completed) {
     const operation = flightOperation(flight);
     const payloadKind = flightPayloadKind(flight);
     const rating = flightRatingPresentation(flight);
-    return `<tr>
+    return `<tr data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}">
       <td>${formatFlightDateLabel(flight)}<span class="date-flight-meta"><span class="date-flight-time">${formatFlightCloseTime(flight)}</span><a class="flight-number-link flight-number-${operation.key}" href="https://newsky.app/flight/${encodeURIComponent(flight.id)}" target="_blank" rel="noopener" title="${operation.label}">${esc(flight.flightNumber||'—')}</a></span></td>
       ${dashboardPilotCellHtml(flight.pilot)}
       <td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + airportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + airportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + airportWithFlag(flight.arrival) + '</span></span>' : airportWithFlag(flight.departure) + ' → ' + airportWithFlag(flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times.durationMinutes)}</span></td>
@@ -2932,7 +2935,7 @@ function renderDashboardFlightsLegacy(completed) {
       <td><span class="payload-value" title="${payloadKind.label}">${esc(flightLoad(flight))}<span class="load-kind-icon" aria-hidden="true">${payloadKind.icon}</span></span></td>
       <td class="num rating-cell rating-detail" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="rating-badge ${rating.className}">${rating.label}</span><span class="landing-line">${landingStats(flight)}</span></td>
       <td class="finance-click-cell company-profit-detail ${profitVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0">${money(direct.companyProfit,true)}${profitVisual.notes.map(note=>`<span class="profit-incident-note ${note.className}">${esc(note.text)}</span>`).join('')}</td>
-      <td class="finance-click-cell pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" role="button" tabindex="0"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span>${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass||''}">${esc(salaryVisual.note)}</span>`:''}</td>
+      <td class="finance-click-cell pilot-salary-detail ${salaryVisual.className}" data-flight-id="${esc(flight.id)}" ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} role="button" tabindex="0"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span>${salaryVisual.note?`<span class="profit-incident-note ${salaryVisual.noteClass||''}">${esc(salaryVisual.note)}</span>`:''}</td>
     </tr>`;
   }).join('') : '<tr><td colspan="8" class="loading">За вибраний період завершених рейсів немає</td></tr>';
   bindDashboardPilotCells();
@@ -3011,7 +3014,7 @@ async function loadCompanyCharterDemand(cacheMode = 'default') {
 async function loadDatabases() {
   const status = $('#dataStatus');
   try {
-    const [loaded, companyData, companyLiveryData, companyLiveryMatching, companyTopPool, companyCharterDemand, routeMissions, guaranteedBonuses, manualGuaranteedBonuses, adCoordinates, piesLedger] = await Promise.all([
+    const [loaded, companyData, companyLiveryData, companyLiveryMatching, companyTopPool, companyCharterDemand, routeMissions, guaranteedBonuses, manualGuaranteedBonuses, adCoordinates, newskyAirportCoordinates, piesLedger] = await Promise.all([
       window.UCAAFlightData.loadWeeklyFlights(message => { status.textContent = message; }),
       fetch('COMPANY/company-data.json', {cache:'default'}).then(response => response.ok ? response.json() : null).catch(() => null),
       fetch('COMPANY/ucaa-livery-database.json?', {cache:'default'}).then(response => response.ok ? response.json() : null).catch(() => null),
@@ -3022,6 +3025,7 @@ async function loadDatabases() {
       fetch(`COMPANY/guaranteed-bonuses.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
       fetch('COMPANY/guaranteed-bonuses-manual.json', {cache:'default'}).then(response => response.ok ? response.json() : null).catch(() => null),
       fetch('data/ADcoordinates.json', {cache:'default'}).then(response => response.ok ? response.json() : null).catch(() => null),
+      liveryLoadNewSkyCoordinates('default'),
       fetch(`COMPANY/pies-ledger.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null)
     ]);
     const {archive, current} = loaded;
@@ -3039,6 +3043,7 @@ async function loadDatabases() {
     window.UCAAPilotProfile.setPiesLedger?.(app.piesLedger);
     app.airportCoordinates = loaded.airportLocations || {};
     app.adCoordinates = adCoordinates || {};
+    app.newskyAirportCoordinates = newskyAirportCoordinates || app.newskyAirportCoordinates || {};
     app.flights = loaded.flights;
     reconcileGuaranteedBonusStatesWithCompletedFlights();
     pilotCardsMonthlyCache = null;
@@ -3085,7 +3090,7 @@ async function refreshDatabasesSoft() {
   const status = $('#dataStatus');
   const loader = window.UCAAFlightData?.reloadWeeklyFlights || window.UCAAFlightData?.loadWeeklyFlights;
   if (!loader) return loadDatabases();
-  const [loaded, companyData, companyLiveryData, companyLiveryMatching, companyTopPool, companyCharterDemand, routeMissions, guaranteedBonuses, manualGuaranteedBonuses, adCoordinates, piesLedger] = await Promise.all([
+  const [loaded, companyData, companyLiveryData, companyLiveryMatching, companyTopPool, companyCharterDemand, routeMissions, guaranteedBonuses, manualGuaranteedBonuses, adCoordinates, newskyAirportCoordinates, piesLedger] = await Promise.all([
     loader(message => { if (status) status.textContent = message; }),
     fetch('COMPANY/company-data.json', {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
     fetch('COMPANY/ucaa-livery-database.json?v=20261128-ur-azp', {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
@@ -3096,6 +3101,7 @@ async function refreshDatabasesSoft() {
     fetch(`COMPANY/guaranteed-bonuses.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
     fetch(`COMPANY/guaranteed-bonuses-manual.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
     fetch(`data/ADcoordinates.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null),
+    liveryLoadNewSkyCoordinates('no-store'),
     fetch(`COMPANY/pies-ledger.json?v=${Date.now()}`, {cache:'no-store'}).then(response => response.ok ? response.json() : null).catch(() => null)
   ]);
   const {archive, current} = loaded;
@@ -3113,6 +3119,7 @@ async function refreshDatabasesSoft() {
   window.UCAAPilotProfile.setPiesLedger?.(app.piesLedger);
   app.airportCoordinates = loaded.airportLocations || {};
   app.adCoordinates = adCoordinates || {};
+  app.newskyAirportCoordinates = newskyAirportCoordinates || app.newskyAirportCoordinates || {};
   app.flights = loaded.flights;
   reconcileGuaranteedBonusStatesWithCompletedFlights();
   app.liveNewSkyLoaded = false;
@@ -4364,9 +4371,45 @@ function liveryCoordinateAirportFromSource(source, icao, fallbackName = '', fall
   };
 }
 
+// KAZUAR_NEWSKY_COORDINATES_V1
+function liveryParseNewSkyCoordinates(text) {
+  const result = Object.create(null);
+  for (const raw of String(text || '').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line.startsWith('{')) continue;
+    try {
+      const airport = JSON.parse(line);
+      const code = String(airport.icao || '').trim().toUpperCase();
+      const lat = airport.location?.lat ?? airport.locationJson?.coordinates?.[1];
+      const lon = airport.location?.lon ?? airport.locationJson?.coordinates?.[0];
+      if (!/^[A-Z0-9]{4}$/.test(code) || typeof lat !== 'number' || typeof lon !== 'number' ||
+          !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+      if (!result[code]) result[code] = {name: airport.name || code, city: airport.city || '', location: {lat, lon}};
+    } catch (error) {
+      // Ignore malformed individual records, not the whole airport database.
+    }
+  }
+  return result;
+}
+
+async function liveryLoadNewSkyCoordinates(cache = 'default') {
+  try {
+    const url = cache === 'no-store' ? `data/newsky-airports.txt?v=${Date.now()}` : 'data/newsky-airports.txt';
+    const response = await fetch(url, {cache});
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const result = liveryParseNewSkyCoordinates(await response.text());
+    if (!Object.keys(result).length) throw new Error('No valid airport records');
+    return result;
+  } catch (error) {
+    console.warn('[KAZUAR] NewSky coordinates unavailable:', error);
+    return null;
+  }
+}
+
 function liveryCoordinateFallbackAirportByIcao(icao, fallbackName = '', fallbackCity = '') {
   return liveryCoordinateAirportFromSource(app.airportCoordinates, icao, fallbackName, fallbackCity)
-    || liveryCoordinateAirportFromSource(app.adCoordinates, icao, fallbackName, fallbackCity);
+    || liveryCoordinateAirportFromSource(app.adCoordinates, icao, fallbackName, fallbackCity)
+    || liveryCoordinateAirportFromSource(app.newskyAirportCoordinates, icao, fallbackName, fallbackCity);
 }
 
 function liveryAirportObjectByIcao(icao, fallbackName = '') {
@@ -4427,10 +4470,14 @@ function liveryGuaranteedPremiumAmount(originIcao, destinationIcao, aircraft, ti
   return Math.round((100 + distance) * liveryAircraftDifficultyForBonus(aircraft, title));
 }
 
+// KAZUAR_COMPANY_GIFTS_V1
+function companyGiftPremiumHtml(amountHtml) {
+  return amountHtml === '&mdash;' ? amountHtml : amountHtml + ' <strong class="company-flight-gift" title="2 подарунки за виконання рейсу">+ 🎁 2 шт.</strong>';
+}
 function liveryProposalPremiumHtml(proposal, disabled = false) {
   if (disabled || typeof proposal === 'string') return '&mdash;';
   const amount = Number(proposal?.guaranteedPremium) || 0;
-  return amount > 0 ? `<span class="positive">${money(amount)}</span>` : '&mdash;';
+  return amount > 0 ? companyGiftPremiumHtml(`<span class="positive">${money(amount)}</span>`) : '&mdash;';
 }
 
 function liveryLatestScheduleAirportIcao(flights, aircraft) {
@@ -5067,7 +5114,7 @@ function updateCompanyLiveryLiveBadge(card, record) {
   const badge = document.createElement('div');
   badge.className = 'company-livery-live-badge';
   const pilotName = companyLiveryLivePilotName(record);
-  badge.innerHTML = `<strong>LIVE</strong>${pilotName ? `<span class="company-livery-live-separator" aria-hidden="true">&middot;</span><span class="company-livery-live-pilot">${esc(pilotName)}</span>` : ''}`;
+  badge.innerHTML = `<strong>LIVE</strong>${pilotName ? `<span class="company-livery-live-separator" aria-hidden="true">&middot;</span><span class="company-livery-live-pilot" data-kpg-name="${esc(record?.pilotId||record?.pilot_id||record?.pilot?.id||record?.pilot?._id||(typeof record?.pilot==='string'?record.pilot:''))}">${esc(pilotName)}</span>` : ''}`;
   wrap.appendChild(badge);
 }
 
@@ -5207,7 +5254,7 @@ function liveryFlightLogRows(flights) {
   const selected = flights.slice(0, 6);
   selected.forEach((flight, index) => {
     const rating = flightRatingPresentation(flight);
-    rows.push(`<tr class="company-livery-log-row"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}${pieRewardIconHtml(flight)}</span></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times?.durationMinutes)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td></tr>`);
+    rows.push(`<tr class="company-livery-log-row" data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}${pieRewardIconHtml(flight)}</span></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times?.durationMinutes)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td></tr>`);
     const nextOlder = selected[index + 1];
     if (nextOlder) rows.push(liveryTeleportRow(flight, nextOlder));
   });
@@ -5326,7 +5373,7 @@ function liveryFlightLogRowsCompact(flights) {
   const selected = flights.slice(0, 6);
   selected.forEach((flight, index) => {
     const rating = flightRatingPresentation(flight);
-    rows.push(`<tr class="company-livery-log-row"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}${pieRewardIconHtml(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times?.durationMinutes)}</span></td><td class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td></tr>`);
+    rows.push(`<tr class="company-livery-log-row" data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}${pieRewardIconHtml(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span><span class="route-duration">${formatMinutes(flight.times?.durationMinutes)}</span></td><td ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td></tr>`);
     const nextOlder = selected[index + 1];
     if (nextOlder) {
       const teleportRow = liveryTeleportRowCompact(flight, nextOlder);
@@ -5379,7 +5426,7 @@ function liveryFlightLogRowsCompactV2(flights, options = {}) {
     const direct = directFlightFinance(flight);
     const profitClass = direct.companyProfit > 0 ? 'positive' : direct.companyProfit < 0 ? 'negative' : '';
     const salaryClass = direct.pilotSalary > 0 ? 'positive' : direct.pilotSalary < 0 ? 'negative' : '';
-    rows.push(`<tr class="company-livery-log-row"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span></td><td class="company-livery-log-duration">${formatMinutes(flight.times?.durationMinutes)}</td><td class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td><td class="company-livery-log-money ${profitClass}">${money(direct.companyProfit,true)}</td><td class="company-livery-log-money ${salaryClass}"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span></td></tr>`);
+    rows.push(`<tr class="company-livery-log-row" data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span></td><td class="company-livery-log-duration">${formatMinutes(flight.times?.durationMinutes)}</td><td class="company-livery-log-rating"><span class="rating-badge ${rating.className}">${rating.label}</span></td><td class="company-livery-log-money ${profitClass}">${money(direct.companyProfit,true)}</td><td ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} class="company-livery-log-money ${salaryClass}"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span></td></tr>`);
     const nextOlder = selected[index + 1];
     if (nextOlder) {
       const teleportRow = liveryTeleportRowCompactV2(flight, nextOlder, options);
@@ -5445,7 +5492,7 @@ function liveryFlightLogRowsSimple(flights) {
     const direct = directFlightFinance(flight);
     const profitClass = direct.companyProfit > 0 ? 'positive' : direct.companyProfit < 0 ? 'negative' : '';
     const salaryClass = direct.pilotSalary > 0 ? 'positive' : direct.pilotSalary < 0 ? 'negative' : '';
-    return `<tr class="company-livery-log-row"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span></td><td class="company-livery-log-duration">${formatMinutes(flight.times?.durationMinutes)}</td><td class="company-livery-log-rating"><button type="button" class="company-livery-log-rating-button" data-livery-log-rating="${esc(flight.id)}" aria-label="Рейтинг рейсу ${esc(flight.flightNumber || '')}: ${esc(rating.label)}. Переглянути порушення і штрафні бали" title="Переглянути порушення і штрафні бали"><span class="rating-badge ${rating.className}">${rating.label}</span></button></td><td class="company-livery-log-money ${profitClass} company-livery-log-finance-detail" data-livery-log-finance="finance" data-flight-id="${esc(flight.id)}" role="button" tabindex="0" title="Детальний розрахунок прибутку авіакомпанії">${money(direct.companyProfit,true)}</td><td class="company-livery-log-money ${salaryClass} company-livery-log-finance-detail" data-livery-log-finance="salary" data-flight-id="${esc(flight.id)}" role="button" tabindex="0" title="Детальний розрахунок зарплати пілота"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span></td></tr>`;
+    return `<tr class="company-livery-log-row" data-kpg-flight-pilot="${esc(flight.pilot?.id || flight.pilot?._id || '')}"><td>${liveryFlightDateShort(flight)}<span class="date-flight-meta">${liveryFlightNumberBadge(flight)}</span></td><td><a href="${esc(pilotProfileUrl(flight.pilot?.id || ''))}">${esc(flight.pilot?.name || 'Pilot')}</a></td><td class="route"><span class="route-airports">${flight?.diverted && flight?.plannedArrival?.icao ? '<span class="diverted-route"><span class="diverted-leg">' + liveryAirportWithFlag(flight.departure) + '</span><span class="diverted-leg">→ <span class="diverted-planned" title="Плановий аеропорт прибуття">' + liveryAirportWithFlag(flight.plannedArrival) + '</span></span><span class="diverted-leg"><svg class="diverted-arrow" width="11" height="11" viewBox="0 0 16 16" style="display:inline-block;width:11px!important;height:11px!important;vertical-align:-1px" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4H3C7 4 9 12 13 12H15 M12 9L15 12L12 15 M1 12H3C7 12 9 4 13 4H15 M12 1L15 4L12 7"/></svg> ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival) + '</span></span>' : liveryAirportWithFlag(flight.departure) + ' → ' + liveryAirportWithFlag(flight.actualArrival || flight.arrival)}</span></td><td class="company-livery-log-duration">${formatMinutes(flight.times?.durationMinutes)}</td><td class="company-livery-log-rating"><button type="button" class="company-livery-log-rating-button" data-livery-log-rating="${esc(flight.id)}" aria-label="Рейтинг рейсу ${esc(flight.flightNumber || '')}: ${esc(rating.label)}. Переглянути порушення і штрафні бали" title="Переглянути порушення і штрафні бали"><span class="rating-badge ${rating.className}">${rating.label}</span></button></td><td class="company-livery-log-money ${profitClass} company-livery-log-finance-detail" data-livery-log-finance="finance" data-flight-id="${esc(flight.id)}" role="button" tabindex="0" title="Детальний розрахунок прибутку авіакомпанії">${money(direct.companyProfit,true)}</td><td ${flight?.status === 'completed' ? 'data-kfr-cell="'+esc(flight.id)+'"' : ''} class="company-livery-log-money ${salaryClass} company-livery-log-finance-detail" data-livery-log-finance="salary" data-flight-id="${esc(flight.id)}" role="button" tabindex="0" title="Детальний розрахунок зарплати пілота"><span class="salary-amount-inline">${money(direct.pilotSalary,true)}${flightRewardIconsHtmlForRow(flight, direct.guaranteedBonus)}</span></td></tr>`;
   }).join('');
 }
 
@@ -6123,7 +6170,7 @@ function companyFixedTopPoolRouteHtml(item) {
 }
 function companyFixedTopPoolPremiumHtml(item) {
   const value = Number(item?.proposal?.premiumUsd);
-  return Number.isFinite(value) && value > 0 ? `<strong>${money(Math.round(value))}</strong>` : '&mdash;';
+  return Number.isFinite(value) && value > 0 ? companyGiftPremiumHtml(`<strong>${money(Math.round(value))}</strong>`) : '&mdash;';
 }
 function companyFixedTopPoolFleetRouteHtmlForClone(clone, proposal) {
   const dep = String(proposal?.depIcao || '').trim().toUpperCase();
@@ -6444,7 +6491,7 @@ function companyFixedTopPoolLiveStatus(item, mode) {
   const neededLabel = needed.dep && needed.arr
     ? `${needed.number || (needed.operation === 'free' ? 'FREE' : 'рейс')} ${needed.dep}→${needed.arr}`
     : '';
-  const pilotName = live.pilot?.name ? ` · ${esc(live.pilot.name)}` : '';
+  const pilotName = live.pilot?.name ? ` · <span data-kpg-name="${esc(live.pilot.id||live.pilot._id||'')}">${esc(live.pilot.name)}</span>` : '';
 
 
 
@@ -6871,12 +6918,12 @@ function updateCompanyLiveryStatus() {
       const suggestedProposal = liverySuggestedRouteData(card, title, flights, null, headline);
       const suggestedText = typeof suggestedProposal === 'string' ? suggestedProposal : suggestedProposal?.html || '&mdash;';
       const offerText = premiumLiveRecord ? companyLiveryLivePayoutText(premiumLiveRecord) : suggestedText;
-      const premiumText = premiumLiveRecord ? `<strong>${money(Number(premiumLiveRecord.amount))}</strong>` : isDryLeaseCard ? '&mdash;' : liveryProposalPremiumHtml(suggestedProposal);
+      const premiumText = premiumLiveRecord ? companyGiftPremiumHtml(`<strong>${money(Number(premiumLiveRecord.amount))}</strong>`) : isDryLeaseCard ? '&mdash;' : liveryProposalPremiumHtml(suggestedProposal);
       const offerMutedClass = anyLiveRecord && !premiumLiveRecord ? ' company-livery-status-offer-muted' : '';
       const locationLine = anyLiveRecord
         ? `<div class="company-livery-status-line company-livery-status-location company-livery-status-live">${companyLiveryLiveStatusHtml(anyLiveRecord)}</div>`
         : `<div class="company-livery-status-line company-livery-status-location">\u{1F4CC} ${currentLine}</div>`;
-      status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: &mdash;</div>`;
+      status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: &mdash;</div>`;
       const logButton = status.querySelector('[data-livery-log-index]');
       if (logButton) {
         logButton.addEventListener('click', event => {
@@ -6907,13 +6954,13 @@ function updateCompanyLiveryStatus() {
     const suggestedProposal = liverySuggestedRouteData(card, title, flights, latest, headline);
     const suggestedText = typeof suggestedProposal === 'string' ? suggestedProposal : suggestedProposal?.html || '&mdash;';
     const offerText = premiumLiveRecord ? companyLiveryLivePayoutText(premiumLiveRecord) : suggestedText;
-    const premiumText = premiumLiveRecord ? `<strong>${money(Number(premiumLiveRecord.amount))}</strong>` : (isInactiveSubleaseOnly || isDryLeaseCard) ? '&mdash;' : liveryProposalPremiumHtml(suggestedProposal);
+    const premiumText = premiumLiveRecord ? companyGiftPremiumHtml(`<strong>${money(Number(premiumLiveRecord.amount))}</strong>`) : (isInactiveSubleaseOnly || isDryLeaseCard) ? '&mdash;' : liveryProposalPremiumHtml(suggestedProposal);
     const offerMutedClass = anyLiveRecord && !premiumLiveRecord ? ' company-livery-status-offer-muted' : '';
     const headlinePrefix = displayRegistration ? `${esc(displayRegistration)} ` : '';
     const locationLine = anyLiveRecord
       ? `<div class="company-livery-status-line company-livery-status-location company-livery-status-live">${companyLiveryLiveStatusHtml(anyLiveRecord)}</div>`
       : `<div class="company-livery-status-line company-livery-status-location">\u{1F4CC} ${headlinePrefix}\u0432 ${liveryAirportStatusText(airport)} \u0437 ${latestDateText}</div>`;
-    status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: ${topPilotText}</div>`;
+    status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: ${topPilotText}</div>`;
     const logButton = status.querySelector('[data-livery-log-index]');
     if (logButton) {
       logButton.addEventListener('click', event => {

@@ -17,8 +17,8 @@ const mockCli = `
 const fs=require('node:fs');
 const path=require('node:path');
 const file=process.env.FIXTURE_STATE;
-const state=JSON.parse(fs.readFileSync(file,'utf8'));
 const [command,...args]=process.argv.slice(2);
+const state=['curl','railway','sleep'].includes(command) ? JSON.parse(fs.readFileSync(file,'utf8')) : null;
 function save(){fs.writeFileSync(file,JSON.stringify(state));}
 function output(value){process.stdout.write(typeof value==='string'?value:JSON.stringify(value));}
 function fixtureFile(name){

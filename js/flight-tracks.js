@@ -73,7 +73,7 @@
     const local = ['localhost','127.0.0.1'].includes(location.hostname) && location.protocol === 'http:';
     const production = ['kazuar.in.ua','www.kazuar.in.ua','kazuar-avia.github.io'].includes(location.hostname) && location.protocol === 'https:';
     if (!local && !production) return null;
-    const base = local ? 'http://127.0.0.1:8765' : 'https://bot-production-a418.up.railway.app';
+    const base = 'https://bot-production-a418.up.railway.app';
     return base + '/api/flight-tracks?' + new URLSearchParams(id);
   }
   function valid(p) { return p && typeof p.lat === 'number' && typeof p.lon === 'number' && Number.isFinite(p.lat) && Number.isFinite(p.lon) && Math.abs(p.lat)<=90 && Math.abs(p.lon)<=180; }
@@ -95,7 +95,14 @@
   async function load(id, location, signal, fetcher = fetch) {
     const endpoint = url(id, location);
     if (!endpoint) return [];
-    const response = await fetcher(endpoint, {cache:'no-store',signal});
+    let response;
+    try { response = await fetcher(endpoint, {cache:'no-store',signal,credentials:'omit'}); }
+    catch (error) {
+      // KAZUAR local track fallback: only a read-only same-origin relay.
+      if (!['localhost','127.0.0.1'].includes(location.hostname) || location.protocol !== 'http:' || signal?.aborted || error?.name === 'AbortError') throw error;
+      const relay = (location.origin || ('http://' + location.host)) + '/__local__/flight-tracks?' + new URLSearchParams(id);
+      response = await fetcher(relay, {cache:'no-store',signal,credentials:'omit'});
+    }
     if (response.status === 404) return [];
     if (!response.ok) throw new Error('Flight tracks HTTP '+response.status);
     const data = await response.json();
@@ -227,8 +234,87 @@
     }
     return out.map(({color,coords})=>({color,coords}));
   }
-  function draw(L, layer, source, points, elevationAt) {
+  // Progressive history display. Geometry and colors remain unchanged.
+  const activeAnimations = new WeakMap();
+  function cancelAnimation(layer) {
+    const job=activeAnimations.get(layer);
+    if(job) { activeAnimations.delete(layer); job.stop(); }
+  }
+  function motionAllowed() {
+    return typeof requestAnimationFrame==='function' && typeof cancelAnimationFrame==='function' &&
+      !globalThis.document?.hidden && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  }
+  function animateHistory(L,layer,segments,onDone) {
+    const pieces=[];
+    let total=0, count=0;
+    for(const s of segments) {
+      const distances=[0];
+      for(let i=1;i<s.coords.length;i++) {
+        const a=s.coords[i-1],b=s.coords[i];
+        distances.push(distances[i-1]+chord({lat:a[0],lon:a[1]},{lat:b[0],lon:b[1]}));
+      }
+      const length=distances[distances.length-1];
+      if(!length) continue;
+      pieces.push({s,distances,length,start:total,lines:[],complete:false});
+      total+=length; count+=s.coords.length;
+    }
+    if(!total || !motionAllowed()) return false;
+    // Install all outlines first, preserving the normal drawing order.
+    for(const p of pieces) if(p.s.color==='#ffffff') p.lines.push(historyPolyline(L,[],{...historyStyle,smoothFactor:0,color:'#4f5560',weight:4}).addTo(layer));
+    for(const p of pieces) p.lines.push(historyPolyline(L,[],{...historyStyle,smoothFactor:0,color:p.s.color}).addTo(layer));
+    const tip=L.circleMarker ? L.circleMarker(pieces[0].s.coords[0],{pane:historyStyle.pane,interactive:false,radius:3,weight:1,color:'#4f5560',fillColor:pieces[0].s.color,fillOpacity:1}).addTo(layer) : null;
+    let frame=0,index=0;
+    const duration=Math.min(900,450+count), started=performance.now();
+    const job={stop(){cancelAnimationFrame(frame);if(tip)layer.removeLayer(tip);}};
+    activeAnimations.set(layer,job);
+    function render(now) {
+      if(activeAnimations.get(layer)!==job)return;
+      const t=globalThis.document?.hidden?1:Math.min(1,Math.max(0,(now-started)/duration));
+      const distance=total*(1-(1-t)**3);
+      while(index<pieces.length && (t===1 || distance>=pieces[index].start+pieces[index].length)) {
+        const p=pieces[index++]; for(const line of p.lines)line.setLatLngs(p.s.coords);
+      }
+      if(index<pieces.length) {
+        const p=pieces[index], local=Math.max(0,distance-p.start), ds=p.distances, cs=p.s.coords;
+        let lo=1,hi=ds.length-1;
+        while(lo<hi){const mid=(lo+hi)>>>1;if(ds[mid]<local)lo=mid+1;else hi=mid;}
+        const a=cs[lo-1],b=cs[lo],f=Math.max(0,Math.min(1,(local-ds[lo-1])/(ds[lo]-ds[lo-1]||1)));
+        const at=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+        const partial=cs.slice(0,lo);partial.push(at);
+        for(const line of p.lines)line.setLatLngs(partial);
+        if(tip){tip.setLatLng(at);tip.setStyle({fillColor:p.s.color});}
+      }
+      if(t<1)frame=requestAnimationFrame(render);
+      else {activeAnimations.delete(layer);job.stop();onDone?.();}
+    }
+    render(started);
+    return true;
+  }
+  function fadeRoute(layer) {
+    cancelAnimation(layer);
+    if(!motionAllowed() || !layer.getLayers) {layer.clearLayers();return;}
+    const layers=layer.getLayers().map(l=>({l,opacity:l.options?.opacity??1,fillOpacity:l.options?.fillOpacity??.2}));
+    if(!layers.length)return;
+    const start=performance.now();let frame=0;
+    const job={stop(){cancelAnimationFrame(frame);}};
+    activeAnimations.set(layer,job);
+    function tick(now){
+      if(activeAnimations.get(layer)!==job)return;
+      const p=globalThis.document?.hidden?1:Math.min(1,Math.max(0,(now-start)/220));
+      const a=(1-p)**3;
+      for(const item of layers) {
+        if(item.l.setStyle)item.l.setStyle({opacity:item.opacity*a,fillOpacity:item.fillOpacity*a});
+        else if(item.l.setOpacity)item.l.setOpacity(item.opacity*a);
+      }
+      if(p<1)frame=requestAnimationFrame(tick);
+      else {activeAnimations.delete(layer);layer.clearLayers();}
+    }
+    frame=requestAnimationFrame(tick);
+  }
+
+  function draw(L, layer, source, points, elevationAt, options) {
     const segments = smoothSegments(source,points,elevationAt);
+    if(options?.animate && animateHistory(L,layer,segments,options.onDone))return true;
     // Outline white history on light basemaps. Draw casings first so the
     // original colored strokes remain visible at shared segment endpoints.
     for (const segment of segments) {
@@ -240,12 +326,12 @@
       historyPolyline(L,segment.coords,{...historyStyle,smoothFactor:0,color:segment.color}).addTo(layer);
     }
   }
-  function drawRoute(L,layer,source,points,dep,live,arr,color,elevationAt){
+  function drawRoute(L,layer,source,points,dep,live,arr,color,elevationAt,options){
     for(const h of helpers(points,dep,live,arr)){
       L.polyline(h.coords,{...historyStyle,color,weight:1,opacity:.92,
         ...(h.kind==='arrival'?{}:{dashArray:'5 5'})}).addTo(layer);
     }
-    draw(L,layer,source,points,elevationAt);
+    return draw(L,layer,source,points,elevationAt,options);
   }
-  return {identity,same,url,segments,altitudeColor,load,draw,helpers,drawRoute,smoothSegments,airportElevationLookup};
+  return {identity,same,url,segments,altitudeColor,load,draw,helpers,drawRoute,smoothSegments,airportElevationLookup,cancelAnimation,fadeRoute};
 });

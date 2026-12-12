@@ -3128,6 +3128,8 @@ body.ukraine-map-fullscreen-active .sort-group.sort-weather {
     }
 }
 	</style>
+<!-- kpg-global-v1 --><script src="js/pilot-cosmetics.js?v=65e52d41a0fb30c4"></script>
+<link rel="stylesheet" href="assets/profile/pie-nick-styles.css?v=1233fd0db8e7b12a">
 </head>
 
 <body id="top">
@@ -3137,6 +3139,8 @@ body.ukraine-map-fullscreen-active .sort-group.sort-weather {
 <p style="text-align:center;">
   <em>Нижче знайдете посилання на корисні сайти, сценарії і лівреї, долучайтесь!</em>
 </p>
+
+<div class="kpg-main-settings-row"><button type="button" data-kpg-guest-settings aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="M10 3h4l.6 2.4 2 .9 2.2-1.3 2.2 3.8-1.8 1.7v2.9l1.8 1.7-2.2 3.8-2.2-1.3-2 .9L14 21h-4l-.6-2.5-2-.9-2.2 1.3-2.2-3.8 1.8-1.7v-2.9L3 8.8 5.2 5l2.2 1.3 2-.9L10 3Z"/></svg>Налаштування відображення</button></div>
 
 <!-- ---------- Верхній блок для екранів до 1380px (замість бічних панелей) ---------- -->
 <div class="mobile-top">
@@ -4648,16 +4652,16 @@ Crackish <br>
 /* kazuar-no-aircraft-title-v3 */
 #ukraine-live-map .ukraine-flight-marker .ukraine-flight-icon svg {filter:drop-shadow(0 0 .65px rgba(255,255,255,.95));}
 </style>
-<script src="js/flight-aircraft-icons.js?v=20261128-radar-e136b16a11"></script>
-<script src="js/flight-aircraft-icon-details.js?v=20261127-dark-details-02d93a0a99"></script>
+<script src="js/flight-aircraft-icons.js?v=e136b16a119415df"></script>
+<script src="js/flight-aircraft-icon-details.js?v=02d93a0a99091dd5"></script>
 <style id="kazuar-adaptive-labels-v2">
 #ukraine-live-map .ukraine-airport-marker .ukraine-airport-name,
 #ukraine-live-map .ukraine-airport-marker .ukraine-airport-label {
   scale: var(--kazuar-label-scale, 1); transform-origin: center;
 }
 </style>
-<script src="js/map-labels.js"></script>
-<script src="js/flight-tracks.js?v=20261128-ground-outline-1"></script>
+<script src="js/map-labels.js?v=9c4719d8195c4fef"></script>
+<script src="js/flight-tracks.js?v=4845f051b85b2575"></script>
 <script>
  let currentSort = '';
 let sortDirection = 1; 
@@ -7308,7 +7312,7 @@ const matchedNewSkyFlight =
                     </td>
 
 <td class="cid-cell">
-    <span class="pilot-name-short">${name}</span>
+    <span class="pilot-name-short">${(() => {const np=matchedNewSkyFlight?.pilot;const cid=String(np?.vatsimCid||np?.vatsimCID||np?.vatsim_id||np?.vatsimId||'');return cid&&cid===String(pilot.cid)&&window.KazuarPilotCosmetics?window.KazuarPilotCosmetics.nameHtml(window.KazuarPilotCosmetics.pilotId(np),name):name;})()}</span>
     <span class="cid-small">
         <br>(ID: ${cid})${newSkyBadge}        
         </span>
@@ -7573,7 +7577,7 @@ ${status}
 </td>
 
 <td class="cid-cell">
-<span class="pilot-name-short">${pilot}</span>
+<span class="pilot-name-short">${window.KazuarPilotCosmetics?.nameHtml(window.KazuarPilotCosmetics.pilotId(flight.pilot),pilot) ?? pilot}</span>
 <span class="cid-small">
 <br>${offlineText}
 </span>
@@ -7859,7 +7863,7 @@ ${status}
 </td>
 
 <td class="cid-cell">
-${pilot} 
+${window.KazuarPilotCosmetics?.nameHtml(window.KazuarPilotCosmetics.pilotId(flight.pilot),pilot) ?? pilot}
 <span class="cid-small">
 <br>${label}
 </span>
@@ -11498,12 +11502,16 @@ function ensureUkraineActiveRouteLayer() {
   return window.ukraineActiveFlightRouteLayer;
 }
 
-function clearUkraineActiveFlightRoute() {
+/* KAZUAR track reveal v1 */
+function clearUkraineActiveFlightRoute(fade = false) {
   window.ukraineSelectedTrack = null;
   if (window.ukraineTrackRequest) window.ukraineTrackRequest.abort();
   window.ukraineTrackRequest = null;
   if (window.ukraineActiveFlightRouteLayer) {
-    window.ukraineActiveFlightRouteLayer.clearLayers();
+    const layer = window.ukraineActiveFlightRouteLayer;
+    const tracks = window.KazuarFlightTracks;
+    if (fade && tracks?.fadeRoute) tracks.fadeRoute(layer);
+    else { tracks?.cancelAnimation(layer); layer.clearLayers(); }
   }
 }
 
@@ -11587,18 +11595,36 @@ function showUkraineActiveFlightRoute(depCoords, depIcao, aircraftCoords, arrCoo
   window.ukraineSelectedTrack = { id: trackId, marker };
   const selected = window.ukraineSelectedTrack;
   const tracks = window.KazuarFlightTracks;
+  const restored = marker?._kazuarRestoreTrack;
+  if (marker) delete marker._kazuarRestoreTrack;
+  let revealed = !!restored?.revealed, animating = false, pending = null;
+  selected.revealed = revealed;
   function paint(points) {
+    selected.points = points;
+    if (animating) { pending = points; return; }
     const newer = newestUkraineTrackPoint(points, aircraftCoords,
       window.ukraineMapFlightReceivedAt?.[trackId?.source], trackId?.source);
     if (newer) syncUkraineTrackMarker(marker, newer, trackId?.source);
     const live = marker?.getLatLng();
     const currentCoords = live ? [live.lat, live.lng] : aircraftCoords;
+    tracks?.cancelAnimation(routeLayer);
     routeLayer.clearLayers();
-    if (tracks) tracks.drawRoute(L, routeLayer, trackId?.source || "vatsim", points, depCoords, currentCoords, arrCoords, color, ourAirportsElevationAt);
+    if (tracks) {
+      const hasHistory = points.length > 1;
+      animating = !!tracks.drawRoute(L, routeLayer, trackId?.source || "vatsim", points, depCoords, currentCoords, arrCoords, color, ourAirportsElevationAt, {
+        animate: hasHistory && !revealed,
+        onDone: () => {
+          animating = false;
+          if (window.ukraineSelectedTrack !== selected) return;
+          if (pending !== null) { const next = pending; pending = null; paint(next); }
+        }
+      });
+      if (hasHistory) { revealed = true; selected.revealed = true; }
+    }
     addEndpointIcaoLabel(routeLayer, depCoords, depIcao);
     addEndpointIcaoLabel(routeLayer, arrCoords, arrIcao);
   }
-  paint([]); // Show approximate route immediately, including before history exists.
+  paint(restored?.points || []); // Preserve history across automatic marker refresh.
   if (!trackId || !tracks) return;
   const controller = new AbortController();
   window.ukraineTrackRequest = controller;
@@ -11622,7 +11648,7 @@ function bindUkraineFlightTrack(marker, source, flight, depCoords, dep, aircraft
     showUkraineActiveFlightRoute(depCoords, dep, aircraftCoords, arrCoords, arr, color, id, marker);
   });
   marker.on("popupclose", () => {
-    if (window.ukraineSelectedTrack?.marker === marker) clearUkraineActiveFlightRoute();
+    if (window.ukraineSelectedTrack?.marker === marker) clearUkraineActiveFlightRoute(true);
   });
   return id;
 }
@@ -11719,7 +11745,9 @@ function renderUkraineFlightLayers() {
     window.ukraineActiveFlightRouteLayer = L.layerGroup();
   }
 
-  const previousTrack = window.ukraineSelectedTrack?.id || null;
+  const previousSelection = window.ukraineSelectedTrack;
+  const previousTrack = previousSelection?.id || null;
+  clearUkraineActiveFlightRoute();
   let restoreTrackMarker = null;
   window.ukraineVatsimLayer.clearLayers();
   window.ukraineNewSkyLayer.clearLayers();
@@ -11876,7 +11904,7 @@ if (isMilitaryCallsign(callsign)) {
 });
 
     marker.bindPopup(
-      `${airlineShort}<br>${aircraftShort}<br>HDG ${headingText}<br>${dep} → ${arr}`,
+      `${airlineShort}<br>${aircraftShort}<br>HDG ${headingText}<br>${dep} → ${arr}${flight?.pilot?.fullname||flight?.pilot?.name ? `<br>${window.KazuarPilotCosmetics?.nameHtml(window.KazuarPilotCosmetics.pilotId(flight.pilot),flight.pilot.fullname||flight.pilot.name) ?? ""}` : ""}`,
       { className: "ukraine-flight-popup", closeButton: false, autoPan: true }
     );
     const trackId = bindUkraineFlightTrack(marker, "newsky", flight, depCoords, dep, [lat, lon], arrCoords, arr, "#1a9d61");
@@ -11909,6 +11937,7 @@ if (isMilitaryCallsign(callsign)) {
     const popup = restoreTrackMarker.getPopup();
     const previousAutoPan = popup.options.autoPan;
     popup.options.autoPan = false;
+    restoreTrackMarker._kazuarRestoreTrack = previousSelection;
     try { restoreTrackMarker.openPopup(); }
     finally { popup.options.autoPan = previousAutoPan; }
   }
@@ -12275,5 +12304,6 @@ document.querySelectorAll('details.livery-details').forEach(section => {
   addSlot(false);
 })();
 </script>
+
 </body>
 </html>

@@ -3,6 +3,10 @@ name: Cancel old Railway deployments
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: [Update guaranteed bonuses, Update pies balance]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,6 +18,7 @@ concurrency:
 
 jobs:
   cancel-old:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     container: ghcr.io/railwayapp/cli:latest
     timeout-minutes: 2
