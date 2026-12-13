@@ -13649,6 +13649,156 @@
                         "elev": 1071
                     }
                 }
+            },
+            {
+                "_id": "6b1e842dd962ff40f11b38f1",
+                "aircraft": {
+                    "_id": "69f0eb2ca5e61d69a7cfbe9e",
+                    "name": "Boeing 737-900",
+                    "customName": "Ukraine Int l 737-900ER Single Class based in UKBB l UR-PSI",
+                    "icao": "B739"
+                },
+                "type": "pax",
+                "flightNumber": "1204",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 202,
+                    "cargo": 4,
+                    "weights": {
+                        "cargo": 456
+                    }
+                },
+                "depTime": "2026-12-13T12:00:00.000Z",
+                "duration": 185,
+                "arrTime": "2026-12-13T15:05:00.000Z",
+                "depTimeAct": "2026-12-13T12:01:04.329Z",
+                "delay": -16,
+                "takeoffTimeAct": "2026-12-13T12:07:54.880Z",
+                "durationAct": 162,
+                "arrTimeAct": "2026-12-13T14:49:26.953Z",
+                "open": "2026-12-13T11:46:00.217Z",
+                "close": "2026-12-13T14:54:25.012Z",
+                "rating": 8.16,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1095,
+                        "fuel": 7599,
+                        "expenses": 16846,
+                        "penalties": 0,
+                        "revenue": 37318,
+                        "balance": 20472,
+                        "prices": {
+                            "ticketPrice": 181,
+                            "cargoUnitPrice": 189,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 1,
+                                "fuel": 0.8,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 202,
+                            "cargo": 4,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 202
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6873,
+                        "aircraft": 7883,
+                        "handling": 1280,
+                        "landing": 810
+                    },
+                    "revenue": {
+                        "tickets": 36562,
+                        "cargo": 756
+                    },
+                    "violations": [
+                        {
+                            "title": "Great touchdown: 1.38G (344 ft/min, normal  conditions)<br/>Distance from threshold: 430m (accepted range: 175-704m)<br/>Average centerline deviation: 2.92m<br/>Max centerline deviation: 3.94m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 22
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.38,
+                                        "rate": 344
+                                    },
+                                    "weather": {
+                                        "windDir": 132.74,
+                                        "windSpd": 0,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.92G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -184,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-13T11:40:29.148Z",
+                "updatedAt": "2026-12-13T14:54:25.101Z",
+                "dep": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "arr": {
+                    "icao": "ESNQ",
+                    "name": "Kiruna Airport",
+                    "city": "Kiruna",
+                    "location": {
+                        "lat": 67.821999,
+                        "lon": 20.3368,
+                        "elev": 1508
+                    }
+                },
+                "actArr": {
+                    "icao": "ESNQ",
+                    "name": "Kiruna Airport",
+                    "city": "Kiruna",
+                    "location": {
+                        "lat": 67.821999,
+                        "lon": 20.3368,
+                        "elev": 1508
+                    }
+                }
             }
         ]
     },
