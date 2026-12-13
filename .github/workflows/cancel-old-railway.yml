@@ -12,9 +12,8 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: cancel-old-railway
-  cancel-in-progress: true
+# Independent runs must not cancel each other: push and workflow_run can overlap.
+# Each run follows main and verifies the final Railway deployment state.
 
 jobs:
   cancel-old:
@@ -154,8 +153,13 @@ jobs:
               fi
 
               echo "CANCEL OLD $STATUS $ID $COMMIT"
-              railway api 'mutation($id: String!) { deploymentCancel(id: $id) }' --raw-var id="$ID" --compact
-              SENT["$ID"]=1
+              # Another run may have cancelled the same deployment already.
+              # Retry failed requests if still active; the final check must still pass.
+              if railway api 'mutation($id: String!) { deploymentCancel(id: $id) }' --raw-var id="$ID" --compact; then
+                SENT["$ID"]=1
+              else
+                echo "WARN: cancel request failed for $ID; will recheck deployment status" >&2
+              fi
             done < <(
               jq -r '
                 .[]
