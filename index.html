@@ -6409,9 +6409,12 @@ function hasMatchingNewSkyFlight(vatsimFlightNumbers, flight) {
 // (напр. «Bondarenko Matvii U.» = «Bond Matvii»).
 // =========================
 const VATSIM_PILOT_LINKS = {
-    1956880: ["Bond Matvii"]      // Bondarenko Matvii U. (WRC, UTN…)
-    // Назар (NewSky «Nazar Pilot»): дописати сюди його VATSIM ID → ["Nazar Pilot"]
-    // Roman Zavialov, Alex Zaugarov, Andrii Moskalenko — зливаються самі за іменем
+    1956880: ["Bond Matvii"],            // Bondarenko Matvii U. (WRC, UTN…)
+    1858940: ["Nazar Pilot"],            // Nazar UKBC
+    1792397: ["Kazuar Avia"],            // Dmytro M UKKK
+    1944473: ["Alex Zaugarov"],          // Alex LOWW
+    1502219: ["Volodymyr Kotliarskyi"]   // Volodymyr Kotliarsk.
+    // Хто має схожі ім'я + прізвище в обох мережах — зливається сам, без списку
 };
 
 function pilotNameTokens(s) {
