@@ -6447,23 +6447,28 @@ function isSameVatsimNewSkyPilot(pilot, flight) {
     return pilotNamesLookAlike(pilot?.name, nsName);
 }
 
-// той самий пілот + той самий маршрут, але інший позивний → один рейс
+// той самий пілот, але інший позивний → один рейс.
+// Спершу повний збіг маршруту; потім — лише виліт (у NewSky заброньовано одне прибуття,
+// а план VATSIM подано в інше, напр. UKL437 HECA→UKDD / HECA→UKBB)
 function linkVatsimNewSkyByPilot(pilots, newSkyFlights) {
     newSkyFlights.forEach(f => { delete f._vatsimLinked; });
-    pilots.forEach(pilot => {
-        delete pilot._newSkyLinked;
-        const fp = pilot.flight_plan || {};
-        if (!fp.departure || !fp.arrival) return;
-        const flight = newSkyFlights.find(f =>
-            !f._vatsimLinked &&
-            (f.dep?.icao || "") === fp.departure &&
-            (f.arr?.icao || "") === fp.arrival &&
-            isSameVatsimNewSkyPilot(pilot, f)
-        );
-        if (flight) {
-            flight._vatsimLinked = true;
-            pilot._newSkyLinked = flight;
-        }
+    pilots.forEach(pilot => { delete pilot._newSkyLinked; });
+    [true, false].forEach(sameArrival => {
+        pilots.forEach(pilot => {
+            if (pilot._newSkyLinked) return;
+            const fp = pilot.flight_plan || {};
+            if (!fp.departure || !fp.arrival) return;
+            const flight = newSkyFlights.find(f =>
+                !f._vatsimLinked &&
+                (f.dep?.icao || "") === fp.departure &&
+                (!sameArrival || (f.arr?.icao || "") === fp.arrival) &&
+                isSameVatsimNewSkyPilot(pilot, f)
+            );
+            if (flight) {
+                flight._vatsimLinked = true;
+                pilot._newSkyLinked = flight;
+            }
+        });
     });
 }
 
