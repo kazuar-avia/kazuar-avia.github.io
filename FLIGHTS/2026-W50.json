@@ -173,6 +173,195 @@
                         "elev": 325
                     }
                 }
+            },
+            {
+                "_id": "6b1ed358d962ff40f1244fb7",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "70M",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 131,
+                    "cargo": 17,
+                    "weights": {
+                        "cargo": 2125
+                    }
+                },
+                "depTime": "2026-12-13T17:30:00.000Z",
+                "duration": 50,
+                "arrTime": "2026-12-13T18:20:00.000Z",
+                "depTimeAct": "2026-12-13T17:37:39.457Z",
+                "delay": -1,
+                "takeoffTimeAct": "2026-12-13T17:41:32.464Z",
+                "durationAct": 38,
+                "arrTimeAct": "2026-12-13T18:19:10.381Z",
+                "open": "2026-12-13T17:19:33.301Z",
+                "close": "2026-12-13T18:19:46.429Z",
+                "rating": 6.86,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 232,
+                        "fuel": 1448,
+                        "expenses": 7955,
+                        "penalties": 0,
+                        "revenue": 15567,
+                        "balance": 7612,
+                        "prices": {
+                            "ticketPrice": 103,
+                            "cargoUnitPrice": 122,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 131,
+                            "cargo": 17,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 131
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 1637,
+                        "aircraft": 3850,
+                        "handling": 1187,
+                        "landing": 1281
+                    },
+                    "revenue": {
+                        "tickets": 13493,
+                        "cargo": 2074
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 5.05m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -12,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 13.39m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -152,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.27,
+                                        "rate": 253
+                                    },
+                                    "weather": {
+                                        "windDir": 175.24,
+                                        "windSpd": 4.16,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.27G (253 ft/min, normal  conditions)<br/>Distance from threshold: 407m (accepted range: 196-785m)<br/>Average centerline deviation: 9.95m<br/>Max centerline deviation: 13.39m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.27,
+                                        "rate": 253
+                                    },
+                                    "weather": {
+                                        "windDir": 175.24,
+                                        "windSpd": 4.16,
+                                        "windX": -2.14
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Late landing configuration (at 847ft) below airline SOP altitude of 1000ft above airport level",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "flaps",
+                                "payload": {
+                                    "system": {
+                                        "fps": 31
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-13T17:18:16.872Z",
+                "updatedAt": "2026-12-13T18:19:46.517Z",
+                "dep": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "arr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                }
             }
         ]
     },
