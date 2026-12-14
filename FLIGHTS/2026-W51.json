@@ -310,6 +310,189 @@
                         "elev": 172
                     }
                 }
+            },
+            {
+                "_id": "6b1fc58ed962ff40f132dca2",
+                "aircraft": {
+                    "_id": "6a4671586748d36670c9277b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 189 pax l msfs 2024",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "788",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 20,
+                    "weights": {
+                        "cargo": 1520
+                    }
+                },
+                "depTime": "2026-12-14T11:10:00.000Z",
+                "duration": 50,
+                "arrTime": "2026-12-14T12:00:00.000Z",
+                "depTimeAct": "2026-12-14T11:01:46.065Z",
+                "delay": -12,
+                "takeoffTimeAct": "2026-12-14T11:07:10.083Z",
+                "durationAct": 41,
+                "arrTimeAct": "2026-12-14T11:48:01.117Z",
+                "open": "2026-12-14T10:40:58.979Z",
+                "close": "2026-12-14T11:55:54.151Z",
+                "rating": 7.84,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 225,
+                        "fuel": 1682,
+                        "expenses": 8770,
+                        "penalties": 0,
+                        "revenue": 24248,
+                        "balance": 15478,
+                        "prices": {
+                            "ticketPrice": 102,
+                            "cargoUnitPrice": 121,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 20,
+                            "paxByClass": {
+                                "F": 4,
+                                "C": 13,
+                                "Y": 172
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 1922,
+                        "aircraft": 4525,
+                        "handling": 1333,
+                        "landing": 990
+                    },
+                    "revenue": {
+                        "tickets": 21828,
+                        "cargo": 2420
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 9.33m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -61,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.44,
+                                        "rate": 382
+                                    },
+                                    "weather": {
+                                        "windDir": 356.65,
+                                        "windSpd": 3.99,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1251m from threshold beyond 838m max accepted)",
+                            "penalty": {
+                                "points": -145,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.44,
+                                        "rate": 382
+                                    },
+                                    "weather": {
+                                        "windDir": 356.65,
+                                        "windSpd": 3.99,
+                                        "windX": 0.04
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.44G (382 ft/min, normal  conditions)<br/>Distance from threshold: 1251m (accepted range: 209-838m)<br/>Average centerline deviation: 2.60m<br/>Max centerline deviation: 9.33m",
+                            "penalty": {
+                                "points": -10,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.44,
+                                        "rate": 382
+                                    },
+                                    "weather": {
+                                        "windDir": 356.65,
+                                        "windSpd": 3.99,
+                                        "windX": 0.04
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-14T10:31:42.041Z",
+                "updatedAt": "2026-12-14T11:55:54.249Z",
+                "dep": {
+                    "icao": "ORER",
+                    "name": "Erbil International Airport",
+                    "city": "Arbil",
+                    "location": {
+                        "lat": 36.236047,
+                        "lon": 43.946615,
+                        "elev": 1341
+                    }
+                },
+                "arr": {
+                    "icao": "ORBI",
+                    "city": "Baghdad",
+                    "location": {
+                        "lat": 33.262501,
+                        "lon": 44.2346,
+                        "elev": 114
+                    },
+                    "name": "Baghdad International Airport / New Al Muthana Air Base"
+                },
+                "actArr": {
+                    "icao": "ORBI",
+                    "city": "Baghdad",
+                    "location": {
+                        "lat": 33.262501,
+                        "lon": 44.2346,
+                        "elev": 114
+                    },
+                    "name": "Baghdad International Airport / New Al Muthana Air Base"
+                }
             }
         ]
     },
