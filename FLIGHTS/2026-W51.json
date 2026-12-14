@@ -951,6 +951,165 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b205175d962ff40f13cf5c3",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "938",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 177,
+                    "cargo": 24,
+                    "weights": {
+                        "cargo": 3000
+                    }
+                },
+                "depTime": "2026-12-14T20:50:00.000Z",
+                "duration": 95,
+                "arrTime": "2026-12-14T22:25:00.000Z",
+                "depTimeAct": "2026-12-14T20:49:10.651Z",
+                "delay": 3,
+                "takeoffTimeAct": "2026-12-14T20:57:29.918Z",
+                "durationAct": 90,
+                "arrTimeAct": "2026-12-14T22:27:48.435Z",
+                "open": "2026-12-14T20:32:48.495Z",
+                "close": "2026-12-14T22:31:27.719Z",
+                "rating": 9.99,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 457,
+                        "fuel": 4135,
+                        "expenses": 10886,
+                        "penalties": 0,
+                        "revenue": 31482,
+                        "balance": 20596,
+                        "prices": {
+                            "ticketPrice": 154,
+                            "cargoUnitPrice": 176,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 177,
+                            "cargo": 24,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 177
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 3740,
+                        "aircraft": 4650,
+                        "handling": 1281,
+                        "landing": 1215
+                    },
+                    "revenue": {
+                        "tickets": 27258,
+                        "cargo": 4224
+                    },
+                    "violations": [
+                        {
+                            "title": "Long landing (819m from threshold beyond 815m max accepted)",
+                            "penalty": {
+                                "points": -1,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.14,
+                                        "rate": 119
+                                    },
+                                    "weather": {
+                                        "windDir": 259.97,
+                                        "windSpd": 7.63,
+                                        "windX": 7
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.14G (119 ft/min, challenging  conditions)<br/>Distance from threshold: 819m (accepted range: 203-815m)<br/>Average centerline deviation: 3.25m<br/>Max centerline deviation: 4.64m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.14,
+                                        "rate": 119
+                                    },
+                                    "weather": {
+                                        "windDir": 259.97,
+                                        "windSpd": 7.63,
+                                        "windX": -7.26
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-14T20:28:37.876Z",
+                "updatedAt": "2026-12-14T22:31:27.799Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "actArr": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                }
             }
         ]
     },
