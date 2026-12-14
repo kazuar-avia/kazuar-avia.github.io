@@ -803,5 +803,162 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "695ce1b43dc76275ba0f240e",
+        "fullname": "Nazar Pilot",
+        "avatar": "695ce1b43dc76275ba0f240e1786739436813",
+        "flights": [
+            {
+                "_id": "6b1fd819d962ff40f133d908",
+                "aircraft": {
+                    "_id": "6b06e23a5516042e48782fff",
+                    "name": "Embraer 190 Freighter",
+                    "customName": "UCAA l Embraer 190F (cargo) based in UKOO l UR-ECA",
+                    "icao": "E190"
+                },
+                "type": "cargo",
+                "flightNumber": "5080",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 81,
+                    "weights": {
+                        "cargo": 10530
+                    }
+                },
+                "depTime": "2026-12-14T12:20:00.000Z",
+                "duration": 50,
+                "arrTime": "2026-12-14T13:10:00.000Z",
+                "depTimeAct": "2026-12-14T12:48:06.494Z",
+                "delay": 8,
+                "takeoffTimeAct": "2026-12-14T12:51:11.366Z",
+                "durationAct": 27,
+                "arrTimeAct": "2026-12-14T13:17:53.383Z",
+                "open": "2026-12-14T12:23:41.183Z",
+                "close": "2026-12-14T13:22:49.943Z",
+                "rating": 9.95,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 128,
+                        "fuel": 804,
+                        "expenses": 2565,
+                        "penalties": 567,
+                        "revenue": 7857,
+                        "balance": 4725,
+                        "prices": {
+                            "ticketPrice": 86,
+                            "cargoUnitPrice": 97,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 81,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 728,
+                        "aircraft": 1557,
+                        "handling": 28,
+                        "landing": 252
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 7857
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 14 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 567
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 40
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.52G (431 ft/min, challenging  conditions)<br/>Distance from threshold: 303m (accepted range: 176-705m)<br/>Average centerline deviation: 2.05m<br/>Max centerline deviation: 2.71m",
+                            "penalty": {
+                                "points": -5,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.52,
+                                        "rate": 431
+                                    },
+                                    "weather": {
+                                        "windDir": 184.76,
+                                        "windSpd": 4.08,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-14T11:50:49.547Z",
+                "updatedAt": "2026-12-14T13:22:50.022Z",
+                "dep": {
+                    "icao": "UKKM",
+                    "name": "Hostomel Airport",
+                    "city": "Kiev",
+                    "location": {
+                        "lat": 50.6035,
+                        "lon": 30.1919,
+                        "elev": 517
+                    }
+                },
+                "arr": {
+                    "icao": "UKKE",
+                    "name": "Cherkasy International Airport",
+                    "city": "Cherkasy",
+                    "location": {
+                        "lat": 49.4156,
+                        "lon": 31.9953,
+                        "elev": 375
+                    }
+                },
+                "actArr": {
+                    "icao": "UKKE",
+                    "name": "Cherkasy International Airport",
+                    "city": "Cherkasy",
+                    "location": {
+                        "lat": 49.4156,
+                        "lon": 31.9953,
+                        "elev": 375
+                    }
+                }
+            }
+        ]
     }
 ]
