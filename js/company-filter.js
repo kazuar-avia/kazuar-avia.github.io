@@ -19,7 +19,91 @@
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const norm = s => String(s || '').toLowerCase().replace(/[\s\-_.]/g, '');
 
-  const state = {open: false, type: {kind: 'text', value: ''}, airline: {kind: 'text', value: ''}, dep: '', arr: ''};
+  const state = {open: true, sch: false, fn: '', type: {kind: 'text', value: ''}, airline: {kind: 'text', value: ''}, dep: '', arr: ''};
+
+  // ---------- «За номером рейсу» (з 15.12.2026): цифри після UKL → рядок js/flight-numbers.js (той самий, що на index.html) → картка літака ----------
+  const fnDb = () => window.UCAA_FLIGHT_NUMBERS || [];
+  const fnOn = () => state.fn.length >= 3 && fnDb().length > 0;   // поки таблиця номерів не завантажилась — не шукаємо
+  const regOf = r => (String(r?.aircraft || '').match(/\bUR-[A-Z0-9]{3,5}\b/) || [''])[0];
+  const isDry = r => /dry\s*lease/i.test(r?.airline || '');
+  function fnRow() {
+    if (!fnOn()) return null;
+    const n = parseInt(state.fn, 10);
+    return fnDb().find(r => r.from && n >= r.from && n <= r.to) || null;
+  }
+  // реєстраційний як окреме слово в назві картки («Ukraine Int. | 737-800 | UR-UIA»)
+  const cardHasReg = (card, reg) => reg && new RegExp(`(^|[^A-Z0-9-])${reg}([^A-Z0-9]|$)`).test(String(card.dataset.liveryTitle || card.querySelector('.company-livery-title')?.textContent || ''));
+  // Dry Lease: «737-MAX8 189 pax l MSFS» → картки DRY LEASE з MAX8 і MSFS; «Будь-який ПС…» → усі картки DRY LEASE
+  function dryCardOk(card, r) {
+    const want = String(r.aircraft || '');
+    if (/будь-який/i.test(want)) return true;
+    const title = norm(card.dataset.liveryTitle || card.querySelector('.company-livery-title')?.textContent || '');
+    const words = want.replace(/\bl\b.*$/, ' ').split(/\s+/).map(norm).filter(w => /[a-z]/.test(w) && /\d/.test(w)).map(w => w.replace(/^\d{3}-?/, ''));
+    const sim = (want.match(/\bl\s+(MSFS|XP)\b/i) || [])[1];
+    return words.every(w => title.includes(w)) && (!sim || title.includes(sim.toLowerCase()));
+  }
+  // розклад бортів сайту (той самий, що відкривається по 📅 на картці): COMPANY/ucaa-livery-database.json → scheduleAssignments
+  // номер рейсу → за якими бортами (UR-…) він закріплений, у які дні і маршрут. Один номер може бути на кількох бортах.
+  let asgMap = null;
+  fetch('COMPANY/ucaa-livery-database.json?', {cache: 'default'}).then(r => r.ok ? r.json() : null).then(j => {
+    asgMap = new Map();
+    Object.values(j?.scheduleAssignments || {}).forEach(a => {
+      const n = parseInt(a?.number, 10);
+      if (isNaN(n) || a.active === false) return;
+      if (!asgMap.has(n)) asgMap.set(n, []);
+      asgMap.get(n).push(a);
+    });
+    if (state.fn) apply();
+  }).catch(() => { asgMap = new Map(); });
+  const fnAsg = () => (fnOn() && asgMap ? asgMap.get(parseInt(state.fn, 10)) || [] : []);
+  const DAYS = {mon: 'пн', tue: 'вт', wed: 'ср', thu: 'чт', fri: 'пт', sat: 'сб', sun: 'нд'};
+  // які картки показати: борт з таблиці номерів + усі борти, за якими цей номер закріплений у розкладі сайту
+  let FNX = null;
+  function fnContext() {
+    if (!fnOn()) return null;
+    const r = fnRow(), asg = fnAsg();
+    const all = allCards().map(cardInfo).filter(i => i.section !== 'liveair');
+    const regs = [...new Set([...(r && !isDry(r) && regOf(r) ? [regOf(r)] : []), ...asg.flatMap(a => a.assignedRegistrations || [])])];
+    const cards = all.filter(i => regs.some(g => cardHasReg(i.card, g)));
+    const prim = r && !isDry(r) ? cards.filter(i => cardHasReg(i.card, regOf(r))).length : 0;
+    return {r, asg, regs, cards: new Set(cards.map(i => i.card)), prim, extra: cards.length - prim};
+  }  function fnOk(i) {
+    if (!fnOn()) return true;
+    return Boolean(FNX && FNX.cards.has(i.card));
+  }
+  // «737-800 (pax) based in UKKK l UR-UCA» → {type, bases, reg}
+  function fnParts(r) {
+    const s = String(r.aircraft || '');
+    const reg = regOf(r);
+    const m = s.match(/^(.*?)\s+based in\s+(.*?)(\s+l\s+.*)?$/i);
+    const type = (m ? m[1] : s.replace(/\s+l\s+.*$/, '')).trim();
+    const bases = m ? m[2].trim() : '';
+    const tail = (s.match(/\s+l\s+(.*)$/) || [])[1] || '';
+    return {type, bases, reg, sim: reg ? '' : tail};
+  }
+  function fnResultHtml(shown) {
+    if (!state.fn) return '';
+    if (state.fn.length >= 3 && !fnDb().length) return '<span class="cff-fnhint">⏳ завантаження номерів рейсів…</span>';
+    if (!fnOn()) return '<span class="cff-fnhint">Введіть 3–4 цифри номера рейсу (без UKL)</span>';
+    const x = FNX || fnContext();
+    const r = x?.r, asg = x?.asg || [];
+    // рядок розкладу сайту (як по 📅): маршрут і за якими бортами закріплений номер, у які дні
+    const byReg = new Map();
+    asg.forEach(a => (a.assignedRegistrations || []).forEach(g => {
+      if (!byReg.has(g)) byReg.set(g, new Set());
+      (a.days || []).forEach(d => byReg.get(g).add(d));
+    }));
+    const route = asg[0] ? `<b>${esc(asg[0].dep)} → ${esc(asg[0].arr)}</b> · ` : '';
+    const ns = byReg.size ? `<div class="cff-fnns">📅 Розклад бортів: ${route}${[...byReg].map(([g, ds]) =>
+      `<b class="cff-fnreg">${esc(g)}</b>${ds.size ? ` (${Object.keys(DAYS).filter(d => ds.has(d)).map(d => DAYS[d]).join(', ')})` : ''}`).join(', ')}</div>` : '';
+    if (!r && !asg.length) return `<span class="cff-fnno">UKL${esc(state.fn)} — такого номера нема в розкладі UCAA</span>`;
+    if (!r) return `✈ <b>UKL${esc(state.fn)}</b>${shown ? '' : ' — карток цих бортів зараз нема'}${ns}`;
+    const p = fnParts(r);
+    const what = `<b>UKL${esc(state.fn)}</b> → <b>${esc(r.airline)}</b> · ${esc(p.type)}${p.sim ? ` (${esc(p.sim)})` : ''}${p.bases ? ` · база ${esc(p.bases)}` : ''}${p.reg ? ` · <b class="cff-fnreg">${esc(p.reg)}</b>` : ''}`;
+    const note = isDry(r) ? ' — літак на вибір, картки — у розділі DRY LEASE'
+      : x.prim ? '' : ' — картки цього літака зараз нема (або її ховають інші поля фільтру)';
+    return `✈ ${what}<span class="cff-fnnote">${note}</span>${ns}`;
+  }
 
   // ---------- дані карток ----------
   function cardInfo(card) {
@@ -111,7 +195,9 @@
   }
   const depOk = i => !state.dep || i.dep.startsWith(state.dep);
   const arrOk = i => !state.arr || i.arr.startsWith(state.arr);
-  const active = () => Boolean(state.type.value || state.airline.value || state.dep || state.arr);
+  // клік по зеленому SCHEDULE — лише картки, де зараз запропоновано SCHEDULE
+  const schOk = i => !state.sch || Boolean(i.card.querySelector('.flight-number-schedule'));
+  const active = () => Boolean(state.sch || fnOn() || state.type.value || state.airline.value || state.dep || state.arr);
 
   // ---------- панель ----------
   let panel = null;
@@ -135,42 +221,60 @@
         <span class="cff-title"><span class="cff-tfull">Фільтр запропонованих рейсів</span><span class="cff-tshort">Фільтр</span></span><span class="cff-count"></span><button type="button" class="cff-reset" hidden>✕ Скинути</button>
         <button type="button" class="cff-rnd" title="Місія за пиріжки або просто випадковий рейс">🎯 МІСІЯ / Випадковий рейс</button></div>`;
     }
-    panel.querySelector('.cff-body')?.remove();
-    panel.insertAdjacentHTML('beforeend', `
+    // форма вже є в pilot-cabinet.html (видно одразу, ще до завантаження скриптів) — беремо її; що встигли вписати — підхоплюємо нижче
+    if (!panel.querySelector('.cff-field[data-k="fn"]')) panel.querySelector('.cff-body')?.remove();   // стара розмітка без «За номером рейсу»
+    if (!panel.querySelector('.cff-body')) panel.insertAdjacentHTML('beforeend', `
       <form class="cff-body" hidden autocomplete="off" role="search" onsubmit="return false">
+        ${field('fn', 'За номером рейсу', 'Номер рейсу з NewSky')}
         ${field('type', 'Тип літака', 'напр. 319, A, Boeing')}
         ${field('airline', 'Авіакомпанія', 'UCAA, Windrose, SkyUp…')}
         ${field('dep', 'Виліт', 'ICAO')}
         ${field('arr', 'Прибуття', 'ICAO')}
+        <div class="cff-fnres" hidden></div>
       </form>`);
     panel.querySelector('.cff-rnd').onclick = pickRandom;
     panel.querySelector('.cff-tog').onclick = () => { state.open = !state.open; syncOpen(); };
     panel.querySelector('.cff-title').onclick = () => { state.open = !state.open; syncOpen(); };
     panel.querySelector('.cff-reset').onclick = () => {
-      state.type = {kind: 'text', value: ''}; state.airline = {kind: 'text', value: ''}; state.dep = ''; state.arr = '';
+      state.sch = false; panel.querySelector('.cff-schbadge')?.classList.remove('on');
+      state.fn = ''; state.type = {kind: 'text', value: ''}; state.airline = {kind: 'text', value: ''}; state.dep = ''; state.arr = '';
       panel.querySelectorAll('.cff-field input').forEach(i => { i.value = ''; });
       closePop(); apply();
     };
     panel.querySelectorAll('.cff-field').forEach(f => {
       const key = f.dataset.k, input = f.querySelector('input');
       input.addEventListener('input', () => {
-        if (key === 'dep' || key === 'arr') { const v = icaoOnly(input.value); if (input.value !== v) input.value = v; state[key] = v; }
+        if (key === 'fn') { const v = input.value.replace(/\D/g, '').slice(0, 4); if (input.value !== v) input.value = v; state.fn = v; }
+        else if (key === 'dep' || key === 'arr') { const v = icaoOnly(input.value); if (input.value !== v) input.value = v; state[key] = v; }
         else state[key] = {kind: 'text', value: input.value.trim()};
         apply();
-        // тип літака: почали писати — список закривається (не перекриває результат); інші поля — підказки оновлюються під введене
-        if (key === 'type' && input.value.trim()) closePop();
+        // тип літака і номер рейсу: почали писати — список закривається (не перекриває результат); інші поля — підказки оновлюються під введене
+        if ((key === 'type' || key === 'fn') && input.value.trim()) closePop();
         else if (pop?.dataset.k === key) openPop(key);
       });
-      input.addEventListener('focus', () => { if (!(key === 'type' && input.value.trim())) openPop(key); });
+      input.addEventListener('focus', () => { if (!((key === 'type' || key === 'fn') && input.value.trim())) openPop(key); });
       f.querySelector('.cff-pick').onclick = e => { e.stopPropagation(); if (pop?.dataset.k === key) closePop(); else openPop(key); };
       f.querySelector('.cff-clear').onclick = () => {
         input.value = '';
-        if (key === 'dep' || key === 'arr') state[key] = ''; else state[key] = {kind: 'text', value: ''};
+        if (key === 'dep' || key === 'arr' || key === 'fn') state[key] = ''; else state[key] = {kind: 'text', value: ''};
         closePop(); apply();
       };
     });
     document.addEventListener('click', e => { if (pop && !e.target.closest('.cff-pop') && !e.target.closest('.cff-field')) closePop(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); });
+    const sb = panel.querySelector('.cff-schbadge');
+    if (sb) {
+      sb.title = 'Показати всі доступні рейси SCHEDULE (ще раз — зняти)';
+      sb.onclick = e => { e.preventDefault(); e.stopPropagation(); state.sch = !state.sch; sb.classList.toggle('on', state.sch); closePop(); apply(); };
+    }
+    // вписане до завантаження скрипта — у стан фільтру
+    panel.querySelectorAll('.cff-field input').forEach(input => {
+      const key = input.closest('.cff-field').dataset.k, v = input.value.trim();
+      if (!v) return;
+      if (key === 'fn') state.fn = input.value = v.replace(/\D/g, '').slice(0, 4);
+      else if (key === 'dep' || key === 'arr') state[key] = input.value = icaoOnly(v);
+      else state[key] = {kind: 'text', value: v};
+    });
     syncOpen();
   }
   // «Підібрати випадковий рейс» — рулетка у вікні. Пул: картки з запропонованим рейсом (під фільтр, якщо він увімкнений; згорнуті розділи — теж беремо).
@@ -506,9 +610,9 @@
     pickedTimer = setTimeout(() => card.classList.remove('cff-picked'), 6000);
   }
   function field(k, label, ph) {
-    return `<div class="cff-field" data-k="${k}"><span class="cff-lbl">${label}</span><div class="cff-row">
+    return `<div class="cff-field" data-k="${k}"><span class="cff-lbl">${label}${k === 'fn' ? ' <span class="cff-schbadge">SCHEDULE</span>' : ''}</span><div class="cff-row">
       <input type="text" name="cff-filter-${k}" id="cff-filter-${k}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-        data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="${label}" placeholder="${ph}"${k === 'dep' || k === 'arr' ? ' maxlength="4"' : ''}>
+        data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-label="${label}" placeholder="${ph}"${k === 'dep' || k === 'arr' ? ' maxlength="4"' : k === 'fn' ? ' inputmode="numeric" maxlength="7"' : ''}>
       <button type="button" class="cff-pick" title="Вибрати зі списку">▾</button><button type="button" class="cff-clear" title="Очистити">✕</button></div></div>`;
   }
   function syncOpen() {
@@ -524,12 +628,14 @@
   function closePop() { pop?.remove(); pop = null; }
   function openPop(key) {
     closePop();
+    FNX = fnContext();
     const f = panel.querySelector(`.cff-field[data-k="${key}"]`);
     pop = document.createElement('div');
     pop.className = `cff-pop cff-pop-${key}`;
     pop.dataset.k = key;
-    const list = infos().filter(i => i.section !== 'liveair');   // LIVE — копії карток з інших розділів, не рахуємо двічі
-    if (key === 'type') renderTypePop(list.filter(i => airlineOk(i) && depOk(i) && arrOk(i)));
+    const list = infos().filter(i => i.section !== 'liveair' && fnOk(i) && schOk(i));   // LIVE — копії карток з інших розділів, не рахуємо двічі
+    if (key === 'fn') renderFnPop();
+    else if (key === 'type') renderTypePop(list.filter(i => airlineOk(i) && depOk(i) && arrOk(i)));
     else if (key === 'airline') renderAirlinePop(list.filter(i => typeOk(i) && depOk(i) && arrOk(i)));
     else renderIcaoPop(key, list.filter(i => typeOk(i) && airlineOk(i) && (key === 'dep' ? arrOk(i) : depOk(i))));
     f.appendChild(pop);
@@ -552,6 +658,35 @@
       pop.querySelectorAll('[data-model]').forEach(b => { b.onclick = e => { e.stopPropagation(); setType({kind: 'model', value: b.dataset.model, mfr: b.dataset.mm}, `${b.dataset.mm === 'Інші' ? '' : b.dataset.mm + ' '}${b.dataset.model}`); closePop(); }; });
     };
     draw();
+  }
+  // ▾ біля «За номером рейсу»: літаки з номерами рейсів (UCAA першою); клік — перший номер цього літака
+  function renderFnPop() {
+    const by = new Map();
+    fnDb().forEach(r => {
+      const reg = regOf(r);
+      if (!reg || isDry(r)) return;
+      if (!by.has(reg)) by.set(reg, {reg, airline: r.airline, type: fnParts(r).type, rows: []});
+      by.get(reg).rows.push(r);
+    });
+    // лише літаки, у яких ЗАРАЗ запропоновано SCHEDULE (на картці — зелений значок з номером рейсу, .flight-number-schedule)
+    const cards = allCards().filter(c => c.querySelector('.flight-number-schedule'));
+    const items = [...by.values()].map(it => {
+      const card = cards.find(c => cardHasReg(c, it.reg));
+      if (!card) return null;
+      const num = (card.querySelector('.flight-number-schedule').textContent.match(/\d{3,4}/) || [String(it.rows[0].from)])[0];
+      const info = cardInfo(card);
+      return {...it, num, dep: info.dep, arr: info.arr};
+    }).filter(Boolean).sort((a, b) => (b.airline === 'UCAA') - (a.airline === 'UCAA') || a.airline.localeCompare(b.airline) || a.num - b.num);
+    const cur = fnRow();
+    pop.innerHTML = `<div class="cff-col cff-one cff-fns">${items.map(it => `<button type="button" class="cff-opt${cur && regOf(cur) === it.reg ? ' on' : ''}" data-fn="${esc(it.num)}">
+        <span class="cff-fnl"><b>${esc(it.reg)}</b> <span class="cff-fnal">${esc(it.airline)} · ${esc(it.type)}</span></span><small><b class="cff-fnnum">${esc(it.num)}</b> ${esc(it.dep)}${it.arr ? ` → ${esc(it.arr)}` : ''}</small></button>`).join('')
+      || '<div class="cff-empty">зараз немає запропонованих рейсів SCHEDULE</div>'}</div>`;
+    pop.querySelectorAll('[data-fn]').forEach(b => { b.onclick = e => {
+      e.stopPropagation();
+      state.fn = b.dataset.fn;
+      panel.querySelector('.cff-field[data-k="fn"] input').value = state.fn;
+      closePop(); apply();
+    }; });
   }
   function setType(v, text) { state.type = v; panel.querySelector('.cff-field[data-k="type"] input').value = text; apply(); }
   function renderAirlinePop(list) {
@@ -587,26 +722,38 @@
   let applying = false;
   function apply() {
     if (!ensurePanel()) return;
+    FNX = fnContext();
     applying = true;
     const on = active();
     let shown = 0;
     const list = infos();
     list.forEach(i => {
       if (i.section === 'liveair') { i.card.classList.remove('cff-hide'); return; }   // LIVE NOW і вкладки — завжди як є, фільтр їх не чіпає
-      const ok = !on || (typeOk(i) && airlineOk(i) && depOk(i) && arrOk(i));
+      const ok = !on || (schOk(i) && fnOk(i) && typeOk(i) && airlineOk(i) && depOk(i) && arrOk(i));
       i.card.classList.toggle('cff-hide', !ok);
       if (ok) shown++;
+    });
+    // номер рейсу Dry Lease — показуємо відповідні картки DRY LEASE (зазвичай цей розділ у фільтрі не бере участі)
+    const fr = fnRow();
+    const dry = fr && isDry(fr) ? fr : null;
+    document.querySelectorAll('#companyView .drylease-section .company-livery-card').forEach(c => {
+      const ok = !dry || dryCardOk(c, dry);
+      c.classList.toggle('cff-hide', !ok);
+      if (dry && ok) shown++;
     });
     // секції, де після фільтру нічого не лишилось, — ховаємо (поки фільтр увімкнено); LIVE NOW — ніколи
     SECTIONS.forEach(s => {
       const sec = document.querySelector(`#companyView .${s}-section`);
       if (!sec || s === 'liveair') { sec?.classList.remove('cff-hide-sec'); return; }
-      const any = !OUT.includes(s) && [...sec.querySelectorAll('.company-livery-card')].some(c => !c.classList.contains('cff-hide'));
+      const any = (!OUT.includes(s) || (dry && s === 'drylease')) && [...sec.querySelectorAll('.company-livery-card')].some(c => !c.classList.contains('cff-hide'));
       sec.classList.toggle('cff-hide-sec', on && !any);
     });
     const total = list.filter(i => i.section !== 'liveair').length;
-    panel.querySelector('.cff-count').textContent = on ? `знайдено ${shown} з ${total}` : '';
-    panel.querySelector('.cff-reset').hidden = !on;
+    const reys = n => n % 10 === 1 && n % 100 !== 11 ? 'рейс' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'рейси' : 'рейсів';
+    panel.querySelector('.cff-count').textContent = !on ? '' : state.sch ? `знайдено ${shown} SCHEDULE ${reys(shown)}` : `знайдено ${shown} з ${total}`;
+    panel.querySelector('.cff-reset').hidden = !on && !state.fn;
+    const res = panel.querySelector('.cff-fnres');
+    if (res) { const h = fnResultHtml(shown); if (res.innerHTML !== h) res.innerHTML = h; res.hidden = !h; }
     panel.classList.toggle('cff-active', on);
     markMissions();
     loadActiveMissions();
@@ -622,11 +769,31 @@
     .cff-panel .cff-reset{height:24.75px;box-sizing:border-box;padding:2px 9px;border:1px solid #c0392b;background:#fdecea;color:#c0392b;font:bold 12px Arial,sans-serif;cursor:pointer}
     .cff-panel .cff-reset:hover{background:#c0392b;color:#fff}
     .cff-panel .cff-body{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:8px 10px 10px}
+    /* 5 полів: номер рейсу першим; тип, виліт, прибуття — вужчі */
+    .cff-panel .cff-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.72fr) minmax(0,.72fr)}
+    .cff-field[data-k="fn"] input{font:bold 15px Consolas,"Courier New",monospace;letter-spacing:1px}
+    .cff-fnres{grid-column:1/-1;padding:6px 10px;border:1px solid #e3d29a;border-radius:6px;background:#fffbea;font:14px Arial,sans-serif;color:#222}
+    .cff-fnres[hidden]{display:none}
+    .cff-fnres .cff-fnreg{font-family:Consolas,"Courier New",monospace}
+    .cff-fnres .cff-fnnote{color:#8a6d00}
+    .cff-fnres .cff-fnno{color:#a33;font-weight:bold}
+    .cff-fnres .cff-fnhint{color:#777}
+    .cff-fnres .cff-fnns{margin-top:3px;font-size:13px;color:#444}
+    .cff-pop-fn{min-width:400px;max-width:92vw}
+    .cff-fns .cff-fnl{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .cff-fns .cff-fnl b{font-family:Consolas,"Courier New",monospace}
+    .cff-fns .cff-fnal{color:#555}
+    .cff-schbadge{display:inline-block;margin-left:4px;padding:2px 6px;border-radius:5px;background:#55ad55;color:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.133);font:bold 10px/12px Arial,sans-serif}
+    .cff-schbadge{cursor:pointer;user-select:none}
+    .cff-schbadge:hover{background:#3f9a3f}
+    .cff-schbadge.on{background:#2f7d32;box-shadow:0 0 0 2px #ffd43b}
+    .cff-fns .cff-fnnum{color:#2f7d32;font-family:Consolas,"Courier New",monospace}
+    body.mobile-cabinet .cff-panel .cff-field[data-k="fn"]{grid-column:1/-1}
     .cff-panel .cff-body[hidden]{display:none}
     .cff-field{position:relative;min-width:0}
-    .cff-lbl{display:block;margin-bottom:3px;font:bold 11px Arial,sans-serif;color:#555;text-transform:uppercase}
+    .cff-lbl{display:flex;align-items:center;height:16px;margin-bottom:3px;font:bold 11px Arial,sans-serif;color:#555;text-transform:uppercase;white-space:nowrap}
     .cff-row{display:flex;gap:3px}
-    .cff-row input{flex:1;min-width:0;box-sizing:border-box;padding:5px 8px;border:1px solid #999;background:#fff;font:14px Arial,sans-serif}
+    .cff-row input{flex:1;min-width:0;height:30px;box-sizing:border-box;padding:5px 8px;border:1px solid #999;background:#fff;font:14px Arial,sans-serif}
     .cff-field[data-k="dep"] input,.cff-field[data-k="arr"] input{font:bold 15px Consolas,"Courier New",monospace;letter-spacing:2px;text-transform:uppercase}
     .cff-row input::placeholder{font:13px Arial,sans-serif;letter-spacing:0;text-transform:none;color:#999}
     .cff-row input:focus{outline:none;background:#fffbe0;border-color:#b08b26}
@@ -736,4 +903,6 @@
   }).observe(document.body, {childList: true, subtree: true});
   setInterval(() => { if (document.getElementById('companyView') && (!panel || !panel.isConnected)) apply(); }, 1500);
   apply();
+  // таблиця номерів (js/flight-numbers.js) може підвантажитись пізніше — тоді застосувати фільтр ще раз
+  if (!fnDb().length) { const w = setInterval(() => { if (fnDb().length) { clearInterval(w); apply(); } }, 300); }
 })();
