@@ -1,8 +1,13 @@
-﻿(function () {
+(function () {
   const START_WEEK = 2;
   const MAX_WEEK = 53;
   const YEAR = 2026;
 
+  // id рейсу NewSky → правильний борт (як aircraft у normalizeFlight)
+  const FLIGHT_AIRCRAFT_FIXES = {
+    // 12.12.2026 Kazuar Avia, № 335 UKDD → UKLN: виконано на UR-LUF, а в NewSky записано на SkyUp UR-SQE
+    '6b1d86eb5516042e48955110': {id: '6b218472d962ff40f14df0f9', icao: 'B737', name: 'Boeing 737-700', fleetName: 'Boeing 737-700'}
+  };
   const padWeek = week => String(week).padStart(2, '0');
   const fileUrl = week => `FLIGHTS/${YEAR}-W${padWeek(week)}.json`;
 
@@ -268,6 +273,13 @@
       flight.arrival = act;
       flight.diverted = true;
       flight.routeType = routeType(flight.departure?.icao, act.icao);
+    });
+    // Ручні виправлення борта (у NewSky рейс записаний не на той літак). Діє і для тижневих файлів, і для архіву.
+    flights.forEach(flight => {
+      const fix = FLIGHT_AIRCRAFT_FIXES[flight.id];
+      if (!fix) return;
+      flight.recordedAircraft = flight.aircraft;
+      flight.aircraft = {...flight.aircraft, ...fix};
     });
     enrichFlightAirportLocations(flights, airportLocations);
     const latestPilotIdentity = new Map();

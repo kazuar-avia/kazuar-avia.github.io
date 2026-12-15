@@ -463,6 +463,36 @@ function freeProposalWithRange(demand, airports, current, target, aircraft, mode
   return inboundDemandProposal(demand, target, aircraft, mode, airports);
 }
 
+// рейс за попитом — лише якщо до SCHEDULE більше стількох днів (тобто 3+)
+const DEMAND_MAX_WAIT_DAYS = 2;
+
+// через скільки днів (0 = сьогодні) найближчий SCHEDULE з аеропорту icao; null — нема
+function nearestScheduleOffsetFrom(routes, icao, now = new Date()) {
+  const code = upper(icao);
+  let best = null;
+  array(routes).filter(route => upper(route?.dep) === code).forEach(route => {
+    const days = new Set(array(route?.days).map(day => String(day).trim().toLowerCase()));
+    for (let offset = 0; offset < 7; offset += 1) {
+      if (!days.size || days.has(dayKey(new Date(now.getTime() + offset * 86400000)))) {
+        if (best === null || offset < best) best = offset;
+        break;
+      }
+    }
+  });
+  return best;
+}
+
+// FREE назад туди, звідки літак прилетів останнім рейсом (замість «застряг на ТО»)
+function returnBackProposal(aircraft, completedFlights, current, airports) {
+  const latest = array(completedFlights)
+    .filter(flight => !flight?.status || flight.status === 'completed')
+    .filter(flight => completedFlightMatchesAircraft(flight, aircraft))
+    .sort((a, b) => completedFlightEndTime(b) - completedFlightEndTime(a))[0];
+  const back = upper(latest?.departure?.icao || latest?.dep?.icao || latest?.dep);
+  if (!back || back === current || !routeFits(airports, aircraft, current, back)) return null;
+  return {kind: 'free', reason: 'return-back', dep: current, arr: back};
+}
+
 function proposedRouteForAircraft({db, aircraft, airports, demand, now, completedFlights = []}) {
   if (!aircraft?.id) return null;
   const current = upper(aircraft.lastflightlocationICAO || aircraft.lastFlightLocationIcao || aircraft.locationIcao);
@@ -476,6 +506,14 @@ function proposedRouteForAircraft({db, aircraft, airports, demand, now, complete
   }
   const routeFromScheduleToday = pickScheduleRoute(todayRoutes.filter(route => route.dep === scheduleIcao), aircraft, completedFlights, now);
   if (activeRoutes.length && scheduleIcao && current !== scheduleIcao) {
+    // до найближчого SCHEDULE з точки розкладу 3+ дні — спершу рейс за попитом NewSky; 2 дні і менше — FREE назад у точку розкладу
+    const offset = nearestScheduleOffsetFrom(activeRoutes, scheduleIcao, now);
+    if (offset === null || offset > DEMAND_MAX_WAIT_DAYS) {
+      const demandRoute = demandProposalFromOrigin(demand, current, aircraft, mode, airports);
+      if (demandRoute) return demandRoute;
+      // на базі попиту нема — чекає тут, а не летить одразу назад у точку розкладу
+      if (offset !== null && baseIcaosForAircraft(aircraft).includes(current)) return null;
+    }
     return freeProposalWithRange(
       demand,
       airports,
@@ -487,8 +525,22 @@ function proposedRouteForAircraft({db, aircraft, airports, demand, now, complete
     );
   }
   if (activeRoutes.length && current === scheduleIcao) {
+    // до SCHEDULE звідси 2 дні і менше — літак чекає в точці розкладу
+    const offsetHere = nearestScheduleOffsetFrom(activeRoutes, current, now);
+    if (offsetHere !== null && offsetHere <= DEMAND_MAX_WAIT_DAYS) return null;
     const demandRoute = demandProposalFromOrigin(demand, current, aircraft, mode, airports);
     if (demandRoute) return demandRoute;
+    // аеропорт не з розкладу і не база («застряг») — FREE назад, звідки прилетів
+    const inSchedule = activeRoutes.some(route => route.dep === current || route.arr === current);
+    if (!inSchedule && !baseIcaosForAircraft(aircraft).includes(current)) {
+      return returnBackProposal(aircraft, completedFlights, current, airports);
+    }
+    // до SCHEDULE 3+ дні, а попиту звідси нема (попит є лише з українських аеропортів) — FREE на базу
+    const homeBase = baseIcaosForAircraft(aircraft).find(base => base !== current);
+    if (homeBase && !baseIcaosForAircraft(aircraft).includes(current)) {
+      const toBase = freeProposalWithRange(demand, airports, current, homeBase, aircraft, mode, 'base-return');
+      if (toBase && toBase.reason === 'base-return') return toBase;
+    }
     return null;
   }
   const bases = baseIcaosForAircraft(aircraft);

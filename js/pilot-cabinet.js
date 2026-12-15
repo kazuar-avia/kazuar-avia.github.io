@@ -3436,6 +3436,11 @@ function bindCompanyLiveryDialogs() {
   if (grid && !grid.dataset.liveryOrderReady && wetCards.length >= 9) {
     const orderedCards = [0, 4, 5, 1, 3, 2, 6, 7, 8].map(index => wetCards[index]).filter(Boolean);
     orderedCards.forEach(card => grid.appendChild(card));
+    // 757-200 UR-SUN і UR-SUF — у самий кінець, після Embraer 190F UR-ECA
+    ['6ade01dff7e01a70896d7dbb', '6ae4b5b4f7e01a7089fb6262'].forEach(id => {
+      const card = grid.querySelector(`:scope > .company-livery-card[data-aircraft-id="${id}"]`);
+      if (card) grid.appendChild(card);
+    });
     grid.dataset.liveryOrderReady = '1';
     wetCards = orderedCards;
   }
@@ -4213,6 +4218,21 @@ function companyLiveryAircraftForCard(card, flights = [], latest = null, headlin
     };
   }
   const firstFlight = latest || flights.find(flight => flight?.aircraft?.id);
+  // новий борт, якого ще нема в даних бота (жодного рейсу / ще не з'явився у вивантаженні NewSky):
+  // ID і UR-… — з картки, локація й база — data-current-icao, щоб 📅 і SCHEDULE (scheduleAssignments за ID / UR-…) працювали одразу
+  const cardId = String(card?.dataset?.aircraftId || '').trim();
+  const cardIcao = String(card?.dataset?.currentIcao || '').trim().toUpperCase();
+  if (cardId && titleRegistration) {
+    return {
+      id: cardId,
+      registration: String(titleRegistration).trim().toUpperCase(),
+      name: '',
+      airframeIdent: firstFlight ? liveryAircraftCode(firstFlight) : '',
+      airframeType: firstFlight ? liveryAircraftCode(firstFlight) : '',
+      locationIcao: cardIcao,
+      basesFromName: cardIcao ? [cardIcao] : []
+    };
+  }
   const fallbackId = String(firstFlight?.aircraft?.id || '').trim();
   return fallbackId ? {
     id: fallbackId,
@@ -4472,7 +4492,7 @@ function liveryGuaranteedPremiumAmount(originIcao, destinationIcao, aircraft, ti
 
 // KAZUAR_COMPANY_GIFTS_V1
 function companyGiftPremiumHtml(amountHtml) {
-  return amountHtml === '&mdash;' ? amountHtml : amountHtml + ' <strong class="company-flight-gift" title="2 подарунки за виконання рейсу">+ 🎁 2 шт.</strong>';
+  return amountHtml === '&mdash;' ? amountHtml : amountHtml + ' <strong class="company-flight-gift" title="2 подарунки за виконання рейсу">+ 2 <img class="company-flight-gift-icon" src="ISOMETRIC/christmas/clean/xmas-gift-xs-box.png?v=5b1e1f2e584e" alt="подарунки" width="16" height="16" style="width:16px;height:16px"></strong>';
 }
 function liveryProposalPremiumHtml(proposal, disabled = false) {
   if (disabled || typeof proposal === 'string') return '&mdash;';
@@ -4808,6 +4828,25 @@ function liveryIsScheduleStuck(aircraft, routes, currentIcao) {
   return true;
 }
 
+// рейс за попитом пропонується, лише якщо до SCHEDULE більше стількох днів (тобто 3+)
+const LIVERY_DEMAND_MAX_WAIT_DAYS = 2;
+
+function liveryReturnBackProposal(currentIcao, aircraft, title, latest) {
+  const current = String(currentIcao || '').trim().toUpperCase();
+  const back = String(latest?.departure?.icao || latest?.dep?.icao || '').trim().toUpperCase();
+  if (!current || !back || back === current) return null;
+  const range = liveryAircraftMaxRangeNm(aircraft);
+  const distance = liveryRouteDistanceNm(current, back);
+  if (range && distance && distance > range) return null;
+  return liveryRouteProposalData('free', 'FREE', current, back, {
+    aircraft,
+    aircraftTitle: title,
+    reason: 'return-back',
+    badgeClass: 'company-livery-free-maintenance',
+    title: `FREE flight назад до ${back} — туди, звідки літак прилетів`
+  });
+}
+
 function liveryScheduleStuckMessage(icao) {
   return `Літак застряг на тех.обслуговуванні в ${esc(icao || 'XXXX')}. SCHEDULE недоступні. Зверніться до СЕО`;
 }
@@ -4837,6 +4876,20 @@ function liverySuggestedRouteData(card, title, flights, latest, headline) {
   if (hasScheduleRoutes) {
     const routeFromSchedule = liveryScheduleRouteFrom(routes, scheduleIcao, aircraft) || activeScheduleRoutes.find(route => route.dep === scheduleIcao) || null;
     if (scheduleIcao && currentIcao && currentIcao !== scheduleIcao) {
+      // до найближчого SCHEDULE з точки розкладу 3+ дні — спершу рейс за попитом NewSky;
+      // 2 дні і менше — FREE назад у точку розкладу (нижче)
+      const nearestFromSchedule = liveryNearestScheduleFromIcao(routes, scheduleIcao, aircraft);
+      if (!nearestFromSchedule || nearestFromSchedule.offset > LIVERY_DEMAND_MAX_WAIT_DAYS) {
+        const demandFirst = liveryCharterDemandProposal(currentIcao, aircraft, title, routes);
+        if (demandFirst) return demandFirst;
+        // на базі попиту нема — чекає тут, а не летить одразу назад у точку розкладу
+        if (nearestFromSchedule && liveryBaseIcaosForAircraft(aircraft).includes(currentIcao)) {
+          const waitDate = app.referenceNow instanceof Date && Number.isFinite(app.referenceNow.getTime())
+            ? new Date(app.referenceNow.getTime()) : new Date();
+          waitDate.setUTCDate(waitDate.getUTCDate() + nearestFromSchedule.offset);
+          return `Очікує на базі: SCHEDULE з ${esc(scheduleIcao)} ${liveryScheduleTimingLabelFromOffset(nearestFromSchedule.offset)} (${waitDate.toLocaleDateString('uk-UA', {timeZone:'UTC', day:'2-digit', month:'2-digit'})})`;
+        }
+      }
       const hasNearScheduleFromTarget = scheduleCandidates.includes(routeFromSchedule);
       const timing = hasNearScheduleFromTarget ? liveryScheduleTimingLabel(routeFromSchedule) : 'політ на тех.обслуговування / на базу';
       const freeTitle = hasNearScheduleFromTarget
@@ -4854,12 +4907,36 @@ function liverySuggestedRouteData(card, title, flights, latest, headline) {
     if (scheduleIcao && currentIcao && currentIcao === scheduleIcao) {
       const tomorrowFromSchedule = activeScheduleRoutes.find(route => route.dep === scheduleIcao && liveryRouteRunsTomorrow(route));
       if (tomorrowFromSchedule) return 'Очікує на SCHEDULE завтра';
+      // до SCHEDULE 2 дні — літак уже в точці розкладу, нікуди не відпускаємо
+      const nearestHere = liveryNearestScheduleFromIcao(routes, currentIcao, aircraft);
+      if (nearestHere && nearestHere.offset >= 1 && nearestHere.offset <= LIVERY_DEMAND_MAX_WAIT_DAYS) {
+        const waitDate = app.referenceNow instanceof Date && Number.isFinite(app.referenceNow.getTime())
+          ? new Date(app.referenceNow.getTime()) : new Date();
+        waitDate.setUTCDate(waitDate.getUTCDate() + nearestHere.offset);
+        return `Очікує на SCHEDULE ${liveryScheduleTimingLabelFromOffset(nearestHere.offset)} (${waitDate.toLocaleDateString('uk-UA', {timeZone:'UTC', day:'2-digit', month:'2-digit'})})`;
+      }
       const demandProposal = liveryCharterDemandProposal(currentIcao, aircraft, title, routes);
       if (demandProposal) return demandProposal;
       if (liveryIsScheduleStuck(aircraft, routes, currentIcao)) {
+        // замість «застряг на ТО» — FREE назад, звідки літак прилетів останнім рейсом
+        const back = liveryReturnBackProposal(currentIcao, aircraft, title, latest);
+        if (back) return back;
         return `<span class="company-livery-stuck-text">${liveryScheduleStuckCardMessage()}</span>`;
       }
       const nearest = liveryNearestScheduleFromIcao(routes, currentIcao, aircraft);
+      // до SCHEDULE 3+ дні, а попиту звідси нема (попит NewSky є лише з українських аеропортів) — FREE на базу
+      if (!nearest || nearest.offset > LIVERY_DEMAND_MAX_WAIT_DAYS) {
+        const homeBases = liveryBaseIcaosForAircraft(aircraft);
+        const homeBase = homeBases.includes(currentIcao) ? '' : homeBases[0];
+        if (homeBase) {
+          const toBase = liveryRangeSafeFreeProposal(currentIcao, homeBase, aircraft, title, {
+            reason: 'base',
+            badgeClass: 'company-livery-free-base',
+            title: `FREE flight на базу ${homeBase}: до SCHEDULE ще ${nearest ? nearest.offset : 'багато'} дн., там є попит NewSky`
+          });
+          if (toBase && typeof toBase === 'object') return toBase;
+        }
+      }
       if (nearest && nearest.offset > 1) {
         const date = app.referenceNow instanceof Date && Number.isFinite(app.referenceNow.getTime())
           ? new Date(app.referenceNow.getTime()) : new Date();
@@ -5067,6 +5144,9 @@ function companyLiveryLiveNumberBadge(record, number) {
   } else if (reason === 'maintenance-positioning') {
     badgeClass = 'company-livery-free-maintenance';
     title = 'FREE flight to maintenance / base';
+  } else if (reason === 'return-back') {
+    badgeClass = 'company-livery-free-maintenance';
+    title = 'FREE flight back (where the aircraft came from)';
   } else if (reason === 'demand' || reason === 'charter-demand' || reason === 'inbound-demand' || reason === 'range-inbound-demand') {
     badgeClass = 'company-livery-free-demand';
     title = 'FREE flight by NewSky demand';
@@ -6923,7 +7003,7 @@ function updateCompanyLiveryStatus() {
       const locationLine = anyLiveRecord
         ? `<div class="company-livery-status-line company-livery-status-location company-livery-status-live">${companyLiveryLiveStatusHtml(anyLiveRecord)}</div>`
         : `<div class="company-livery-status-line company-livery-status-location">\u{1F4CC} ${currentLine}</div>`;
-      status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: &mdash;</div>`;
+      status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText.replace(/\$(\d{1,3})[\s\u00a0\u202f](?=\d{3}\b)/g, '$$$1')} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: &mdash;</div>`;
       const logButton = status.querySelector('[data-livery-log-index]');
       if (logButton) {
         logButton.addEventListener('click', event => {
@@ -6960,7 +7040,7 @@ function updateCompanyLiveryStatus() {
     const locationLine = anyLiveRecord
       ? `<div class="company-livery-status-line company-livery-status-location company-livery-status-live">${companyLiveryLiveStatusHtml(anyLiveRecord)}</div>`
       : `<div class="company-livery-status-line company-livery-status-location">\u{1F4CC} ${headlinePrefix}\u0432 ${liveryAirportStatusText(airport)} \u0437 ${latestDateText}</div>`;
-    status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: ${topPilotText}</div>`;
+    status.innerHTML = `${locationLine}<div class="company-livery-status-rule"></div><div class="company-livery-status-line company-livery-status-offer${offerMutedClass}">\u{1F4B0} \u0413\u0430\u0440\u0430\u043D\u0442\u043E\u0432\u0430\u043D\u0430 \u043F\u0440\u0435\u043C\u0456\u044F ${offerMutedClass ? premiumText.replace(/ <strong class="company-flight-gift"[^>]*>.*?<\/strong>/, "") : premiumText.replace(/\$(\d{1,3})[\s\u00a0\u202f](?=\d{3}\b)/g, '$$$1')} \u0437\u0430 \u0440\u0435\u0439\u0441:<div class="company-livery-offer-route">${offerText}</div></div><div class="company-livery-status-top">\u0422\u041E\u041F \u043D\u0430\u043B\u0456\u0442: ${topPilotText}</div>`;
     const logButton = status.querySelector('[data-livery-log-index]');
     if (logButton) {
       logButton.addEventListener('click', event => {
