@@ -168,6 +168,215 @@
                         "elev": 1247
                     }
                 }
+            },
+            {
+                "_id": "6b218378d962ff40f14dd71e",
+                "aircraft": {
+                    "_id": "6988b9149da57b990ad5b53e",
+                    "name": "Airbus A320 neo",
+                    "customName": "DRY LEASE l free A320neo v2 msfs2024",
+                    "icao": "A20N"
+                },
+                "type": "pax",
+                "flightNumber": "657U",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 19,
+                    "weights": {
+                        "cargo": 2318
+                    }
+                },
+                "depTime": "2026-12-15T18:30:00.000Z",
+                "duration": 100,
+                "arrTime": "2026-12-15T20:10:00.000Z",
+                "depTimeAct": "2026-12-15T18:33:41.394Z",
+                "delay": -21,
+                "takeoffTimeAct": "2026-12-15T18:37:35.179Z",
+                "durationAct": 71,
+                "arrTimeAct": "2026-12-15T19:48:59.598Z",
+                "open": "2026-12-15T18:33:31.645Z",
+                "close": "2026-12-15T19:55:24.637Z",
+                "rating": 8.97,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 546,
+                        "fuel": 3204,
+                        "expenses": 8525,
+                        "penalties": 0,
+                        "revenue": 21042,
+                        "balance": 12517,
+                        "prices": {
+                            "ticketPrice": 132,
+                            "cargoUnitPrice": 148,
+                            "costScalars": {
+                                "timeAcceleration": 0.769,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 19,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 6,
+                                "Y": 174
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2229,
+                        "aircraft": 4265,
+                        "handling": 1167,
+                        "landing": 864
+                    },
+                    "revenue": {
+                        "tickets": 18880,
+                        "cargo": 2162
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1022mb instead of 1028.7mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 45
+                                    },
+                                    "weather": {
+                                        "windDir": 315,
+                                        "windSpd": 4.05,
+                                        "windX": -1.9
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Late gear retraction after takeoff more than 90s, actual: 116s",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gear",
+                                "payload": {
+                                    "system": {
+                                        "fps": 47
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.17m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -3,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "spoilers",
+                                "payload": {
+                                    "system": {
+                                        "fps": 44
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.29G (323 ft/min, normal  conditions)<br/>Distance from threshold: 630m (accepted range: 193-776m)<br/>Average centerline deviation: 3.30m<br/>Max centerline deviation: 4.17m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 41
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.29,
+                                        "rate": 323
+                                    },
+                                    "weather": {
+                                        "windDir": 210,
+                                        "windSpd": 9.26,
+                                        "windX": 8
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (1.30x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 41
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.29,
+                                        "rate": 323
+                                    },
+                                    "weather": {
+                                        "windDir": 210,
+                                        "windSpd": 9.26,
+                                        "windX": -7.78
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-15T18:14:16.287Z",
+                "updatedAt": "2026-12-15T19:55:24.721Z",
+                "dep": {
+                    "icao": "UKOO",
+                    "name": "Odesa International Airport",
+                    "city": "Odesa",
+                    "location": {
+                        "lat": 46.427196,
+                        "lon": 30.672649,
+                        "elev": 172
+                    }
+                },
+                "arr": {
+                    "icao": "EPKT",
+                    "name": "Katowice Wojciech Korfanty International Airport",
+                    "city": "Katowice",
+                    "location": {
+                        "lat": 50.476015,
+                        "lon": 19.080705,
+                        "elev": 995
+                    }
+                },
+                "actArr": {
+                    "icao": "EPKT",
+                    "name": "Katowice Wojciech Korfanty International Airport",
+                    "city": "Katowice",
+                    "location": {
+                        "lat": 50.476015,
+                        "lon": 19.080705,
+                        "elev": 995
+                    }
+                }
             }
         ]
     },
