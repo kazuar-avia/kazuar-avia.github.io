@@ -1449,6 +1449,161 @@
                         "elev": 362
                     }
                 }
+            },
+            {
+                "_id": "6b215b6cd962ff40f14a9452",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "904",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 176,
+                    "cargo": 25,
+                    "weights": {
+                        "cargo": 3150
+                    }
+                },
+                "depTime": "2026-12-15T15:45:00.000Z",
+                "duration": 95,
+                "arrTime": "2026-12-15T17:20:00.000Z",
+                "depTimeAct": "2026-12-15T15:41:01.352Z",
+                "delay": 14,
+                "takeoffTimeAct": "2026-12-15T15:45:37.341Z",
+                "durationAct": 109,
+                "arrTimeAct": "2026-12-15T17:34:08.146Z",
+                "open": "2026-12-15T15:32:00.536Z",
+                "close": "2026-12-15T17:37:17.924Z",
+                "rating": 9.68,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 621,
+                        "fuel": 5541,
+                        "expenses": 14325,
+                        "penalties": 0,
+                        "revenue": 31504,
+                        "balance": 17179,
+                        "prices": {
+                            "ticketPrice": 154,
+                            "cargoUnitPrice": 176,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 176,
+                            "cargo": 25,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 176
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6265,
+                        "aircraft": 5100,
+                        "handling": 1595,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 27104,
+                        "cargo": 4400
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 4.60m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -9,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "weather": {
+                                        "windDir": 170,
+                                        "windSpd": 4.37,
+                                        "windX": -3.57
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.59G (178 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": -23,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "bounce",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.59,
+                                        "rate": 178
+                                    },
+                                    "weather": {
+                                        "windDir": 279.92,
+                                        "windSpd": 1.7,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-15T15:23:24.615Z",
+                "updatedAt": "2026-12-15T17:37:18.012Z",
+                "dep": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
