@@ -643,6 +643,180 @@
                         "elev": 362
                     }
                 }
+            },
+            {
+                "_id": "6b2130dfd962ff40f14798b4",
+                "aircraft": {
+                    "_id": "6980e9459da57b990a02e1bd",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Ukraine Int l 737-MAX8 189 pax iFly l UR-MXA",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "166",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 40,
+                    "weights": {
+                        "cargo": 3200
+                    }
+                },
+                "depTime": "2026-12-15T13:00:00.000Z",
+                "duration": 135,
+                "arrTime": "2026-12-15T15:15:00.000Z",
+                "depTimeAct": "2026-12-15T12:50:44.586Z",
+                "delay": -36,
+                "takeoffTimeAct": "2026-12-15T12:57:49.589Z",
+                "durationAct": 101,
+                "arrTimeAct": "2026-12-15T14:38:49.656Z",
+                "open": "2026-12-15T12:28:54.110Z",
+                "close": "2026-12-15T14:47:38.099Z",
+                "rating": 8.95,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 766,
+                        "fuel": 3811,
+                        "expenses": 10602,
+                        "penalties": 0,
+                        "revenue": 42776,
+                        "balance": 32174,
+                        "prices": {
+                            "ticketPrice": 184,
+                            "cargoUnitPrice": 200,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 40,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 189
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 3447,
+                        "aircraft": 4925,
+                        "handling": 1393,
+                        "landing": 837
+                    },
+                    "revenue": {
+                        "tickets": 34776,
+                        "cargo": 8000
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 9.79m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -94,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (790m from threshold beyond 758m max accepted)",
+                            "penalty": {
+                                "points": -11,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.35,
+                                        "rate": 454
+                                    },
+                                    "weather": {
+                                        "windDir": 320,
+                                        "windSpd": 14.94,
+                                        "windX": 9
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.35G (454 ft/min, normal  conditions)<br/>Distance from threshold: 790m (accepted range: 189-758m)<br/>Average centerline deviation: 5.39m<br/>Max centerline deviation: 9.79m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.35,
+                                        "rate": 454
+                                    },
+                                    "weather": {
+                                        "windDir": 320,
+                                        "windSpd": 14.94,
+                                        "windX": -0.25
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-15T12:21:51.597Z",
+                "updatedAt": "2026-12-15T14:47:38.190Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "LATI",
+                    "name": "Tirana International Airport Mother Teresa",
+                    "city": "Rinas",
+                    "location": {
+                        "lat": 41.4147,
+                        "lon": 19.7206,
+                        "elev": 126
+                    }
+                },
+                "actArr": {
+                    "icao": "LATI",
+                    "name": "Tirana International Airport Mother Teresa",
+                    "city": "Rinas",
+                    "location": {
+                        "lat": 41.4147,
+                        "lon": 19.7206,
+                        "elev": 126
+                    }
+                }
             }
         ]
     },
