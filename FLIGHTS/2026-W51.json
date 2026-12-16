@@ -3500,6 +3500,193 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b22b3cad962ff40f15dff47",
+                "aircraft": {
+                    "_id": "6a4f90ec5760ec7cdb612ec3",
+                    "name": "Airbus A320",
+                    "customName": "Aerosvit vs DonbassAero l A320 CFM based in UKBB l UR-DAH",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "920",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 174,
+                    "cargo": 0,
+                    "weights": {
+                        "cargo": 0
+                    }
+                },
+                "depTime": "2026-12-16T16:05:00.000Z",
+                "duration": 125,
+                "arrTime": "2026-12-16T18:10:00.000Z",
+                "depTimeAct": "2026-12-16T16:07:38.538Z",
+                "delay": -2,
+                "takeoffTimeAct": "2026-12-16T16:12:30.555Z",
+                "durationAct": 116,
+                "arrTimeAct": "2026-12-16T18:08:15.525Z",
+                "open": "2026-12-16T16:05:13.982Z",
+                "close": "2026-12-16T18:11:57.567Z",
+                "rating": 9.23,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 713,
+                        "fuel": 4016,
+                        "expenses": 12615,
+                        "penalties": 1304,
+                        "revenue": 30798,
+                        "balance": 16879,
+                        "prices": {
+                            "ticketPrice": 177,
+                            "cargoUnitPrice": 194,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 174,
+                            "cargo": 0,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 174
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4541,
+                        "aircraft": 5300,
+                        "handling": 1409,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 30798,
+                        "cargo": 0
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 6.44m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -40,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 22
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "MLW exceeded: 210kg above maximum landing weight of 64500kg",
+                            "penalty": {
+                                "points": -20,
+                                "cash": 1304
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.22,
+                                        "rate": 171
+                                    },
+                                    "weather": {
+                                        "windDir": 220,
+                                        "windSpd": 1,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.22G (171 ft/min, challenging  conditions)<br/>Distance from threshold: 400m (accepted range: 209-838m)<br/>Average centerline deviation: 0.79m<br/>Max centerline deviation: 1.44m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.22,
+                                        "rate": 171
+                                    },
+                                    "weather": {
+                                        "windDir": 220,
+                                        "windSpd": 1,
+                                        "windX": 0.6
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 94s when required",
+                            "penalty": {
+                                "points": -17,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-16T15:52:42.207Z",
+                "updatedAt": "2026-12-16T18:11:57.655Z",
+                "dep": {
+                    "icao": "LKPR",
+                    "name": "Václav Havel Airport Prague",
+                    "city": "Prague",
+                    "location": {
+                        "lat": 50.100874,
+                        "lon": 14.259911,
+                        "elev": 1247
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
