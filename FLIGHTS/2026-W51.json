@@ -3193,6 +3193,171 @@
                         "elev": 53
                     }
                 }
+            },
+            {
+                "_id": "6b228d25d962ff40f15b401d",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "66MG",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 446,
+                    "cargo": 78,
+                    "weights": {
+                        "cargo": 5616
+                    }
+                },
+                "depTime": "2026-12-16T13:50:00.000Z",
+                "duration": 70,
+                "arrTime": "2026-12-16T15:00:00.000Z",
+                "depTimeAct": "2026-12-16T14:08:08.829Z",
+                "delay": 15,
+                "takeoffTimeAct": "2026-12-16T14:15:45.815Z",
+                "durationAct": 59,
+                "arrTimeAct": "2026-12-16T15:14:38.695Z",
+                "open": "2026-12-16T13:23:14.626Z",
+                "close": "2026-12-16T15:21:18.706Z",
+                "rating": 9.64,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 347,
+                        "fuel": 14546,
+                        "expenses": 57053,
+                        "penalties": 892,
+                        "revenue": 130602,
+                        "balance": 72657,
+                        "prices": {
+                            "ticketPrice": 120,
+                            "cargoUnitPrice": 139,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 446,
+                            "cargo": 78,
+                            "paxByClass": {
+                                "F": 85,
+                                "C": 297,
+                                "Y": 64
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 16445,
+                        "aircraft": 30425,
+                        "handling": 6283,
+                        "landing": 3900
+                    },
+                    "revenue": {
+                        "tickets": 119760,
+                        "cargo": 10842
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 4 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 892
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 6.55m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -36,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 16
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.19G (230 ft/min, normal  conditions)<br/>Distance from threshold: 717m (accepted range: 200-803m)<br/>Average centerline deviation: 4.80m<br/>Max centerline deviation: 6.55m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 17
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.19,
+                                        "rate": 230
+                                    },
+                                    "weather": {
+                                        "windDir": 140,
+                                        "windSpd": 14.5,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-16T13:07:49.492Z",
+                "updatedAt": "2026-12-16T15:21:18.800Z",
+                "dep": {
+                    "icao": "LFPO",
+                    "name": "Paris-Orly Airport",
+                    "city": "Paris (Orly, Val-de-Marne)",
+                    "location": {
+                        "lat": 48.729499,
+                        "lon": 2.358963,
+                        "elev": 291
+                    }
+                },
+                "arr": {
+                    "icao": "LFML",
+                    "name": "Marseille Provence Airport",
+                    "city": "Marignane, Bouches-du-Rhône",
+                    "location": {
+                        "lat": 43.438088,
+                        "lon": 5.2125,
+                        "elev": 74
+                    }
+                },
+                "actArr": {
+                    "icao": "LFML",
+                    "name": "Marseille Provence Airport",
+                    "city": "Marignane, Bouches-du-Rhône",
+                    "location": {
+                        "lat": 43.438088,
+                        "lon": 5.2125,
+                        "elev": 74
+                    }
+                }
             }
         ]
     },
