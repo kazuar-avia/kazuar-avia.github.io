@@ -2939,6 +2939,193 @@
                     },
                     "name": "Zhytomyr Airport"
                 }
+            },
+            {
+                "_id": "6b23bc62d962ff40f16c3aa0",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "1204",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 767,
+                    "cargo": 81,
+                    "weights": {
+                        "cargo": 6966
+                    }
+                },
+                "depTime": "2026-12-17T11:15:00.000Z",
+                "duration": 465,
+                "arrTime": "2026-12-17T19:00:00.000Z",
+                "depTimeAct": "2026-12-17T11:12:24.488Z",
+                "delay": 11,
+                "takeoffTimeAct": "2026-12-17T11:24:32.491Z",
+                "durationAct": 467,
+                "arrTimeAct": "2026-12-17T19:11:14.718Z",
+                "open": "2026-12-17T10:51:47.667Z",
+                "close": "2026-12-17T19:18:44.290Z",
+                "rating": 7.76,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 3722,
+                        "fuel": 99435,
+                        "expenses": 153658,
+                        "penalties": 0,
+                        "revenue": 1428755,
+                        "balance": 1275097,
+                        "prices": {
+                            "ticketPrice": 454,
+                            "cargoUnitPrice": 443,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 767,
+                            "cargo": 81,
+                            "paxByClass": {
+                                "F": 767,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 89930,
+                        "aircraft": 56825,
+                        "handling": 3843,
+                        "landing": 3060
+                    },
+                    "revenue": {
+                        "tickets": 1392872,
+                        "cargo": 35883
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 13.50m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -110,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (862m from threshold beyond 793m max accepted)",
+                            "penalty": {
+                                "points": -24,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.14,
+                                        "rate": 260
+                                    },
+                                    "weather": {
+                                        "windDir": 70,
+                                        "windSpd": 10,
+                                        "windX": 10
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.14G (260 ft/min, normal  conditions)<br/>Distance from threshold: 862m (accepted range: 198-793m)<br/>Average centerline deviation: 6.83m<br/>Max centerline deviation: 13.50m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.14,
+                                        "rate": 260
+                                    },
+                                    "weather": {
+                                        "windDir": 70,
+                                        "windSpd": 10,
+                                        "windX": 6.11
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Stall warning for 6 seconds",
+                            "penalty": {
+                                "points": -90,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-17T10:41:38.684Z",
+                "updatedAt": "2026-12-17T19:18:44.662Z",
+                "dep": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                },
+                "arr": {
+                    "icao": "VRMM",
+                    "name": "Velana International Airport",
+                    "city": "Malé",
+                    "location": {
+                        "lat": 4.19183,
+                        "lon": 73.529099,
+                        "elev": 6
+                    }
+                },
+                "actArr": {
+                    "icao": "VRMM",
+                    "name": "Velana International Airport",
+                    "city": "Malé",
+                    "location": {
+                        "lat": 4.19183,
+                        "lon": 73.529099,
+                        "elev": 6
+                    }
+                }
             }
         ]
     },
