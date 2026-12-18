@@ -2130,6 +2130,169 @@
                         "elev": 508
                     }
                 }
+            },
+            {
+                "_id": "6b251ed8d962ff40f182092c",
+                "aircraft": {
+                    "_id": "6a4671586748d36670c9277b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 189 pax l msfs 2024",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "788",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 20,
+                    "weights": {
+                        "cargo": 2360
+                    }
+                },
+                "depTime": "2026-12-18T12:45:00.000Z",
+                "duration": 70,
+                "arrTime": "2026-12-18T13:55:00.000Z",
+                "depTimeAct": "2026-12-18T12:27:54.242Z",
+                "delay": -27,
+                "takeoffTimeAct": "2026-12-18T12:33:06.255Z",
+                "durationAct": 55,
+                "arrTimeAct": "2026-12-18T13:28:00.311Z",
+                "open": "2026-12-18T12:05:06.821Z",
+                "close": "2026-12-18T13:35:57.339Z",
+                "rating": 9,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 348,
+                        "fuel": 2291,
+                        "expenses": 9637,
+                        "penalties": 189,
+                        "revenue": 27992,
+                        "balance": 18166,
+                        "prices": {
+                            "ticketPrice": 118,
+                            "cargoUnitPrice": 137,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 20,
+                            "paxByClass": {
+                                "F": 4,
+                                "C": 13,
+                                "Y": 172
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2688,
+                        "aircraft": 4875,
+                        "handling": 1144,
+                        "landing": 930
+                    },
+                    "revenue": {
+                        "tickets": 25252,
+                        "cargo": 2740
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight departed 2 minutes too early (max 15 minutes before scheduled is allowed)",
+                            "penalty": {
+                                "points": -10,
+                                "cash": 189
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 25
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.11G (122 ft/min, normal  conditions)<br/>Distance from threshold: 703m (accepted range: 193-775m)<br/>Average centerline deviation: 1.01m<br/>Max centerline deviation: 2.23m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.11,
+                                        "rate": 122
+                                    },
+                                    "weather": {
+                                        "windDir": 110.01,
+                                        "windSpd": 7.7,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Overspeed for 18 seconds",
+                            "penalty": {
+                                "points": -90,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-18T11:54:00.413Z",
+                "updatedAt": "2026-12-18T13:35:57.465Z",
+                "dep": {
+                    "icao": "SYCJ",
+                    "name": "Cheddi Jagan International Airport",
+                    "city": "Georgetown",
+                    "location": {
+                        "lat": 6.49855,
+                        "lon": -58.254101,
+                        "elev": 95
+                    }
+                },
+                "arr": {
+                    "icao": "TTPP",
+                    "name": "Piarco International Airport",
+                    "city": "Port of Spain",
+                    "location": {
+                        "lat": 10.59535,
+                        "lon": -61.337568,
+                        "elev": 58
+                    }
+                },
+                "actArr": {
+                    "icao": "TTPP",
+                    "name": "Piarco International Airport",
+                    "city": "Port of Spain",
+                    "location": {
+                        "lat": 10.59535,
+                        "lon": -61.337568,
+                        "elev": 58
+                    }
+                }
             }
         ]
     },
