@@ -205,6 +205,30 @@ function loadAirportLocations(flights) {
       map.set(code, {icao: code, lat, lon, name: item.name || code, city: item.city || ''});
     }
   });
+  // NewSky coordinates are a fallback only; keep completed-flight and AD data first.
+  const newskyFile = path.join(OUTPUT_ROOT, 'data', 'newsky-airports.txt');
+  let newskyText = '';
+  try {
+    newskyText = fs.readFileSync(newskyFile, 'utf8');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
+  for (const line of newskyText.split(/\r?\n/)) {
+    const value = line.trim();
+    if (!value.startsWith('{')) continue;
+    let airport;
+    try {
+      airport = JSON.parse(value);
+    } catch {
+      continue;
+    }
+    const lat = airport?.location?.lat;
+    const lon = airport?.location?.lon;
+    if (!/^[A-Z0-9]{4}$/.test(upper(airport?.icao))
+      || !Number.isFinite(lat) || !Number.isFinite(lon)
+      || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+    add(airport);
+  }
   return map;
 }
 

@@ -35,6 +35,39 @@ function updater(fixtureRoot = root) {
   return context.module.exports;
 }
 
+test('NewSky coordinates fill only missing airports and tolerate absent or malformed data', () => {
+  const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'ucaa-airport-fallback-'));
+  try {
+    const data = path.join(fixtureRoot, 'data');
+    fs.mkdirSync(data);
+    fs.writeFileSync(path.join(data, 'ADcoordinates.json'), JSON.stringify({OMDW: {lat: 1, lon: 2}}));
+    const fallback = path.join(data, 'newsky-airports.txt');
+    fs.writeFileSync(fallback, [
+      'UPDATED: test',
+      JSON.stringify({icao: 'UKKM', location: {lat: 50.6035, lon: 30.1919}}),
+      JSON.stringify({icao: 'OMDW', location: {lat: 24.896171, lon: 55.16235}}),
+      '{invalid',
+      JSON.stringify({icao: 'BAD1', location: {lat: null, lon: 12}}),
+      JSON.stringify({icao: 'BAD2', location: {lat: 99, lon: 0}}),
+      JSON.stringify({icao: 'GOOD', location: {lat: 0, lon: 0}})
+    ].join('\r\n'));
+    const {loadAirportLocations} = updater(fixtureRoot);
+    const airports = loadAirportLocations([]);
+    assert.equal(airports.get('UKKM').lat, 50.6035);
+    assert.equal(airports.get('OMDW').lat, 1);
+    assert.equal(airports.has('BAD1'), false);
+    assert.equal(airports.has('BAD2'), false);
+    assert.equal(airports.get('GOOD').lat, 0);
+    const completed = [{departure: {icao: 'UKKM', location: {lat: 3, lon: 4}}}];
+    assert.equal(loadAirportLocations(completed).get('UKKM').lat, 3);
+    fs.unlinkSync(fallback);
+    assert.equal(loadAirportLocations([]).has('UKKM'), false);
+    assert.equal(loadAirportLocations([]).get('OMDW').lat, 1);
+  } finally {
+    fs.rmSync(fixtureRoot, {recursive: true, force: true});
+  }
+});
+
 test('the reported return flight updates the hot route and premium even though it started before publication', () => {
   const original=pool();
   const next=refresh(original,[candidate({dep:'UKOO',arr:'LTAI',flightNumber:'216',amount:914,blockMinutes:180})],[completed()]);
