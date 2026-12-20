@@ -647,6 +647,161 @@
                         "elev": 508
                     }
                 }
+            },
+            {
+                "_id": "6b280802d962ff40f1b7b48a",
+                "aircraft": {
+                    "_id": "6988b9149da57b990ad5b53e",
+                    "name": "Airbus A320 neo",
+                    "customName": "DRY LEASE l free A320neo v2 msfs2024",
+                    "icao": "A20N"
+                },
+                "type": "pax",
+                "flightNumber": "86Q",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 23,
+                    "weights": {
+                        "cargo": 1748
+                    }
+                },
+                "depTime": "2026-12-20T17:15:00.000Z",
+                "duration": 240,
+                "arrTime": "2026-12-20T21:15:00.000Z",
+                "depTimeAct": "2026-12-20T17:19:16.200Z",
+                "delay": 1,
+                "takeoffTimeAct": "2026-12-20T17:25:40.229Z",
+                "durationAct": 230,
+                "arrTimeAct": "2026-12-20T21:15:54.351Z",
+                "open": "2026-12-20T17:08:04.954Z",
+                "close": "2026-12-20T21:19:33.379Z",
+                "rating": 9.15,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1501,
+                        "fuel": 8188,
+                        "expenses": 17792,
+                        "penalties": 0,
+                        "revenue": 46072,
+                        "balance": 28280,
+                        "prices": {
+                            "ticketPrice": 220,
+                            "cargoUnitPrice": 224,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 23,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 6,
+                                "Y": 174
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 7406,
+                        "aircraft": 8650,
+                        "handling": 764,
+                        "landing": 972
+                    },
+                    "revenue": {
+                        "tickets": 40920,
+                        "cargo": 5152
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1014mb instead of 1016.2mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 39
+                                    },
+                                    "weather": {
+                                        "windDir": 180.03,
+                                        "windSpd": 3.16,
+                                        "windX": 3.15
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.64G (482 ft/min, challenging  conditions)<br/>Distance from threshold: 284m (accepted range: 194-777m)<br/>Average centerline deviation: 3.82m<br/>Max centerline deviation: 4.47m",
+                            "penalty": {
+                                "points": -35,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 42
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.64,
+                                        "rate": 482
+                                    },
+                                    "weather": {
+                                        "windDir": 289.96,
+                                        "windSpd": 25.01,
+                                        "windX": 3
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-20T16:53:22.997Z",
+                "updatedAt": "2026-12-20T21:19:33.472Z",
+                "dep": {
+                    "icao": "UKKK",
+                    "name": "Igor Sikorsky Kyiv International Airport (Zhuliany)",
+                    "city": "Kyiv",
+                    "location": {
+                        "lat": 50.40194,
+                        "lon": 30.45194,
+                        "elev": 587
+                    }
+                },
+                "arr": {
+                    "icao": "LEVC",
+                    "name": "Valencia Airport",
+                    "city": "Valencia",
+                    "location": {
+                        "lat": 39.489162,
+                        "lon": -0.480961,
+                        "elev": 240
+                    }
+                },
+                "actArr": {
+                    "icao": "LEVC",
+                    "name": "Valencia Airport",
+                    "city": "Valencia",
+                    "location": {
+                        "lat": 39.489162,
+                        "lon": -0.480961,
+                        "elev": 240
+                    }
+                }
             }
         ]
     },
