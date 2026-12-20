@@ -11264,6 +11264,169 @@
                         "elev": 62
                     }
                 }
+            },
+            {
+                "_id": "6b27da87d962ff40f1b30625",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "03T",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 121,
+                    "cargo": 173,
+                    "weights": {
+                        "cargo": 17819
+                    }
+                },
+                "depTime": "2026-12-20T13:55:00.000Z",
+                "duration": 175,
+                "arrTime": "2026-12-20T16:50:00.000Z",
+                "depTimeAct": "2026-12-20T13:57:15.485Z",
+                "delay": 12,
+                "takeoffTimeAct": "2026-12-20T14:04:18.478Z",
+                "durationAct": 177,
+                "arrTimeAct": "2026-12-20T17:01:47.367Z",
+                "open": "2026-12-20T13:39:22.529Z",
+                "close": "2026-12-20T17:05:32.761Z",
+                "rating": 8.78,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1181,
+                        "fuel": 30479,
+                        "expenses": 73511,
+                        "penalties": 0,
+                        "revenue": 82192,
+                        "balance": 8681,
+                        "prices": {
+                            "ticketPrice": 182,
+                            "cargoUnitPrice": 190,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 121,
+                            "cargo": 173,
+                            "paxByClass": {
+                                "F": 23,
+                                "C": 81,
+                                "Y": 17
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 27566,
+                        "aircraft": 35075,
+                        "handling": 1150,
+                        "landing": 9720
+                    },
+                    "revenue": {
+                        "tickets": 49322,
+                        "cargo": 32870
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 8.54m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -72,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 19
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.11G (176 ft/min, normal  conditions)<br/>Distance from threshold: 691m (accepted range: 212-849m)<br/>Average centerline deviation: 5.65m<br/>Max centerline deviation: 8.54m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.11,
+                                        "rate": 176
+                                    },
+                                    "weather": {
+                                        "windDir": 270.02,
+                                        "windSpd": 2.04,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter not STD (1013 mb / 29.92 inHg) on cruise",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-20T13:39:19.734Z",
+                "updatedAt": "2026-12-20T17:05:32.854Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "LFPG",
+                    "name": "Charles de Gaulle International Airport",
+                    "city": "Paris (Roissy-en-France, Val-d'Oise)",
+                    "location": {
+                        "lat": 49.00896,
+                        "lon": 2.554117,
+                        "elev": 392
+                    }
+                },
+                "actArr": {
+                    "icao": "LFPG",
+                    "name": "Charles de Gaulle International Airport",
+                    "city": "Paris (Roissy-en-France, Val-d'Oise)",
+                    "location": {
+                        "lat": 49.00896,
+                        "lon": 2.554117,
+                        "elev": 392
+                    }
+                }
             }
         ]
     },
