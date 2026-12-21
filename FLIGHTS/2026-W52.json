@@ -2342,5 +2342,195 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "6b18b8f6d962ff40f1ba8dc8",
+        "fullname": "Yakon Torskiy",
+        "avatar": "default",
+        "flights": [
+            {
+                "_id": "6b296847d962ff40f1ce6d9d",
+                "aircraft": {
+                    "_id": "6988b9149da57b990ad5b53e",
+                    "name": "Airbus A320 neo",
+                    "customName": "DRY LEASE l free A320neo v2 msfs2024",
+                    "icao": "A20N"
+                },
+                "type": "pax",
+                "flightNumber": "857L",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 35,
+                    "weights": {
+                        "cargo": 2975
+                    }
+                },
+                "depTime": "2026-12-21T18:10:00.000Z",
+                "duration": 85,
+                "arrTime": "2026-12-21T19:35:00.000Z",
+                "depTimeAct": "2026-12-21T18:11:14.542Z",
+                "delay": 7,
+                "takeoffTimeAct": "2026-12-21T18:20:49.555Z",
+                "durationAct": 81,
+                "arrTimeAct": "2026-12-21T19:41:58.592Z",
+                "open": "2026-12-21T18:00:01.575Z",
+                "close": "2026-12-21T19:48:01.632Z",
+                "rating": 8.65,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 519,
+                        "fuel": 2822,
+                        "expenses": 9357,
+                        "penalties": 0,
+                        "revenue": 28034,
+                        "balance": 18677,
+                        "prices": {
+                            "ticketPrice": 124,
+                            "cargoUnitPrice": 142,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 1,
+                                "fuel": 0.8,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 35,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 6,
+                                "Y": 174
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2553,
+                        "aircraft": 5075,
+                        "handling": 919,
+                        "landing": 810
+                    },
+                    "revenue": {
+                        "tickets": 23064,
+                        "cargo": 4970
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1028mb instead of 1025.9mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 8
+                                    },
+                                    "weather": {
+                                        "windDir": 140.2,
+                                        "windSpd": 6.53,
+                                        "windX": 5.06
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.07m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -1,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 47
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.45G (389 ft/min, normal  conditions)<br/>Distance from threshold: 409m (accepted range: 176-705m)<br/>Average centerline deviation: 2.88m<br/>Max centerline deviation: 4.07m",
+                            "penalty": {
+                                "points": -13,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 48
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.45,
+                                        "rate": 389
+                                    },
+                                    "weather": {
+                                        "windDir": 130,
+                                        "windSpd": 6.2,
+                                        "windX": 5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 312s when required",
+                            "penalty": {
+                                "points": -71,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-21T17:56:23.267Z",
+                "updatedAt": "2026-12-21T19:48:01.723Z",
+                "dep": {
+                    "icao": "UKCC",
+                    "city": "Donetsk",
+                    "location": {
+                        "lat": 48.075072,
+                        "lon": 37.72527,
+                        "elev": 791
+                    },
+                    "name": "Donetsk Sergei Prokofiev International Airport"
+                },
+                "arr": {
+                    "icao": "UGKO",
+                    "name": "David the Builder Kutaisi International Airport",
+                    "city": "Kopitnari",
+                    "location": {
+                        "lat": 42.177448,
+                        "lon": 42.485353,
+                        "elev": 223
+                    }
+                },
+                "actArr": {
+                    "icao": "UGKO",
+                    "name": "David the Builder Kutaisi International Airport",
+                    "city": "Kopitnari",
+                    "location": {
+                        "lat": 42.177448,
+                        "lon": 42.485353,
+                        "elev": 223
+                    }
+                }
+            }
+        ]
     }
 ]
