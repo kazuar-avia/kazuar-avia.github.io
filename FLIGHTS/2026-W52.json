@@ -1,0 +1,231 @@
+[
+    {
+        "pilot_id": "67267eeeeac32c34bb94afed",
+        "fullname": "Jeka Korzun",
+        "avatar": "67267eeeeac32c34bb94afed1730645334705",
+        "flights": [
+            {
+                "_id": "6b28cfa1d962ff40f1c44ad1",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "UCAA l MD-11F GE based in UKBB UKKM l UR-UCG",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "464B",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 424,
+                    "weights": {
+                        "cargo": 36464
+                    }
+                },
+                "depTime": "2026-12-21T07:20:00.000Z",
+                "duration": 50,
+                "arrTime": "2026-12-21T08:10:00.000Z",
+                "depTimeAct": "2026-12-21T07:09:15.336Z",
+                "delay": -8,
+                "takeoffTimeAct": "2026-12-21T07:16:31.352Z",
+                "durationAct": 45,
+                "arrTimeAct": "2026-12-21T08:01:56.339Z",
+                "open": "2026-12-21T07:09:05.351Z",
+                "close": "2026-12-21T08:04:58.379Z",
+                "rating": 7.85,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 243,
+                        "fuel": 6245,
+                        "expenses": 33533,
+                        "penalties": 0,
+                        "revenue": 47064,
+                        "balance": 13531,
+                        "prices": {
+                            "ticketPrice": 94,
+                            "cargoUnitPrice": 111,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 424,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 7134,
+                        "aircraft": 20863,
+                        "handling": 636,
+                        "landing": 4900
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 47064
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 4.18m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -2,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "weather": {
+                                        "windDir": 349.99,
+                                        "windSpd": 5.24,
+                                        "windX": -2.79
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.17m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -2,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 22
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1105m from threshold beyond 842m max accepted)",
+                            "penalty": {
+                                "points": -92,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 16
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.46,
+                                        "rate": 395
+                                    },
+                                    "weather": {
+                                        "windDir": 10.91,
+                                        "windSpd": 0.52,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.46G (395 ft/min, normal  conditions)<br/>Distance from threshold: 1105m (accepted range: 210-842m)<br/>Average centerline deviation: 2.68m<br/>Max centerline deviation: 4.17m",
+                            "penalty": {
+                                "points": -15,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 16
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.46,
+                                        "rate": 395
+                                    },
+                                    "weather": {
+                                        "windDir": 10.91,
+                                        "windSpd": 0.52,
+                                        "windX": 0.36
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter not STD (1013 mb / 29.92 inHg) on cruise",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.27G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -54,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-21T07:05:05.720Z",
+                "updatedAt": "2026-12-21T08:04:58.445Z",
+                "dep": {
+                    "icao": "WSSS",
+                    "name": "Singapore Changi Airport",
+                    "city": "Singapore",
+                    "location": {
+                        "lat": 1.35019,
+                        "lon": 103.994003,
+                        "elev": 22
+                    }
+                },
+                "arr": {
+                    "icao": "WMKK",
+                    "name": "Kuala Lumpur International Airport",
+                    "city": "Sepang",
+                    "location": {
+                        "lat": 2.74558,
+                        "lon": 101.709999,
+                        "elev": 69
+                    }
+                },
+                "actArr": {
+                    "icao": "WMKK",
+                    "name": "Kuala Lumpur International Airport",
+                    "city": "Sepang",
+                    "location": {
+                        "lat": 2.74558,
+                        "lon": 101.709999,
+                        "elev": 69
+                    }
+                }
+            }
+        ]
+    }
+]
