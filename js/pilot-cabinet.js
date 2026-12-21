@@ -3324,18 +3324,20 @@ function newskyAircraftUrl(id) {
 }
 
 const NEWSKY_AIRCRAFT_NAMES = {
-  '695a69723dc76275bad0fd2c': 'UCAA l 737-800 (cargo) based in UKLR UKDE l UR-CAA',
+  '695a69723dc76275bad0fd2c': 'UCAA l 737-800 (cargo) based in UKKM UKLR l UR-CAA',
   '696285163dc76275ba9ef60c': 'UCAA l 737-800 (pax) based in UKKK l UR-UCA',
   '699ae4f09da57b990ac12987': 'UCAA l 777F (cargo) based in UKBB l UR-CRG',
   '69ac6222c739a30ec84c1abb': 'UCAA l A300-600 (cargo) based in UKHH l UR-LDC',
-  '69ef3747a5e61d69a7aad0da': 'UCAA l A320 based in UKLL l UR-BUS',
-  '69ff1763a5e61d69a71adbb5': 'UCAA l Cessna 208 (pax) based in UKCM l UR-PAX',
-  '69ff17f1a5e61d69a71af116': 'UCAA l Cessna 208 (cargo) based in UKCW l UR-VAN',
+  '69ef3747a5e61d69a7aad0da': 'UCAA l A320 based in UKDE l UR-BUS',
+  '69ff1763a5e61d69a71adbb5': 'UCAA l Cessna 208 (pax) based in UKLR l UR-PAX',
+  '69ff17f1a5e61d69a71af116': 'UCAA l Cessna 208 (cargo) based in UKCM l UR-VAN',
   '6b06e23a5516042e48782fff': 'E190 - UCAA l Embraer 190F (cargo) based in UKOO l UR-ECA',
   '6b2993c6d962ff40f1d25115': 'UCAA l 777F (cargo) based in UKLL l UR-UCH',
   '6b2992d3d962ff40f1d237d3': 'UCAA l 737-900ER based in UKDE l UR-OZH',
   '6a8b4263ef75cc3330af7d4b': 'UCAA l MD-11F (cargo) based in UKKM l UR-UCG',
-  '6a44988d5760ec7cdb8cca2a': 'UCAA l Fokker 100 based in UKKK UKKV l UR-FKR',
+  '6ade01dff7e01a70896d7dbb': 'UCAA l Boeing 757-200 based in UKOO l UR-SUN',
+  '6b218472d962ff40f14df0f9': 'UCAA l 737-700 based in UKLL l UR-LUF',
+  '6a44988d5760ec7cdb8cca2a': 'UCAA l Fokker 100 based in UKHH l UR-FKR',
   '695a67f93dc76275bad0c740': 'Bravo Anda Khors l MD-82 based in UKKK UKBB UKLL l UR-CRX',
   '696bb9e13dc76275ba8ddf8f': 'Windrose vs AUI l A330-200 based in UKBB l UR-WRQ',
   '695ebf3c3dc76275ba3e31f1': 'SkyLine Express l 777-300ER based in UKBB l UR-AZR',
@@ -3879,8 +3881,8 @@ const COMPANY_WET_LEASE_MISSIONS = [
     image: 'assets/missions/VAN-mission.jpg',
     text: 'Невеликий вантажний літак для маршрутів, де швидкість і доступність важливіші за прибуток.',
     bullets: [
-      'Основна база — UKDE Запоріжжя.',
-      'Рейси до Донецька, Луганська, Маріуполя та Харкова.',
+      'Основна база — UKCM Маріуполь.',
+      'Рейси до Донецька, Луганська, Запоріжжя та Харкова.',
       'Перевезення гуманітарних і медичних вантажів.',
       'Може працювати з коротких і слабше обладнаних аеродромів.',
       'Його головний принцип: найцінніший вантаж — той, на який чекають.'
