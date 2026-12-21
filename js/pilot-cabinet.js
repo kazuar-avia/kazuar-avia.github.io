@@ -3332,6 +3332,8 @@ const NEWSKY_AIRCRAFT_NAMES = {
   '69ff1763a5e61d69a71adbb5': 'UCAA l Cessna 208 (pax) based in UKCM l UR-PAX',
   '69ff17f1a5e61d69a71af116': 'UCAA l Cessna 208 (cargo) based in UKCW l UR-VAN',
   '6b06e23a5516042e48782fff': 'E190 - UCAA l Embraer 190F (cargo) based in UKOO l UR-ECA',
+  '6b2993c6d962ff40f1d25115': 'UCAA l 777F (cargo) based in UKLL l UR-UCH',
+  '6b2992d3d962ff40f1d237d3': 'UCAA l 737-900ER based in UKDE l UR-OZH',
   '6a44988d5760ec7cdb8cca2a': 'UCAA l Fokker 100 based in UKKK UKKV l UR-FKR',
   '695a67f93dc76275bad0c740': 'Bravo Anda Khors l MD-82 based in UKKK UKBB UKLL l UR-CRX',
   '696bb9e13dc76275ba8ddf8f': 'Windrose vs AUI l A330-200 based in UKBB l UR-WRQ',
