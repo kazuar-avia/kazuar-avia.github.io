@@ -2013,5 +2013,186 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "65c4b8e789b94c0b98d281bd",
+        "fullname": "Maryan Rch",
+        "avatar": "65c4b8e789b94c0b98d281bd1707397401669",
+        "flights": [
+            {
+                "_id": "6b294819d962ff40f1cbc35a",
+                "aircraft": {
+                    "_id": "6a5e237a50c8a562fcb2e8d7",
+                    "name": "Airbus A330-300",
+                    "customName": "Dry Lease l A330-300 RR iniBuilds l 375 pax elite",
+                    "icao": "A333"
+                },
+                "type": "pax",
+                "flightNumber": "469S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 375,
+                    "cargo": 42,
+                    "weights": {
+                        "cargo": 5376
+                    }
+                },
+                "depTime": "2026-12-21T15:55:00.000Z",
+                "duration": 170,
+                "arrTime": "2026-12-21T18:45:00.000Z",
+                "depTimeAct": "2026-12-21T15:46:54.657Z",
+                "delay": -19,
+                "takeoffTimeAct": "2026-12-21T15:51:59.401Z",
+                "durationAct": 154,
+                "arrTimeAct": "2026-12-21T18:26:10.203Z",
+                "open": "2026-12-21T15:45:19.476Z",
+                "close": "2026-12-21T18:31:59.459Z",
+                "rating": 8.05,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1080,
+                        "fuel": 14458,
+                        "expenses": 37620,
+                        "penalties": 2500,
+                        "revenue": 89232,
+                        "balance": 49112,
+                        "prices": {
+                            "ticketPrice": 177,
+                            "cargoUnitPrice": 186,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 1,
+                                "fuel": 0.8,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 375,
+                            "cargo": 42,
+                            "paxByClass": {
+                                "F": 15,
+                                "C": 40,
+                                "Y": 320
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 13076,
+                        "aircraft": 20395,
+                        "handling": 2699,
+                        "landing": 1450
+                    },
+                    "revenue": {
+                        "tickets": 81420,
+                        "cargo": 7812
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 4.05m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -1,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 39
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (125m from threshold before 201m min accepted)",
+                            "penalty": {
+                                "points": -57,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.05,
+                                        "rate": 856
+                                    },
+                                    "weather": {
+                                        "windDir": 40.16,
+                                        "windSpd": 2.78,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Hard touchdown: 2.05G (856 ft/min, normal  conditions)<br/>Distance from threshold: 125m (accepted range: 201-807m)<br/>Average centerline deviation: 2.83m<br/>Max centerline deviation: 4.05m",
+                            "penalty": {
+                                "points": -137,
+                                "cash": 2500
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.05,
+                                        "rate": 856
+                                    },
+                                    "weather": {
+                                        "windDir": 40.16,
+                                        "windSpd": 2.78,
+                                        "windX": -0.25
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-21T15:39:05.143Z",
+                "updatedAt": "2026-12-21T18:31:59.555Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "OSDI",
+                    "name": "Damascus International Airport",
+                    "city": "Damascus",
+                    "location": {
+                        "lat": 33.4114990234375,
+                        "lon": 36.51559829711914,
+                        "elev": 2020
+                    }
+                },
+                "actArr": {
+                    "icao": "OSDI",
+                    "name": "Damascus International Airport",
+                    "city": "Damascus",
+                    "location": {
+                        "lat": 33.4114990234375,
+                        "lon": 36.51559829711914,
+                        "elev": 2020
+                    }
+                }
+            }
+        ]
     }
 ]
