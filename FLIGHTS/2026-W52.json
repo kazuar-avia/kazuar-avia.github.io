@@ -653,5 +653,167 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "67af93e134cf96eb9a5b249d",
+        "fullname": "Andy Crown",
+        "avatar": "67af93e134cf96eb9a5b249d1791736723609",
+        "flights": [
+            {
+                "_id": "6b28e75cd962ff40f1c54c99",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "313N",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 171,
+                    "cargo": 18,
+                    "weights": {
+                        "cargo": 1152
+                    }
+                },
+                "depTime": "2026-12-21T09:05:00.000Z",
+                "duration": 75,
+                "arrTime": "2026-12-21T10:20:00.000Z",
+                "depTimeAct": "2026-12-21T09:08:00.190Z",
+                "delay": 30,
+                "takeoffTimeAct": "2026-12-21T09:11:08.354Z",
+                "durationAct": 98,
+                "arrTimeAct": "2026-12-21T10:49:31.916Z",
+                "open": "2026-12-21T08:47:35.088Z",
+                "close": "2026-12-21T10:52:56.064Z",
+                "rating": 9.5,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 607,
+                        "fuel": 4554,
+                        "expenses": 12974,
+                        "penalties": 0,
+                        "revenue": 22833,
+                        "balance": 9859,
+                        "prices": {
+                            "ticketPrice": 119,
+                            "cargoUnitPrice": 138,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 171,
+                            "cargo": 18,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 171
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5149,
+                        "aircraft": 5375,
+                        "handling": 1085,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 20349,
+                        "cargo": 2484
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1013mb instead of 1005.96mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "weather": {
+                                        "windDir": 160,
+                                        "windSpd": 9.67,
+                                        "windX": -6.43
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.24G (220 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.24,
+                                        "rate": 220
+                                    },
+                                    "weather": {
+                                        "windDir": 170.37,
+                                        "windSpd": 11.33,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-21T08:46:20.866Z",
+                "updatedAt": "2026-12-21T10:52:56.155Z",
+                "dep": {
+                    "icao": "EYVI",
+                    "name": "Vilnius International Airport",
+                    "city": "Vilnius",
+                    "location": {
+                        "lat": 54.634102,
+                        "lon": 25.285801,
+                        "elev": 648
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
+            }
+        ]
     }
 ]
