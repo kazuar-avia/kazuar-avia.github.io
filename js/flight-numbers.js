@@ -295,10 +295,11 @@ window.UCAA_FLIGHT_NUMBERS = [
   {from:5051, to:5074, airline:"UCAA", aircraft:"Fokker 100 based in UKKK UKKV l UR-FKR"},
   {from:5079, to:5098, airline:"UCAA", aircraft:"Embraer 190F (cargo) based in UKOO l UR-ECA"},
   {from:5103, to:5130, airline:"UCAA", aircraft:"737-800 (cargo) based in UKLR UKDE l UR-CAA"},
-  {from:5135, to:5152, airline:"UCAA", aircraft:"A300-600 (cargo) based in UKKM l UR-LDC"},
+  {from:5135, to:5152, airline:"UCAA", aircraft:"MD-11F (cargo) based in UKKM l UR-UCG"},
   {from:5157, to:5168, airline:"UCAA", aircraft:"777F (cargo) based in UKBB l UR-CRG"},
   {from:5230, to:5247, airline:"UCAA", aircraft:"777F (cargo) based in UKLL l UR-UCH"},
   {from:5250, to:5257, airline:"UCAA", aircraft:"737-900ER based in UKDE l UR-OZH"},
+  {from:5260, to:5280, airline:"UCAA", aircraft:"A300-600 (cargo) based in UKHH l UR-LDC"},
   {from:5173, to:5190, airline:"UCAA", aircraft:"Cessna 208 (pax) based in UKCM l UR-PAX"},
   {from:5195, to:5214, airline:"UCAA", aircraft:"Cessna 208 (cargo) based in UKCW l UR-VAN"},
   {from:8801, to:8810, airline:"Air Onix", aircraft:"737-600 based in UKFF l UR-KRD"}
