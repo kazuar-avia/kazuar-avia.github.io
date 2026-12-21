@@ -1083,6 +1083,154 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b2950a0d962ff40f1cc73c2",
+                "aircraft": {
+                    "_id": "695a3bf33dc76275baca8db5",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKBB l UR-UIA",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "50D",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 170,
+                    "cargo": 30,
+                    "weights": {
+                        "cargo": 1980
+                    }
+                },
+                "depTime": "2026-12-21T16:35:00.000Z",
+                "duration": 75,
+                "arrTime": "2026-12-21T17:50:00.000Z",
+                "depTimeAct": "2026-12-21T16:38:48.427Z",
+                "delay": 38,
+                "takeoffTimeAct": "2026-12-21T16:43:51.781Z",
+                "durationAct": 104,
+                "arrTimeAct": "2026-12-21T18:27:33.618Z",
+                "open": "2026-12-21T16:29:34.278Z",
+                "close": "2026-12-21T18:32:09.414Z",
+                "rating": 9,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 615,
+                        "fuel": 4773,
+                        "expenses": 11872,
+                        "penalties": 0,
+                        "revenue": 24370,
+                        "balance": 12498,
+                        "prices": {
+                            "ticketPrice": 119,
+                            "cargoUnitPrice": 138,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.9,
+                                "fuel": 0.8,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 170,
+                            "cargo": 30,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 170
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 4317,
+                        "aircraft": 5475,
+                        "handling": 1243,
+                        "landing": 837
+                    },
+                    "revenue": {
+                        "tickets": 20230,
+                        "cargo": 4140
+                    },
+                    "violations": [
+                        {
+                            "title": "Great touchdown: 1.24G (318 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.24,
+                                        "rate": 318
+                                    },
+                                    "weather": {
+                                        "windDir": 170.16,
+                                        "windSpd": 7.79,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 5969s when required",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-21T16:15:28.784Z",
+                "updatedAt": "2026-12-21T18:32:09.501Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "EYVI",
+                    "name": "Vilnius International Airport",
+                    "city": "Vilnius",
+                    "location": {
+                        "lat": 54.634102,
+                        "lon": 25.285801,
+                        "elev": 648
+                    }
+                },
+                "actArr": {
+                    "icao": "EYVI",
+                    "name": "Vilnius International Airport",
+                    "city": "Vilnius",
+                    "location": {
+                        "lat": 54.634102,
+                        "lon": 25.285801,
+                        "elev": 648
+                    }
+                }
             }
         ]
     },
