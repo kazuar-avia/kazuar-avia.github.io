@@ -80,6 +80,39 @@
     return svg;
   }
 
+  /* ---------- значок типу рейсу (FREE, SCHEDULE тощо) - точна копія з картки флоту ---------- */
+  /* у значку на картці текст записаний двічі (один прихований): FREEFREE -> FREE, 50295029 -> 5029 */
+  function once(t) {
+    t = t.replace(/\s+/g, ' ').trim();
+    var half = t.slice(0, t.length / 2).trim();
+    return t.length >= 6 && half + half === t.replace(' ', '') ? half : t;
+  }
+  function freeze(node) {
+    var copy = node.cloneNode(true), src = [node].concat([].slice.call(node.querySelectorAll('*'))), dst = [copy].concat([].slice.call(copy.querySelectorAll('*')));
+    src.forEach(function (n, k) {
+      var cs = getComputedStyle(n), st = dst[k].style;
+      for (var q = 0; q < cs.length; q++) st.setProperty(cs[q], cs.getPropertyValue(cs[q]));
+      dst[k].removeAttribute('id');
+    });
+    copy.style.margin = '0'; copy.style.cursor = 'inherit'; copy.style.flex = 'none';
+    return copy;
+  }
+  function offerLook(card, o) {
+    var codes = [].slice.call(card.querySelectorAll('strong,b,span')).filter(function (n) { return !n.children.length && (n.textContent.trim() === o.dep || n.textContent.trim() === o.arr); });
+    var dep = codes.filter(function (n) { return n.textContent.trim() === o.dep; }).pop(), n = dep;
+    var arr = codes.filter(function (n) { return n.textContent.trim() === o.arr; }).pop();
+    function flag(c) { var i = c && c.parentElement.querySelector('img'); return i ? freeze(i) : null; }
+    o.flagDep = flag(dep); o.flagArr = flag(arr);
+    while (n && n !== card && !n.previousElementSibling) n = n.parentElement;
+    var tag = n && n !== card && n.previousElementSibling;
+    if (tag && once(tag.textContent) === o.no) o.badge = freeze(tag);
+  }
+  function badge(o) {
+    var w = el('span', 'ucfm-badge');
+    w.appendChild(o.badge ? o.badge.cloneNode(true) : el('span', /^\d/.test(o.no) ? 'ucfm-sch' : 'ucfm-free', o.no));
+    return w;
+  }
+
   /* ---------- дані зі сторінки ---------- */
   function findSortButton() {
     return Array.prototype.find.call(document.querySelectorAll('button'), function (b) {
@@ -115,7 +148,8 @@
       if (offer) {
         var money = text.match(/Гарантована премія\s*(\$\s?\d[\d\s.,]*\d|\$\s?\d)/), gift = text.match(/Гарантована премія[^:]*?\+\s*(\d+)/);
         var f = offer.match(/^\s*(.*?)\s*([A-Z]{4})\s*[-–—→]\s*([A-Z]{4})\s*(?:\(([^)]*)\))?/);
-        if (f) a.offer = { no: f[1], dep: f[2], arr: f[3], time: f[4] || '', money: money ? money[1].trim() : '', gift: gift ? gift[1] : '' };
+        if (f) a.offer = { no: once(f[1]), dep: f[2], arr: f[3], time: f[4] || '', money: money ? money[1].trim() : '', gift: gift ? gift[1] : '' };
+        if (a.offer) offerLook(card, a.offer);
         else a.offerText = offer.split('ТОП наліт')[0].trim();
       }
       /* фото з картки: найбільша картинка, щоб не взяти прапорець */
@@ -300,9 +334,9 @@
         if (!code || !db[code]) return null;
         return spots[code] || (spots[code] = { code: code, ll: db[code].slice(0, 2), rows: [] });
       }
-      function put(code, a, cls, icon, text) {
+      function put(code, a, cls, icon, text, offer) {
         var s = spot(code);
-        if (s) s.rows.push({ a: a, cls: cls, icon: icon, text: text });
+        if (s) s.rows.push({ a: a, cls: cls, icon: icon, text: text, offer: offer });
       }
       function seg(from, to, style) {
         if (from !== to && spot(from) && spot(to)) segs.push([db[from].slice(0, 2), db[to].slice(0, 2), style]);
@@ -317,11 +351,11 @@
         if ((showOffers || picked) && o) {
           seg(o.dep, o.arr, { color: '#ff5fa8', weight: picked ? 5 : 3, opacity: picked ? 1 : .75 });
           if (picked) {
-            if (spot(o.dep)) spot(o.dep).rows.push({ cls: 'ucfm-r', icon: '↗', plain: 'виліт ' + o.no });
-            if (spot(o.arr)) spot(o.arr).rows.push({ cls: 'ucfm-r', icon: '↘', plain: 'приліт ' + (o.time || o.no) });
+            if (spot(o.dep)) spot(o.dep).rows.push({ cls: 'ucfm-r', icon: '↗', plain: 'виліт ', offer: o });
+            if (spot(o.arr)) spot(o.arr).rows.push({ cls: 'ucfm-r', icon: '↘', plain: 'приліт ' + o.time });
           } else {
-            if (o.dep !== a.now) put(o.dep, a, 'ucfm-r', '↗', '');
-            put(o.arr, a, 'ucfm-r', '↘', '');
+            if (o.dep !== a.now) put(o.dep, a, 'ucfm-r', '↗', '', o);
+            put(o.arr, a, 'ucfm-r', '↘', '', o);
           }
         }
       });
@@ -351,7 +385,8 @@
           if (w.icon) d.appendChild(el('span', 'ucfm-i', w.icon + ' '));
           else d.appendChild(plane(w.a.type));
           if (w.plain) d.appendChild(el('span', '', w.plain));
-          else {
+          if (w.offer) d.appendChild(badge(w.offer));
+          if (!w.plain) {
             d.appendChild(el('span', 'ucfm-t', shortType(w.a.type) + ' '));
             d.appendChild(el('span', '', w.a.reg + w.text));
             d.classList.add('ucfm-go');
@@ -413,7 +448,7 @@
         a.bases.forEach(function (c, n) { if (n) bs.push(', '); bs.push(title(c)); });
         part('ucfm-h', '⌂ База', bs.length ? bs : ['—']);
       }
-      if (o) part('ucfm-r', '💰 Рейс ' + o.no, [title(o.dep), ' → ', title(o.arr), (o.time ? ' (' + o.time + ')' : '') + (o.money ? ' · ' + o.money : '') + (o.gift ? ' + ' + o.gift + ' 🎁' : '')]);
+      if (o) part('ucfm-r', '💰 Рейс', [badge(o), ' ', title(o.dep), o.flagDep ? o.flagDep.cloneNode(true) : '', ' → ', title(o.arr), o.flagArr ? o.flagArr.cloneNode(true) : '', (o.time ? ' (' + o.time + ')' : '') + (o.money ? ' · ' + o.money : '') + (o.gift ? ' + ' + o.gift + ' 🎁' : '')]);
       else part('ucfm-r', '💰 Рейс', [a.offerText || 'зараз не пропонується']);
       var x = el('button', 'ucfm-un', '✕');
       x.type = 'button'; x.title = 'Зняти вибір'; x.setAttribute('aria-label', x.title);
@@ -465,12 +500,14 @@
       row.type = 'button';
       var l1 = el('span', 'ucfm-l1');
       l1.appendChild(el('b', '', a.reg)); l1.appendChild(el('i', '', a.type));
-      var l2 = el('span', 'ucfm-l2');
-      if (a.atBase) l2.appendChild(el('span', 'ucfm-h', PLANE + ' ' + a.now + ' на базі'));
+      var l2 = el('span', 'ucfm-l2'), l3 = el('span', 'ucfm-l3'), o = a.offer;
+      if (a.atBase) l2.appendChild(el('span', 'ucfm-h', 'на базі ' + a.now));
       else {
-        l2.appendChild(el('span', 'ucfm-p', PLANE + ' ' + (a.now || '—') + (a.to ? ' → ' + a.to + ' LIVE' : '')));
-        l2.appendChild(el('span', 'ucfm-e', '⌂ ' + (a.bases.join(', ') || '—')));
+        l2.appendChild(el('span', 'ucfm-e', 'база ' + (a.bases.join('/') || '—') + ', '));
+        l2.appendChild(el('span', 'ucfm-p', a.to ? 'летить ' + a.now + ' → ' + a.to : 'літак в ' + (a.now || '—')));
       }
+      l3.textContent = !o ? a.offerText || 'Пропозиції рейсу немає'
+        : 'Пропозиція рейсу ' + (o.dep === a.now ? 'в ' + o.arr : o.dep + ' → ' + o.arr);
       var txt = el('span', 'ucfm-txt'), pic = el('span', 'ucfm-pic');
       if (a.img) {
         var im = el('img');
@@ -478,7 +515,7 @@
         im.onerror = function () { im.remove(); };
         pic.appendChild(im);
       }
-      txt.appendChild(l1); txt.appendChild(l2);
+      txt.appendChild(l1); txt.appendChild(l2); txt.appendChild(l3);
       row.appendChild(pic); row.appendChild(txt);
       row.onclick = function () { pick(picked === a ? null : a); };
       list.appendChild(row);
@@ -536,7 +573,7 @@
     '.ucfm-pic img{display:block;width:100%;height:100%;max-width:none;margin:0;border:0;object-fit:cover}' +
     '.ucfm-txt{flex:1;min-width:0}' +
     '.ucfm-ok{background:#e9f5ea}.ucfm-sel,.ucfm-sel:hover{background:#ffe88a;outline:2px solid #222;outline-offset:-2px}' +
-    '.ucfm-l1,.ucfm-l2{display:flex;justify-content:space-between;gap:6px}' +
+    '.ucfm-l1{display:flex;justify-content:space-between;gap:6px}.ucfm-l2,.ucfm-l3{display:block}.ucfm-l3{color:#444}' +
     '.ucfm-l1 i{color:#444;text-align:right}' +
     '.ucfm-p{color:#9b1b6e;font-weight:700}.ucfm-h{color:#17692c;font-weight:700}' +
     '.ucfm-icon{overflow:visible}' +
@@ -545,6 +582,9 @@
     '.ucfm-e{color:#666}' +
     '.ucfm-svg{vertical-align:-4px;margin-right:3px}.ucfm-tag .ucfm-h,.ucfm-tag .ucfm-p{line-height:18px}' +
     '.ucfm-chip{position:absolute;left:-19px;top:-19px;width:38px;height:38px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #777;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)}.ucfm-chip svg{margin:0}' +
+    '.ucfm-badge{display:inline-block;vertical-align:middle;margin-right:3px}.ucfm-tag .ucfm-badge{zoom:.8}.ucfm-info img{margin-left:3px!important;vertical-align:middle}' +
+    '.ucfm-free,.ucfm-sch{display:inline-block;padding:1px 6px;border-radius:5px;border:2px solid #e08a1e;background:#8c8c8c;color:#fff;font:700 12px/15px Arial,Helvetica,sans-serif}.ucfm-sch{background:#4caf50;border-color:#3d9140}' +
+    '.ucfm-tag .ucfm-r{line-height:17px}' +
     '.ucfm-lead{position:absolute;left:0;top:0;height:1px;background:#333;transform-origin:0 0}' +
     '.ucfm-small .ucfm-t{display:none}.ucfm-small .ucfm-tag{font-size:10px;line-height:12px;padding:0 3px}' +
     '.leaflet-bar a.ucfm-ctl{font-size:17px;color:#111;text-decoration:none}' +
