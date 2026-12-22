@@ -26,7 +26,7 @@
   var CAL = '[aria-label^="Маршрутна сітка"],[title^="Маршрутна сітка"]';
   var LEAFLET = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min';
   var me = document.currentScript;
-  var AIRPORTS_URL = new URL('fleet-map-airports.json?v=4', me && me.src || location.href).href;
+  var AIRPORTS_URL = new URL('fleet-map-airports.json?v=5', me && me.src || location.href).href;
   var airportsPromise, leafletPromise;
 
   /* прапор за кодом ICAO (префікси - як у js/pilot-cabinet.js) */
@@ -277,20 +277,28 @@
     while (n && n !== document.body && !n.querySelector(CAL)) n = n.parentElement;
     return n && n !== document.body ? n : null;
   }
+  /* картки без реєстрації в назві: як цей борт зветься в NewSky */
+  var NO_REG = [[/Укрпошта \| BAe146/, 'UR-UPS']];
+  function regOf(text) {
+    var m = text.match(/UR-[A-Z0-9]+/);
+    if (m) return m[0];
+    var extra = NO_REG.filter(function (p) { return p[0].test(text); })[0];
+    return extra ? extra[1] : null;
+  }
   function readFleet(section) {
     var seen = {}, out = [];
     section.querySelectorAll(CAL).forEach(function (btn) {
       var label = (btn.getAttribute('aria-label') || btn.title).replace(/^Маршрутна сітка:\s*/, '');
-      var m = label.match(/UR-[A-Z0-9]+/);
-      if (!m || seen[m[0]]) return;
-      seen[m[0]] = 1;
+      var id = regOf(label);
+      if (!id || seen[id]) return;
+      seen[id] = 1;
       var card = btn;
       while (card.parentElement && card.parentElement.querySelectorAll(CAL).length === 1) card = card.parentElement;
       var text = card.textContent.replace(/\s+/g, ' ');
-      var a = { reg: m[0], type: label.replace(/\s*\|?\s*UR-[A-Z0-9]+\s*/, ''), bases: BASES[m[0]] || [], now: null };
+      var a = { reg: id, type: label.replace(/\s*\|?\s*UR-[A-Z0-9]+\s*/, ''), bases: BASES[id] || [], now: null };
       var based = text.match(/based in ((?:[A-Z]{4}\b ?)+)/);
       if (based) a.bases = based[1].trim().split(' ');
-      var pin = text.match(/📌\s*UR-[A-Z0-9]+ в .*?([A-Z]{4})(?= з \d|\s*(?:💰|Гарант|$))(?: з (\d\d\.\d\d))?/);
+      var pin = text.match(/📌\s*(?:UR-[A-Z0-9]+ )?в .*?([A-Z]{4})(?= з \d|\s*(?:💰|Гарант|$))(?: з (\d\d\.\d\d))?/);
       var live = text.match(/([A-Z]{4})\s*→\s*([A-Z]{4})/);
       if (pin) { a.now = pin[1]; a.since = pin[2]; }
       else if (live) { a.now = live[1]; a.to = live[2]; }
@@ -346,10 +354,11 @@
      Вбудувати NewSky у наше вікно теж не можна (там не видно входу пілота), тому відкриваємо окреме віконце,
      а над ним на нашій сторінці лишається смужка з інструкцією */
   var bookWindow = null, bookBar = null, bookTimer = null;
+  var PHONE = '(max-width:700px),(max-height:500px) and (pointer:coarse)';
   function copyText(text) { if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {}); }
   function bookUrl(a) {
     var o = a.offer;
-    return 'https://newsky.app/pilot/flights/add?type=' + (/\(cargo\)/i.test(a.type) ? 'cargo' : 'pax') + '&airline=695810be3dc76275ba8befa9' +
+    return 'https://newsky.app/pilot/flights/add?type=' + (/\(cargo\)|\d{3}F\b/i.test(a.type) || /^UR-(NPB|UPS)$/.test(a.reg) ? 'cargo' : 'pax') + '&airline=695810be3dc76275ba8befa9' +
       (/^\d/.test(o.no) ? '&scheduleFilter=1' : '&dep=' + o.dep + '&arr=' + o.arr + '&award=');
   }
   function bookLink(a, cls, label) {
@@ -357,32 +366,70 @@
     link.href = bookUrl(a);
     link.target = '_blank';
     link.rel = 'noopener';
-    link.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var schedule = /^\d/.test(a.offer.no);
-      copyText(schedule ? a.offer.no : a.reg);
-      /* спершу смужка: віконце стає рівно під нею і між жовтими полями з боків. Висоту беремо із запасом
-         на шапку самого віконця, інакше браузер, щоб воно влізло на екран, посуне його вгору - на смужку */
-      showBookBar(a, schedule);
-      var view = document.documentElement.clientWidth;
-      /* віконце не ширше 1000 - ширше NewSky розтягує форму; решту займають жовті поля */
-      var side = view < 900 ? 0 : Math.max(100, Math.round((view - 1012) / 2));
-      var top = window.screenY + (window.outerHeight - window.innerHeight) + bookBar.firstChild.offsetHeight;
-      var width = view - side * 2 - (side ? 12 : 0), left = window.screenX + (window.outerWidth - window.innerWidth) / 2 + side;
-      var height = Math.max(400, (window.screen.availTop || 0) + window.screen.availHeight - top - 75);
-      if (bookWindow && !bookWindow.closed) bookWindow.close();
-      bookWindow = window.open('about:blank', '_blank', 'popup,width=' + Math.round(width) + ',height=' + Math.round(height) + ',left=' + Math.round(left) + ',top=' + Math.round(top));
-      if (bookWindow) {
-        e.preventDefault();
-        bookWindow.opener = null;
-        bookWindow.location.href = link.href;
-      }
-      if (bookWindow) {
-        watchBookWindow();
-        if (side) showBookSides(side);
-      }
-    });
+    link.setAttribute('data-no', a.offer.no);
+    link.setAttribute('data-reg', a.reg);
     return link;
+  }
+  /* клік по «BOOK» на картці або по кнопці на карті */
+  function openBooking(link, e) {
+    var no = link.getAttribute('data-no'), reg = link.getAttribute('data-reg');
+    var a = { reg: reg, offer: { no: no } }, schedule = /^\d/.test(no);
+    var dlg = link.closest('dialog');
+    if (dlg && dlg.open) dlg.close();
+    copyText(schedule ? no : reg);
+    /* телефон: віконця там нема, NewSky відкриється вкладкою - тому інструкція спершу, а перехід кнопкою з неї */
+    if (window.matchMedia(PHONE).matches) { e.preventDefault(); showPhoneGuide(a, schedule, link.href); return; }
+    /* спершу смужка: віконце стає рівно під нею і між жовтими полями з боків. Висоту беремо із запасом
+       на шапку самого віконця, інакше браузер, щоб воно влізло на екран, посуне його вгору - на смужку */
+    showBookBar(a, schedule);
+    var view = document.documentElement.clientWidth;
+    /* віконце не ширше 1000 - ширше NewSky розтягує форму; решту займають жовті поля */
+    var side = view < 900 ? 0 : Math.max(100, Math.round((view - 1012) / 2));
+    var top = window.screenY + (window.outerHeight - window.innerHeight) + bookBar.firstChild.offsetHeight;
+    var width = view - side * 2 - (side ? 12 : 0), left = window.screenX + (window.outerWidth - window.innerWidth) / 2 + side;
+    var height = Math.max(400, (window.screen.availTop || 0) + window.screen.availHeight - top - 75);
+    if (bookWindow && !bookWindow.closed) bookWindow.close();
+    bookWindow = window.open('about:blank', '_blank', 'popup,width=' + Math.round(width) + ',height=' + Math.round(height) + ',left=' + Math.round(left) + ',top=' + Math.round(top));
+    if (!bookWindow) return;
+    e.preventDefault();
+    bookWindow.opener = null;
+    bookWindow.location.href = link.href;
+    watchBookWindow();
+    if (side) showBookSides(side);
+  }
+  function showPhoneGuide(a, schedule, url) {
+    closeBookBar();
+    bookBar = el('div', 'ucaa-phone');
+    var box = el('div', 'ucaa-phone-box');
+    bookBar.appendChild(box);
+    function line(parts) {
+      var d = el('p', '');
+      parts.forEach(function (p, i) { d.appendChild(i % 2 ? el('b', '', p) : document.createTextNode(p)); });
+      box.appendChild(d);
+    }
+    if (schedule) {
+      line(['1. У пошуку рейсу затисніть пальцем поле, виберіть «Вставити» (', a.offer.no, ') і натисніть на цей рейс.']);
+      line(['2. У полі Aircraft виберіть ', a.reg, ' і натисніть Book flight!']);
+    } else {
+      line(['1. У полі Aircraft затисніть пальцем, виберіть «Вставити» і оберіть ', a.reg, '.']);
+      line(['2. Натисніть Book flight!']);
+    }
+    var go = el('a', 'ucaa-ok ucaa-go', 'Відкрити NewSky');
+    go.href = url;
+    go.target = '_blank';
+    go.rel = 'noopener';
+    go.addEventListener('click', function () {
+      copyText(schedule ? a.offer.no : a.reg);
+      setTimeout(closeBookBar, 0);
+    });
+    box.appendChild(go);
+    var x = el('button', 'ucaa-x', '✕');
+    x.type = 'button';
+    x.title = 'Закрити підказку';
+    x.onclick = closeBookBar;
+    box.appendChild(x);
+    bookBar.addEventListener('click', function (e) { if (e.target === bookBar) closeBookBar(); });
+    document.body.appendChild(bookBar);
   }
   function closeBookBar() {
     clearInterval(bookTimer);
@@ -441,11 +488,12 @@
     if (!bookBar || bookBar.contains(e.target) || !e.target.closest) return;
     if (e.target.closest('a,button,input,select,textarea,label,img,summary,[role="button"],[onclick],.company-livery-card,.ucfm-box')) closeBookBar();
   }, true);
-  /* віконце закрили - смужка теж більше не потрібна */
-  function watchBookWindow() {
-    clearInterval(bookTimer);
-    bookTimer = setInterval(function () { if (bookWindow.closed) closeBookBar(); }, 1000);
-  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('a[data-no][data-reg]');
+    if (!link) return;
+    e.stopPropagation();
+    openBooking(link, e);
+  }, true);
   /* кнопка на картках флоту, де є пропозиція рейсу (LIVE - без кнопки) */
   function cardButtons() {
     var view = document.getElementById('companyView');
@@ -453,25 +501,26 @@
     view.querySelectorAll(CAL).forEach(function (cal) {
       if (cal.closest('.ucfm-back')) return;
       var label = (cal.getAttribute('aria-label') || cal.title).replace(/^Маршрутна сітка:\s*/, '');
-      var reg = label.match(/UR-[A-Z0-9]+/);
+      var reg = regOf(label);
       if (!reg) return;
       var card = cal;
       while (card.parentElement && card.parentElement.querySelectorAll(CAL).length === 1) card = card.parentElement;
       var old = card.querySelector('.ucaa-book');
-      /* поки картка вантажиться - той самий напис на місці кнопки, щоб сторінка потім не смикалась */
-      var wait = card.querySelector('.company-livery-status-loading .company-livery-status-offer');
-      if (wait) { if (!old) wait.after(el('span', 'ucaa-book', 'Забронювати у NewSky')); return; }
+      /* поки картка вантажиться - та сама кнопка на своєму місці, щоб сторінка потім не смикалась */
+      var wait = card.querySelector('.company-livery-status-loading .company-livery-offer-route');
+      if (wait) { if (!old) wait.appendChild(el('span', 'ucaa-book', 'BOOK')); return; }
       var offer = !card.classList.contains('company-livery-live') && readOffer(card, card.textContent.replace(/\s+/g, ' '));
       if (!offer) { if (old) old.remove(); return; }
-      var a = { reg: reg[0], type: label, offer: offer }, key = bookUrl(a) + offer.no + reg[0];
-      /* кнопка - одразу під запропонованим маршрутом; статус на картці дописується пізніше, тому стежимо за місцем */
-      var box = card.querySelector('.company-livery-status-offer');
-      var placed = old && (box ? old.previousElementSibling === box : !old.nextElementSibling);
-      if (old && old.getAttribute('data-key') === key && placed) return;
-      var link = old && old.getAttribute('data-key') === key ? old : bookLink(a, 'ucaa-book', 'Забронювати у NewSky');
+      var a = { reg: reg, type: label, offer: offer }, key = bookUrl(a) + offer.no + reg;
+      /* статус на картці дописується пізніше, тому стежимо, щоб кнопка була в кінці рядка маршруту */
+      var line = card.querySelector('.company-livery-offer-route') || card.querySelector('.company-livery-status-offer') || card;
+      var same = old && old.getAttribute('data-key') === key;
+      if (same && old.parentElement === line && !old.nextElementSibling) return;
+      var link = same ? old : bookLink(a, 'ucaa-book', 'BOOK');
       link.setAttribute('data-key', key);
+      link.title = 'Забронювати у NewSky';
       if (old && old !== link) old.remove();
-      if (box) box.after(link); else card.appendChild(link);
+      line.appendChild(link);
     });
   }
 
@@ -540,16 +589,17 @@
     return copy;
   }
 
-  function draw(mapEl, bar, list, fleet, db, close) {
+  /* side - панель збоку у вікні борта: той самий вибраний літак, а картка не поверх карти, а під нею */
+  function draw(mapEl, bar, list, fleet, db, close, side) {
     var L = window.L, PLANE = '✈\uFE0E';
     var all = [], routes = [], showBases = false, showOffers = false, onlyBases = false, showLive = true, picked = null, rows = {};
     var map = L.map(mapEl, { zoomControl: true, worldCopyJump: false, zoomSnap: 0.25 });
     var cardBox = el('div', 'ucfm-card');
-    mapEl.appendChild(cardBox);
+    (side ? side.host : mapEl).appendChild(cardBox);
     L.DomEvent.disableClickPropagation(cardBox);
     L.DomEvent.disableScrollPropagation(cardBox);
     ['mousedown', 'touchstart', 'dblclick'].forEach(function (n) { cardBox.addEventListener(n, function (e) { e.stopPropagation(); }); });
-    function cardWidth() { return picked ? cardBox.offsetWidth : 0; }
+    function cardWidth() { return picked && !side ? cardBox.offsetWidth : 0; }
     /* кнопки й легенда - поверх карти, праворуч від «+» */
     mapEl.appendChild(bar);
     L.DomEvent.disableClickPropagation(bar);
@@ -564,7 +614,7 @@
     }
     /* на вузькій карті картка борта опускається під кнопки */
     function placeCard() {
-      if (!picked) return;
+      if (!picked || side) return;
       var left = mapEl.clientWidth - cardBox.offsetWidth - 8, top = 8;
       barRects().forEach(function (b) { if (b.x + b.w + 6 > left) top = Math.max(top, b.y + b.h + 6); });
       cardBox.style.top = Math.round(top) + 'px';
@@ -598,7 +648,7 @@
       used.push({ x: 0, y: 0, w: 52, h: 160 });
       placeCard();
       used = used.concat(barRects());
-      if (picked) used.push({ x: size.x - cardWidth() - 8, y: cardBox.offsetTop, w: cardWidth() + 8, h: cardBox.offsetHeight + 8 });
+      if (picked && !side) used.push({ x: size.x - cardWidth() - 8, y: cardBox.offsetTop, w: cardWidth() + 8, h: cardBox.offsetHeight + 8 });
       /* вільне місце в куті з того боку, де літак: зліва знизу, справа знизу або справа зверху, не біля краю */
       function corner(p, w, h) {
         var left = p.x < size.x / 2, down = left || p.y > size.y / 2, first = null;
@@ -872,7 +922,7 @@
     }
 
     function bookBlock(a) {
-      var link = bookLink(a, 'ucfm-book', 'ЗАБРОНЮВАТИ РЕЙС');
+      var link = bookLink(a, 'ucfm-book', 'Забронювати рейс (Book flight)');
       var hint = el('div', 'ucfm-hint');
       /* номер рейсу і бортовий - жирним */
       (/^\d/.test(a.offer.no)
@@ -890,7 +940,7 @@
           map.fitBounds(bounds, { paddingTopLeft: [70, top], paddingBottomRight: [right, 60], maxZoom: 7, animate: false });
         };
         go(80, 70);
-        if (picked && map.getSize().x > 560) {
+        if (picked && !side && map.getSize().x > 560) {
           /* картка займає лише свій кут: відсуваємо карту, тільки якщо точка опинилась під нею */
           placeCard();
           var w = cardWidth() + 30, h = cardBox.offsetTop + cardBox.offsetHeight + 24, width = map.getSize().x;
@@ -1002,8 +1052,76 @@
     });
     mark(); render();
     goHome();
+    if (side) pick(side.plane);
     return map;
   }
+
+  /* ---------- вікно борта (клік по фото на картці): праворуч - його карта і пропозиція ---------- */
+  var sideMap = null, sideStyled = false;
+  function dropSide() { if (sideMap) sideMap.remove(); sideMap = null; }
+  /* стилі картки прив'язані до #companyView, а вікно поза ним - повторюємо їх для панелі */
+  function sideStyles() {
+    if (sideStyled) return;
+    sideStyled = true;
+    var rules = [];
+    [].forEach.call(document.styleSheets, function (sheet) {
+      try {
+        [].forEach.call(sheet.cssRules, function (r) {
+          if (r.selectorText && /#companyView[^,]*(company-livery|flight-number|airport-flag|company-flight|company-route-block)/.test(r.selectorText)) {
+            rules.push(r.cssText.replace(/#companyView/g, '.ucfm-side-card'));
+          }
+        });
+      } catch (e) { /* чужий стиль читати не можна */ }
+    });
+    var st = el('style');
+    st.textContent = rules.join('\n');
+    document.head.insertBefore(st, css);
+  }
+  function side(dialog, card) {
+    dropSide();
+    var body = dialog.querySelector('#liveryInfoBody');
+    var reg = regOf((card.querySelector('.company-livery-title') || card).textContent);
+    if (!body || !reg || window.matchMedia('(max-width:900px)').matches) return;
+    /* розділ, де лежить борт: WET LEASE, SUB-LEASE або FUN-LEASE (у вкладках зверху - копії карток) */
+    var section = Array.prototype.find.call(document.querySelectorAll('#companyView .wetlease-section, #companyView .sublease-section, #companyView .fictional-section'), function (s) {
+      return Array.prototype.some.call(s.querySelectorAll(CAL), function (b) { return regOf(b.getAttribute('aria-label') || b.title) === reg; });
+    });
+    if (!section) return;
+    var fleet = readFleet(section), plane = fleet.filter(function (a) { return a.reg === reg; })[0];
+    if (!plane) return;
+    sideStyles();
+    var split = el('div', 'ucfm-split'), main = el('div', 'ucfm-split-main'), aside = el('div', 'ucfm-side');
+    var mapEl = el('div', 'ucfm-map'), note = el('div', 'ucfm-note', 'Завантаження карти…'), host = el('div', 'ucfm-side-card');
+    while (body.firstChild) main.appendChild(body.firstChild);
+    if (plane.offer && !plane.live) aside.appendChild(el('div', 'ucfm-side-label', 'Запропонований рейс на сьогодні:'));
+    mapEl.appendChild(note); aside.appendChild(host); aside.appendChild(mapEl);
+    split.appendChild(main); split.appendChild(aside); body.appendChild(split);
+    fitMission(main);
+    if (!dialog.getAttribute('data-ucfm')) {
+      dialog.setAttribute('data-ucfm', '1');
+      dialog.addEventListener('close', dropSide);
+    }
+    Promise.all([loadLeaflet(), loadAirports()]).then(function (r) {
+      if (!aside.isConnected) return;
+      note.remove();
+      dropSide();
+      sideMap = draw(mapEl, el('div', 'ucfm-bar'), el('div'), fleet, r[1], null, { plane: plane, host: host });
+    }).catch(function (e) {
+      console.error('fleet-map', e);
+      note.textContent = 'Не вдалося завантажити карту.';
+    });
+  }
+  /* вікна всіх бортів однакові: під опис - стале місце, довший текст стає трохи дрібнішим */
+  function fitMission(main) {
+    var box = main.querySelector('.company-livery-mission'), copy = box && box.querySelector('.company-livery-mission-copy');
+    if (!copy) return;
+    /* блок без картинки ширший, тому шрифт може бути трохи більшим */
+    for (var size = box.classList.contains('company-livery-mission-text') ? 15.5 : 13; size > 9; size -= .25) {
+      copy.style.fontSize = size + 'px';
+      if (copy.scrollHeight <= box.clientHeight - 16) break;
+    }
+  }
+  window.UCAAFleetMap = { side: side };
 
   /* ---------- кнопка в заголовку ---------- */
   function addButton() {
@@ -1011,7 +1129,7 @@
     if (!ab || ab.parentElement.querySelector('.ucfm-open')) return;
     var b = el('button', ab.className.replace(/\S*(active|selected|current)\S*/gi, '') + ' ucfm-open');
     b.type = 'button';
-    b.textContent = '🗺 Флот на карті';
+    b.textContent = '🗺 Флот UCAA на карті';
     b.title = 'Карта флоту: де літаки зараз і де їхні бази';
     b.setAttribute('aria-label', b.title);
     b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation();
@@ -1038,7 +1156,7 @@
     '.ucfm-bar button.ucfm-on{background:#ffe88a}' +
     '.ucfm-bar::after{content:"";flex-basis:100%;height:0;order:1;pointer-events:none}' +
     '.ucfm-info{order:2;display:flex;flex-wrap:wrap;gap:2px 14px;padding:3px 7px;border:1px solid #777;background:rgba(253,251,233,.95)}' +
-    '.ucfm-r{color:#8a4b00;font-weight:700}' +
+    '.ucfm-r{color:#8a4b00;font-weight:700}.ucfm-r .ucfm-badge{position:relative;top:-2px}' +
     '.ucfm-card{position:absolute;top:8px;right:8px;z-index:1000;width:min(330px,70%);max-height:calc(100% - 30px);overflow:auto;cursor:auto;text-align:center;box-shadow:0 3px 14px rgba(0,0,0,.35);background:#fff}' +
     '.ucfm-card{overflow-x:hidden}.ucfm-card .company-livery-card{margin:0;min-width:0}.ucfm-card .company-livery-card *{white-space:normal;max-width:100%}' +
     '.ucfm-card .ucfm-un{position:absolute;right:2px;top:2px;z-index:3;width:24px;height:22px;padding:0;border:1px solid #222;background:#fff;color:#111;font-weight:700;cursor:pointer}' +
@@ -1069,10 +1187,24 @@
     '.ucfm-one .ucfm-tag{font-size:14px;line-height:18px;padding:2px 6px}.ucfm-one .ucfm-tag .ucfm-h,.ucfm-one .ucfm-tag .ucfm-p,.ucfm-one .ucfm-tag .ucfm-r{line-height:22px}.ucfm-one .ucfm-tag .ucfm-flag{width:15px;height:11px}.ucfm-one .ucfm-tag .ucfm-badge{zoom:1}.ucfm-one .ucfm-tag .ucfm-kind{font-size:12px}.ucfm-one.ucfm-small .ucfm-tag{font-size:12px;line-height:15px;padding:1px 4px}' +
     '.ucfm-multi,.ucfm-tag .ucfm-multi{color:#8a8a8a;font-weight:700;line-height:18px}.ucfm-base{color:#111;font-weight:700}.ucfm-tag .ucfm-base{line-height:18px}.ucfm-livew,.ucfm-tag .ucfm-name .ucfm-livew{color:#d40000;font-weight:700}.ucfm-tag .ucfm-who{color:#111}.ucfm-tag .ucfm-live{color:#111;font-weight:400;line-height:18px}.ucfm-chip.ucfm-live{color:#d40000;border-color:#d40000}.ucfm-one .ucfm-tag .ucfm-live{line-height:22px}' +
     '.ucfm-wx{margin-top:3px;padding-top:3px;border-top:1px solid #bbb;width:148px;white-space:normal;color:#111;font:12px/15px Arial,Helvetica,sans-serif}.ucfm-small .ucfm-wx{width:120px;font-size:10px;line-height:12px}' +
-    '#companyView .ucfm-card a.ucfm-book,.ucfm-card a.ucfm-book{display:block;margin:6px 6px 0;padding:8px;background:#ffd633;border:1px solid #333;color:#111;font:700 13px Arial,Helvetica,sans-serif;text-align:center;text-decoration:none}.ucfm-card a.ucfm-book:hover{background:#ffe370}.ucfm-hint b{color:#111;font-weight:700;font-size:13px}.ucfm-hint{white-space:pre-line;margin:5px 6px 6px;color:#555;font:11px/14px Arial,Helvetica,sans-serif;text-align:center}' +
-    '#companyView a.ucaa-book,a.ucaa-book,#companyView span.ucaa-book{display:table;margin:4px auto 2px;padding:1px 9px;background:#fffaE3;border:1px solid #dccb85;border-radius:3px;color:#7a6a1e;font:400 11px/16px Arial,Helvetica,sans-serif;text-align:center;text-decoration:none}#companyView a.ucaa-book:hover{background:#ffe370;border-color:#8a6d00;color:#111}' +
+    '#companyView .ucfm-card a.ucfm-book,.ucfm-card a.ucfm-book{display:block;margin:6px 6px 0;padding:7px;background:#3466c4;border:1px solid #3466c4;border-radius:5px;color:#fff;font:700 13px Arial,Helvetica,sans-serif;text-align:center;text-decoration:none}#companyView .ucfm-card a.ucfm-book:hover,.ucfm-card a.ucfm-book:hover{background:#2e7d32;border-color:#2e7d32;color:#fff}.ucfm-hint b{color:#111;font-weight:700;font-size:13px}.ucfm-hint{white-space:pre-line;margin:5px 6px 6px;color:#555;font:11px/14px Arial,Helvetica,sans-serif;text-align:center}' +
+    /* рядок маршруту з кнопкою - в один ряд: трохи вужчий номер рейсу */
+    '#companyView .company-livery-offer-route .company-livery-proposal-badge{padding-left:4px;padding-right:4px}' +
+    '#companyView .ucaa-book,.ucaa-book{display:inline-block;margin:0 0 0 5px;padding:0 3px;background:transparent;border:1px solid #3466c4;border-radius:5px;color:#3466c4;font:700 10px/15.2px Arial,Helvetica,sans-serif;vertical-align:middle;position:relative;top:-1px;text-decoration:none;text-shadow:none}#companyView a.ucaa-book:hover{background:#3466c4;color:#fff}' +
     '.ucaa-bar{position:fixed;top:0;left:0;right:0;z-index:100010;box-sizing:border-box;padding:10px 56px;background:#fff3b0;color:#111;font:700 21px/38px Arial,Helvetica,sans-serif;text-align:center;cursor:pointer}.ucaa-chip{display:inline-block;margin:0 3px;padding:0 10px;border:1px solid #222;background:#fff;font-size:23px;line-height:32px}.ucaa-ok{margin-left:14px;padding:0 24px;border:1px solid #1b5e20;border-radius:4px;background:#2e7d32;color:#fff;font:700 20px/32px Arial,Helvetica,sans-serif;vertical-align:top;margin-top:2px;cursor:pointer}.ucaa-ok:hover{background:#1b5e20}.ucaa-bar .ucaa-x{position:absolute;right:12px;top:10px;width:32px;height:32px;padding:0;border:1px solid #222;background:#fff;color:#111;font-weight:700;font-size:16px;cursor:pointer}@media(max-width:700px){.ucaa-bar{font-size:14px;line-height:24px;padding:6px 44px 6px 8px}.ucaa-chip{font-size:15px;line-height:20px;padding:0 6px}.ucaa-ok{font-size:14px;line-height:22px;padding:0 14px;margin-left:8px}}' +
     '.ucaa-full{position:fixed;inset:0;z-index:100008;background:#fff3b0;cursor:pointer}.ucaa-side{position:fixed;bottom:0;z-index:100009;background:#fff3b0;cursor:pointer;display:flex;align-items:center;justify-content:center}.ucaa-side.ucaa-l{left:0}.ucaa-side.ucaa-r{right:0}.ucaa-arrow{display:flex;pointer-events:none}.ucaa-r .ucaa-arrow{transform:scaleX(-1)}.ucaa-arrow i{display:block;width:22px;height:22px;margin:0 -3px;border:solid #8a6d00;border-width:5px 5px 0 0;transform:rotate(45deg);opacity:.15;animation:ucaa-go 1.8s ease-in-out infinite}.ucaa-arrow i:nth-child(2){animation-delay:.3s}.ucaa-arrow i:nth-child(3){animation-delay:.6s}@keyframes ucaa-go{0%,100%{opacity:.15}35%{opacity:1}70%{opacity:.15}}@media(prefers-reduced-motion:reduce){.ucaa-arrow i{animation:none;opacity:.8}}' +
+    /* на телефоні карта флоту не потрібна - кнопки нема */
+    '@media' + PHONE + '{.ucfm-open{display:none!important}}' +
+    '.ucaa-phone{position:fixed;inset:0;z-index:100010;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.5)}.ucaa-phone-box{position:relative;box-sizing:border-box;width:100%;max-width:420px;max-height:100%;overflow:auto;padding:46px 16px 16px;background:#fff3b0;border-radius:8px;color:#111;font:700 16px/24px Arial,Helvetica,sans-serif;text-align:center}.ucaa-phone-box p{margin:0 0 14px}.ucaa-phone-box p b{display:inline-block;padding:0 6px;border:1px solid #222;background:#fff;white-space:nowrap}.ucaa-phone-box a.ucaa-go{display:block;margin:4px 0 0;padding:11px;font-size:17px;line-height:22px;text-align:center;text-decoration:none;color:#fff}.ucaa-phone-box .ucaa-x{position:absolute;right:8px;top:8px;width:32px;height:32px;padding:0;border:1px solid #222;background:#fff;color:#111;font-weight:700;font-size:16px}' +
+    'dialog#liveryInfoDialog:has(.ucfm-split){width:min(960px,96vw);max-width:96vw}.ucfm-split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;height:min(620px,calc(100vh - 100px))}' +
+    '.ucfm-split-main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}.ucfm-split-main>*{margin:0!important}' +
+    '.ucfm-split-main .company-livery-mission{flex:none;height:55%;box-sizing:border-box;overflow:hidden;align-items:stretch}.ucfm-split-main .company-livery-mission-copy{min-height:0;line-height:1.35}' +
+    '.ucfm-split-main .company-livery-mission-copy *{font-size:inherit;line-height:inherit}.ucfm-split-main .company-livery-mission-title{font-size:1.22em}.ucfm-split-main .company-livery-mission-copy p{margin:.45em 0}.ucfm-split-main .company-livery-mission-copy ul{margin:0}.ucfm-split-main .company-livery-mission-copy li{margin:.2em 0}' +
+    '.ucfm-split-main img.company-livery-mission-image{width:100%;height:100%;min-height:0;max-height:100%;object-fit:cover}' +
+    '.ucfm-split-main img.company-livery-modal-image,.ucfm-split-main .company-livery-modal-images{flex:1;min-height:0;width:100%;max-height:none;object-fit:contain}' +
+    '.ucfm-split-main .company-livery-downloads{flex:none;min-height:42px;font-size:12.5px;line-height:19px}.ucfm-split-main .company-livery-downloads br{display:none}.ucfm-split-main .company-livery-downloads a{margin-right:6px}.ucfm-split-main .company-livery-downloads em{display:block}' +
+    '.ucfm-side{min-width:0;min-height:0;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;color:#111}.ucfm-side *{box-sizing:border-box}.ucfm-side .ucfm-map{flex:1;min-height:0}.ucfm-side-card{flex:none}.ucfm-side-label{flex:none;margin-bottom:6px;font:700 14px/18px Arial,Helvetica,sans-serif;text-align:center}.ucfm-side .ucfm-bar,.ucfm-side .ucfm-ctl,.ucfm-side .ucfm-un{display:none}' +
+    '.ucfm-side .ucfm-card{position:static;width:auto;max-height:none;margin-bottom:8px;box-shadow:none;border:1px solid #bbb;padding:4px 0}.ucfm-side-card .company-livery-title,.ucfm-side-card .company-livery-image-wrap{display:none}.ucfm-side-card .company-livery-card{border:0;background:transparent;box-shadow:none}' +
     '.leaflet-bar a.ucfm-ctl{font-size:17px;color:#111;text-decoration:none}' +
     '@media(max-width:700px){.ucfm-card{width:min(230px,80%);font-size:10px}.ucfm-back{padding:4px}.ucfm-head h2{font-size:14px}.ucfm-body{flex-direction:column;padding:5px}.ucfm-list{width:100%;height:34%}.ucfm-bar{font-size:11px;gap:4px;left:50px}.ucfm-info{gap:0 8px}.ucfm-bar button{padding:4px 6px;font-size:11px}}';
   document.head.appendChild(css);

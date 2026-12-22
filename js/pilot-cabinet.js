@@ -3782,6 +3782,8 @@ function openCompanyLiveryDialog(card, titleText, index = -1) {
   }
   body.innerHTML = `${companyWetLeaseMissionHtml(card, index)}${imageHtml}<div class="company-livery-downloads">${normalizeLiveryDownloadDetails(details ? details.innerHTML : '')}</div>`;
   showCompanyLiveryDialog(dialog);
+  // праворуч у вікні борта — його карта й пропозиція (fleet-map.js)
+  window.UCAAFleetMap?.side(dialog, card);
 }
 
 const COMPANY_WET_LEASE_MISSIONS = [
@@ -3986,8 +3988,26 @@ const COMPANY_WET_LEASE_MISSIONS_BY_REG = {
   }
 };
 
+// описи SUB-LEASE і FUN-LEASE (js/fleet-stories.js) - той самий блок, але без картинки
+function companyFleetStoryHtml(card) {
+  const title = String(card?.dataset?.liveryTitle || '').trim();
+  const reg = (title.match(/UR-[A-Z0-9]+/) || [])[0];
+  const story = window.UCAA_FLEET_STORIES?.[reg || title];
+  if (!story) return '';
+  const [head, subtitle, first, second, bullets] = story;
+  return `<section class="company-livery-mission company-livery-mission-text">
+    <div class="company-livery-mission-copy">
+      <div class="company-livery-mission-title">${esc(head)}</div>
+      <div class="company-livery-mission-subtitle">${esc(subtitle)}</div>
+      <p>${esc(first)}</p>
+      <p>${esc(second)}</p>
+      <ul>${bullets.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+    </div>
+  </section>`;
+}
+
 function companyWetLeaseMissionHtml(card, index = -1) {
-  if (!card?.closest?.('.wetlease-section')) return '';
+  if (!card?.closest?.('.wetlease-section')) return companyFleetStoryHtml(card);
   const cardReg = (String(card.dataset?.liveryTitle || '').match(/UR-[A-Z0-9]+/) || [])[0];
   const mission = COMPANY_WET_LEASE_MISSIONS[index] || (cardReg && COMPANY_WET_LEASE_MISSIONS_BY_REG[cardReg]);
   if (!mission) return '';
@@ -4586,7 +4606,7 @@ function companyGiftPremiumHtml(amountHtml) {
 function liveryProposalPremiumHtml(proposal, disabled = false) {
   if (disabled || typeof proposal === 'string') return '&mdash;';
   const amount = Number(proposal?.guaranteedPremium) || 0;
-  return amount > 0 ? companyGiftPremiumHtml(`<span class="positive">${money(amount)}</span>`) : '&mdash;';
+  return amount > 0 ? companyGiftPremiumHtml(`<span class="positive">${money(amount).replace(/\s/g, '')}</span>`) : '&mdash;';
 }
 
 function liveryLatestScheduleAirportIcao(flights, aircraft) {
@@ -4893,7 +4913,7 @@ function liveryRangeSafeFreeProposal(currentIcao, targetIcao, aircraft, title, m
     const time = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
     return {...proposal, ferryAirspacePoints: airspace.points,
       html: proposal.html.replace(/<span class="company-route-block-time"[^>]*>[^<]*<\/span>/,
-        `<span class="company-route-block-time" title="Орієнтовно ${routeDistance.toLocaleString('uk-UA')} NM, обліт РФ і Білорусі">(~${time}, обліт)</span>`)};
+        `<span class="company-route-block-time" title="Орієнтовно ${routeDistance.toLocaleString('uk-UA')} NM, обліт РФ і Білорусі">(~${time})</span>`)};
   }
   const inboundProposal = liveryInboundDemandProposal(target, aircraft, title, meta.scheduleRoutes || []);
   if (inboundProposal) return inboundProposal;
@@ -4976,7 +4996,7 @@ function liverySuggestedRouteData(card, title, flights, latest, headline) {
           const waitDate = app.referenceNow instanceof Date && Number.isFinite(app.referenceNow.getTime())
             ? new Date(app.referenceNow.getTime()) : new Date();
           waitDate.setUTCDate(waitDate.getUTCDate() + nearestFromSchedule.offset);
-          return `Очікує на базі: SCHEDULE з ${esc(scheduleIcao)} ${liveryScheduleTimingLabelFromOffset(nearestFromSchedule.offset)} (${waitDate.toLocaleDateString('uk-UA', {timeZone:'UTC', day:'2-digit', month:'2-digit'})})`;
+          return `Очікує на SCHEDULE ${liveryScheduleTimingLabelFromOffset(nearestFromSchedule.offset)} (${waitDate.toLocaleDateString('uk-UA', {timeZone:'UTC', day:'2-digit', month:'2-digit'})})`;
         }
       }
       const hasNearScheduleFromTarget = scheduleCandidates.includes(routeFromSchedule);
@@ -6339,7 +6359,7 @@ function companyFixedTopPoolRouteHtml(item) {
 }
 function companyFixedTopPoolPremiumHtml(item) {
   const value = Number(item?.proposal?.premiumUsd);
-  return Number.isFinite(value) && value > 0 ? companyGiftPremiumHtml(`<strong>${money(Math.round(value))}</strong>`) : '&mdash;';
+  return Number.isFinite(value) && value > 0 ? companyGiftPremiumHtml(`<strong>${money(Math.round(value)).replace(/\s/g, '')}</strong>`) : '&mdash;';
 }
 function companyFixedTopPoolFleetRouteHtmlForClone(clone, proposal) {
   const dep = String(proposal?.depIcao || '').trim().toUpperCase();
@@ -7217,7 +7237,6 @@ function openCompanyLiveryRouteMap(card) {
   dialog.classList.add('company-route-map-dialog');
   dialog.style.width = 'min(96vw,980px)';
   titleNode.textContent = `\u041a\u0430\u0440\u0442\u0430 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u0456\u0432 - ${context.fullTitle || context.title || '\u043b\u0456\u0442\u0430\u043a'}`;
-  const proposalButtonHtml = context.proposalHtml || '&mdash;';
   const hasScheduleRoutes = (context.routes || []).some(route => route?.active !== false);
   const routeFilterState = mode => {
     const count = (context.routes || []).filter(route => liveryRouteMapRouteRuns(route, mode)).length;
@@ -7229,38 +7248,28 @@ function openCompanyLiveryRouteMap(card) {
     const state = routeFilterState(key);
     return `<button type="button" data-route-filter="${key}"${state.disabled}>${label}</button>`;
   }).join('');
-  const proposalTipHtml = liveryRouteMapProposalTipHtml(context.proposal);
   body.innerHTML = `
     <div class="company-route-map-shell">
       <div id="companyRouteMap" class="company-route-map"></div>
-      ${context.isScheduleStuck ? `<div class="company-route-map-warning">${liveryScheduleStuckMessage(context.stuckIcao)}</div>` : proposalTipHtml}
+      ${context.isScheduleStuck ? `<div class="company-route-map-warning">${liveryScheduleStuckMessage(context.stuckIcao)}</div>` : ''}
       <div class="company-route-map-warning company-route-map-mission-tip" hidden></div>
       <div class="company-route-map-filter">
-        <button type="button" class="company-route-proposal-button active" data-route-filter="proposal"><span class="company-route-proposal-button-inner">${proposalButtonHtml}</span></button>
         <div class="company-route-schedule-box">
           ${hasScheduleRoutes ? `<div class="company-route-map-filter-main">
             <span class="flight-number-link flight-number-schedule company-route-schedule-badge">SCHEDULE</span>
             <button type="button" data-route-filter="today"${todayFilter.disabled}>\u0441\u044c\u043e\u0433\u043e\u0434\u043d\u0456</button>
-            <button type="button" data-route-filter="all"${allFilter.disabled}>\u0432\u0441\u0456 \u0440\u0435\u0439\u0441\u0438</button>
+            <button type="button" data-route-filter="all" class="active"${allFilter.disabled}>\u0432\u0441\u0456 \u0440\u0435\u0439\u0441\u0438</button>
           </div>
           <div class="company-route-map-filter-days">${dayButtonsHtml}</div>` : `<div class="company-route-map-filter-main company-route-no-schedule"><span class="flight-number-link flight-number-schedule company-route-schedule-badge">SCHEDULE</span><span>\u0412\u0406\u0414\u0421\u0423\u0422\u041d\u0406. \u0412\u0438\u043a\u043e\u043d\u0443\u0454 \u0447\u0430\u0440\u0442\u0435\u0440\u0438</span></div>`}
         </div>
       </div>
-      <div class="company-route-map-panel company-route-map-list">
+      <div class="company-route-map-panel company-route-map-list"${hasScheduleRoutes ? '' : ' hidden'}>
         <div class="company-route-map-list-head"><button type="button" class="company-route-list-toggle" data-route-list-toggle title="Згорнути список">−</button><span class="company-route-map-list-title">SCHEDULE рейси:</span></div>
         <div class="company-route-flight-list" data-route-list></div>
       </div>
     </div>`;
   showCompanyLiveryDialog(dialog);
   setTimeout(() => initCompanyLiveryRouteMap(body, context), 0);
-}
-
-function liveryRouteMapProposalTipHtml(proposal) {
-  const title = String(proposal?.title || '').trim();
-  if (!title) return '';
-  const parts = title.split('\n').map(item => item.trim()).filter(Boolean);
-  if (!parts.length) return '';
-  return `<div class="company-route-map-warning company-route-map-proposal-tip"><strong>${esc(parts[0])}</strong>${parts.slice(1).map(item => `<span>${esc(item)}</span>`).join('')}</div>`;
 }
 
 function liveryRouteMissionRecord(routeOrNumber) {
@@ -7289,7 +7298,6 @@ function initCompanyLiveryRouteMap(container, context) {
   const listTitleEl = container.querySelector('.company-route-map-list-title');
   const listPanelEl = container.querySelector('.company-route-map-list');
   const listToggleEl = container.querySelector('[data-route-list-toggle]');
-  const proposalTipEl = container.querySelector('.company-route-map-proposal-tip');
   const missionTipEl = container.querySelector('.company-route-map-mission-tip');
   const filterButtons = [...container.querySelectorAll('[data-route-filter]')];
   if (!mapEl || !listEl) return;
@@ -7297,7 +7305,26 @@ function initCompanyLiveryRouteMap(container, context) {
     mapEl.innerHTML = '<div class="company-route-empty">Карта не завантажилась: Leaflet недоступний.</div>';
     return;
   }
-  const map = L.map(mapEl, {scrollWheelZoom: true});
+  // багато рейсів не влазять у список справа — вікно вище (до +20%, але не більше за екран)
+  const filterEl = container.querySelector('.company-route-map-filter');
+  if (listPanelEl && !listPanelEl.hidden && filterEl) {
+    const listTop = filterEl.offsetTop + filterEl.offsetHeight + 6;
+    const need = listTop + 66 + (context.routes || []).length * 27;
+    const height = Math.max(535, Math.min(need, 642, window.innerHeight - 120));
+    mapEl.style.height = height + 'px';
+    mapEl.parentElement.style.height = height + 'px';
+    listPanelEl.style.top = listTop + 'px';
+    listPanelEl.style.maxHeight = (height - listTop - 6) + 'px';
+    listEl.style.maxHeight = (height - listTop - 56) + 'px';
+  }
+  // на телефоні список закрив би пів карти — спершу згорнутий, «+» розгортає
+  const narrow = mapEl.clientWidth < 600;
+  if (narrow && listPanelEl && listToggleEl) {
+    listPanelEl.classList.add('company-route-map-list-collapsed');
+    listToggleEl.textContent = '+';
+    listToggleEl.title = 'Розгорнути список';
+  }
+  const map = L.map(mapEl, {scrollWheelZoom: true, zoomSnap: 0.25});
   map.on('movestart zoomstart', () => {
     if (!map._companyRouteFitting) map._companyRouteAtHome = false;
   });
@@ -7306,22 +7333,25 @@ function initCompanyLiveryRouteMap(container, context) {
   }).addTo(map);
   let visibleBounds = [];
   const currentPoint = liveryRouteMapAirportPoint(context.currentAirport?.icao);
+  // праворуч лежить список рейсів — центруємо маршрути у вільній частині карти
+  const listWidth = () => (listPanelEl && !listPanelEl.hidden && !listPanelEl.classList.contains('company-route-map-list-collapsed') ? listPanelEl.offsetWidth + 8 : 0);
   const fitRouteMapHome = () => {
     const bounds = visibleBounds || [];
-    const scheduleOffset = currentMode !== 'proposal';
+    map.invalidateSize({animate: false});
     map._companyRouteFitting = true;
     if (!bounds.length) {
-      map.setView([49, 31], 5);
+      map.setView([49, 31], 5, {animate: false});
     } else if (bounds.length === 1) {
-      map.setView(bounds[0], 6);
-      if (scheduleOffset) map.panBy([115, 0], {animate: false});
+      map.setView(bounds[0], 6, {animate: false});
+      map.panBy([listWidth() / 2, 0], {animate: false});
     } else {
+      // підпис аеропорту стоїть праворуч від точки, тому справа запас більший
       map.fitBounds(bounds, {
-        paddingTopLeft: [36, 36],
-        paddingBottomRight: scheduleOffset ? [266, 36] : [36, 36],
-        maxZoom: 6
+        paddingTopLeft: [narrow ? 50 : 60, narrow ? 110 : 76],
+        paddingBottomRight: [listWidth() + (narrow ? 45 : 60), 40],
+        maxZoom: 6,
+        animate: false
       });
-      if (scheduleOffset) map.panBy([115, 0], {animate: false});
     }
     setTimeout(() => {
       map._companyRouteFitting = false;
@@ -7331,8 +7361,8 @@ function initCompanyLiveryRouteMap(container, context) {
   const fitRouteMapAircraft = () => {
     if (!currentPoint) return;
     map._companyRouteFitting = true;
-    map.setView([currentPoint.lat, currentPoint.lon], 7);
-    map.panBy([115, 0], {animate: false});
+    map.setView([currentPoint.lat, currentPoint.lon], 7, {animate: false});
+    map.panBy([listWidth() / 2, 0], {animate: false});
     setTimeout(() => {
       map._companyRouteFitting = false;
       map._companyRouteAtHome = false;
@@ -7408,16 +7438,13 @@ function initCompanyLiveryRouteMap(container, context) {
     iconAnchor: [54, 3]
   });
   const badgeClass = () => 'flight-number-schedule';
-  let currentMode = 'proposal';
+  let currentMode = 'all';
   let selectedNumber = '';
   const draw = (shouldFit = true) => {
-    if (proposalTipEl) proposalTipEl.hidden = currentMode !== 'proposal';
     if (missionTipEl) {
-      const missionRoute = currentMode === 'proposal' && context.proposal?.kind === 'schedule'
-        ? context.proposal?.label
-        : selectedNumber
-          ? (context.routes || []).find(route => String(route.number) === selectedNumber)
-          : null;
+      const missionRoute = selectedNumber
+        ? (context.routes || []).find(route => String(route.number) === selectedNumber)
+        : null;
       const missionHtml = liveryRouteMissionHtml(missionRoute);
       missionTipEl.innerHTML = missionHtml;
       missionTipEl.hidden = !missionHtml;
@@ -7444,33 +7471,6 @@ function initCompanyLiveryRouteMap(container, context) {
     const currentIcao = String(context.currentAirport?.icao || '').trim().toUpperCase();
     if (scheduleBaseIcao) addAirport(scheduleBaseIcao, false, false);
     if (currentIcao) addAirport(currentIcao, true, false);
-    listEl.closest('.company-route-map-list')?.classList.toggle('company-route-proposal-panel', currentMode === 'proposal');
-    if (currentMode === 'proposal') {
-      if (listTitleEl) listTitleEl.textContent = '';
-      listEl.innerHTML = '';
-      const proposal = context.proposal;
-      if (proposal?.origin && proposal?.destination) {
-        const dep = addAirport(proposal.origin);
-        const arr = addAirport(proposal.destination);
-        if (dep && arr) {
-          const ferryLine = context.proposal?.ferryAirspacePoints;
-          addLayer(L.polyline(Array.isArray(ferryLine) && ferryLine.length > 1 ? ferryLine : [[dep.lat, dep.lon], [arr.lat, arr.lon]], {
-            color: '#ff4fa3',
-            weight: 5,
-            opacity: 0.9
-          }));
-        }
-      }
-      visibleBounds = bounds.slice();
-      if (!bounds.length) {
-        if (shouldFit) fitRouteMapHome();
-        addLayer(L.marker([49, 31], {icon: L.divIcon({className:'company-route-empty', html:'Немає координат для карти', iconSize:null})}));
-      } else if (shouldFit) {
-        fitRouteMapHome();
-      }
-      setTimeout(() => map.invalidateSize(), 50);
-      return;
-    }
     const listRoutes = (context.routes || []).filter(route => liveryRouteMapRouteRuns(route, currentMode));
     if (listTitleEl) listTitleEl.textContent = `${listRoutes.length} SCHEDULE ${liveryFlightsWord(listRoutes.length)}:`;
     const mapRoutes = selectedNumber
@@ -7488,6 +7488,11 @@ function initCompanyLiveryRouteMap(container, context) {
         weight: selectedNumber ? 5 : 2,
         opacity: selectedNumber ? 0.95 : 0.55
       }));
+    });
+    // рейсів нема (чартерний борт) — показуємо, де стоїть літак і де його база
+    if (!bounds.length) [currentIcao, scheduleBaseIcao].forEach(icao => {
+      const point = icao && liveryRouteMapAirportPoint(icao);
+      if (point) bounds.push([point.lat, point.lon]);
     });
     visibleBounds = bounds.slice();
     if (!bounds.length) {
@@ -7526,6 +7531,13 @@ function initCompanyLiveryRouteMap(container, context) {
   });
   draw();
 }
+
+// клік по запропонованому маршруту - те саме, що клік по картинці борта
+document.addEventListener('click', event => {
+  const route = event.target.closest('#companyView .company-livery-offer-route');
+  if (!route || event.target.closest('a,button')) return;
+  route.closest('.company-livery-card')?.querySelector(':scope > .company-livery-image-wrap')?.click();
+});
 
 document.addEventListener('click', event => {
   const mapButton = event.target.closest('[data-livery-map]');
