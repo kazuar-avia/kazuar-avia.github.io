@@ -10,7 +10,7 @@
     'UR-LUF': ['UKLL'], 'UR-UCG': ['UKKM'], 'UR-UCH': ['UKLL'], 'UR-OZH': ['UKDE'],
     'UR-UCA': ['UKKK'], 'UR-BUS': ['UKDE'], 'UR-FKR': ['UKHH'], 'UR-CAA': ['UKKM', 'UKLR'],
     'UR-LDC': ['UKHH'], 'UR-CRG': ['UKBB'], 'UR-PAX': ['UKLR'], 'UR-VAN': ['UKCM'],
-    'UR-ECA': ['UKOO'], 'UR-SUN': ['UKOO'], 'UR-SUF': ['UKBB']
+    'UR-ECA': ['UKOO'], 'UR-SUN': ['UKOO'], 'UR-SUF': ['UKBB'], 'UR-AVR': ['UKLN']
   };
   /* Назви - як на карті головної сторінки; для решти береться англійська назва з fleet-map-airports.json */
   var NAMES = {

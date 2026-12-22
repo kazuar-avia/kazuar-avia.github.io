@@ -101,7 +101,7 @@
     const p = fnParts(r);
     const what = `<b>UKL${esc(state.fn)}</b> → <b>${esc(r.airline)}</b> · ${esc(p.type)}${p.sim ? ` (${esc(p.sim)})` : ''}${p.bases ? ` · база ${esc(p.bases)}` : ''}${p.reg ? ` · <b class="cff-fnreg">${esc(p.reg)}</b>` : ''}`;
     const note = isDry(r) ? ' — літак на вибір, картки — у розділі DRY LEASE'
-      : x.prim ? '' : ' — картки цього літака зараз нема (або її ховають інші поля фільтру)';
+      : !p.reg ? ' — літак на вибір' : x.prim ? '' : ' — картки цього літака зараз нема (або її ховають інші поля фільтру)';
     return `✈ ${what}<span class="cff-fnnote">${note}</span>${ns}`;
   }
 

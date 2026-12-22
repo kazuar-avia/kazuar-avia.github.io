@@ -3353,6 +3353,7 @@ const NEWSKY_AIRCRAFT_NAMES = {
   '6a4f69f85760ec7cdb5e7cef': 'SkyUp l 737-800 based in UKOO l UR-SQC',
   '6a4f8c7c5760ec7cdb60d2ea': 'Aerosvit l 737-800 based in UKBB l UR-AAN',
   '6a4f95025760ec7cdb6176e7': 'DART l A320 CFM based in UKKK l UR-CII',
+  '6b2af0ced962ff40f1e8712e': 'UCAA l Avro RJ85 based in UKLN l UR-AVR',
   '695a7f7e3dc76275bad45051': 'Bukovyna Airlines l RJ100 based in UKLN l UR-CJM',
   '695a7b833dc76275bad3af85': 'Kharkiv Airlines l 737-800 based in UKHH UKBB UKCC l UR-CLR',
   '695a82f03dc76275bad4fcbd': 'DonbassAero l A320 IAE based in UKCC UKOO l UR-DAB',
@@ -3443,7 +3444,7 @@ function bindCompanyLiveryDialogs() {
     const orderedCards = [0, 4, 5, 1, 3, 2, 6, 7, 8].map(index => wetCards[index]).filter(Boolean);
     orderedCards.forEach(card => grid.appendChild(card));
     // 757-200 UR-SUN і UR-SUF — у самий кінець, після Embraer 190F UR-ECA
-    ['6ade01dff7e01a70896d7dbb', '6ae4b5b4f7e01a7089fb6262'].forEach(id => {
+    ['6ade01dff7e01a70896d7dbb', '6ae4b5b4f7e01a7089fb6262', '6b2af0ced962ff40f1e8712e'].forEach(id => {
       const card = grid.querySelector(`:scope > .company-livery-card[data-aircraft-id="${id}"]`);
       if (card) grid.appendChild(card);
     });
@@ -3947,6 +3948,19 @@ const COMPANY_WET_LEASE_MISSIONS_BY_REG = {
       'Возить відпускників, студентів і тих, хто повертається додому.'
     ]
   },
+  'UR-AVR': {
+    title: 'UR-AVR — Avro RJ85',
+    subtitle: 'Тихі крила з Чернівців',
+    image: '',
+    text: 'Чотиридвигунний регіональний літак з базою в Чернівцях. Тихий і впевнений на коротких смугах, тому літає туди, куди великим незручно: в аеропорти серед міста та в горах.',
+    bullets: [
+      'Основна база — UKLN Чернівці.',
+      'Щотижневе коло: понеділок — Жуляни й Попрад під Татрами, вівторок — Житомир, Суми та Інсбрук.',
+      'Середа — Кропивницький і Лугано, четвер — Кривий Ріг і Сараєво.',
+      'Пʼятниця — Миколаїв і Антверпен, субота — Луцьк і Мостар.',
+      'Неділя — Полтава та Больцано в Доломітах.'
+    ]
+  },
   'UR-SUF': {
     title: 'UR-SUF — Boeing 757-200',
     subtitle: 'Місцевий двіж',
@@ -4013,7 +4027,7 @@ function companyWetLeaseMissionHtml(card, index = -1) {
   if (!mission) return '';
   const bullets = (mission.bullets || []).map(item => `<li>${esc(item)}</li>`).join('');
   const imageHtml = mission.image ? `<img class="company-livery-mission-image" src="${esc(mission.image)}" alt="${esc(mission.title)}" loading="lazy" onerror="this.remove()">` : '';
-  return `<section class="company-livery-mission">
+  return `<section class="company-livery-mission${mission.image ? '' : ' company-livery-mission-text'}">
     <div class="company-livery-mission-copy">
       <div class="company-livery-mission-title">${esc(mission.title)}</div>
       <div class="company-livery-mission-subtitle">${esc(mission.subtitle)}</div>
