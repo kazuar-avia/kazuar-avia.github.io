@@ -2038,6 +2038,200 @@
                         "elev": 92
                     }
                 }
+            },
+            {
+                "_id": "6b29f948d962ff40f1d7d12e",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "663",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 446,
+                    "cargo": 76,
+                    "weights": {
+                        "cargo": 8588
+                    }
+                },
+                "depTime": "2026-12-22T05:30:00.000Z",
+                "duration": 360,
+                "arrTime": "2026-12-22T11:30:00.000Z",
+                "depTimeAct": "2026-12-22T05:23:51.682Z",
+                "delay": -9,
+                "takeoffTimeAct": "2026-12-22T05:32:49.784Z",
+                "durationAct": 348,
+                "arrTimeAct": "2026-12-22T11:21:10.962Z",
+                "open": "2026-12-22T05:23:43.005Z",
+                "close": "2026-12-22T11:21:57.992Z",
+                "rating": 5.49,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 2669,
+                        "fuel": 69533,
+                        "expenses": 146936,
+                        "penalties": 30000,
+                        "revenue": 361016,
+                        "balance": 184080,
+                        "prices": {
+                            "ticketPrice": 336,
+                            "cargoUnitPrice": 338,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 446,
+                            "cargo": 76,
+                            "paxByClass": {
+                                "F": 85,
+                                "C": 297,
+                                "Y": 64
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 79428,
+                        "aircraft": 51050,
+                        "handling": 6858,
+                        "landing": 9600
+                    },
+                    "revenue": {
+                        "tickets": 335328,
+                        "cargo": 25688
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 5.41m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -16,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 12
+                                    },
+                                    "weather": {
+                                        "windDir": 330,
+                                        "windSpd": 3.17,
+                                        "windX": -1.22
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Runway excursion on landing (28m from runway edge)",
+                            "penalty": {
+                                "points": -300,
+                                "cash": 30000
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 7
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1032m from threshold beyond 838m max accepted)",
+                            "penalty": {
+                                "points": -68,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 8
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.67,
+                                        "rate": 735
+                                    },
+                                    "weather": {
+                                        "windDir": 330.01,
+                                        "windSpd": 7.63,
+                                        "windX": 5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.67G (735 ft/min, normal  conditions)<br/>Distance from threshold: 1032m (accepted range: 209-838m)<br/>Average centerline deviation: 47.11m<br/>Max centerline deviation: 57.88m",
+                            "penalty": {
+                                "points": -67,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 8
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.67,
+                                        "rate": 735
+                                    },
+                                    "weather": {
+                                        "windDir": 330.01,
+                                        "windSpd": 7.63,
+                                        "windX": -3.46
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-22T04:15:04.142Z",
+                "updatedAt": "2026-12-22T11:21:58.097Z",
+                "dep": {
+                    "icao": "ZBAA",
+                    "name": "Beijing Capital International Airport",
+                    "city": "Beijing",
+                    "location": {
+                        "lat": 40.077349,
+                        "lon": 116.596702,
+                        "elev": 116
+                    }
+                },
+                "arr": {
+                    "icao": "WSSS",
+                    "name": "Singapore Changi Airport",
+                    "city": "Singapore",
+                    "location": {
+                        "lat": 1.35019,
+                        "lon": 103.994003,
+                        "elev": 22
+                    }
+                },
+                "actArr": {
+                    "icao": "WSSS",
+                    "name": "Singapore Changi Airport",
+                    "city": "Singapore",
+                    "location": {
+                        "lat": 1.35019,
+                        "lon": 103.994003,
+                        "elev": 22
+                    }
+                }
             }
         ]
     },
