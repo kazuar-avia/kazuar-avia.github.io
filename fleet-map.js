@@ -80,36 +80,36 @@
     return svg;
   }
 
-  /* ---------- значок типу рейсу (FREE, SCHEDULE тощо) - точна копія з картки флоту ---------- */
-  /* у значку на картці текст записаний двічі (один прихований): FREEFREE -> FREE, 50295029 -> 5029 */
-  function once(t) {
-    t = t.replace(/\s+/g, ' ').trim();
-    var half = t.slice(0, t.length / 2).trim();
-    return t.length >= 6 && half + half === t.replace(' ', '') ? half : t;
-  }
-  function freeze(node) {
-    var copy = node.cloneNode(true), src = [node].concat([].slice.call(node.querySelectorAll('*'))), dst = [copy].concat([].slice.call(copy.querySelectorAll('*')));
-    src.forEach(function (n, k) {
-      var cs = getComputedStyle(n), st = dst[k].style;
-      for (var q = 0; q < cs.length; q++) st.setProperty(cs[q], cs.getPropertyValue(cs[q]));
-      dst[k].removeAttribute('id');
-    });
-    copy.style.margin = '0'; copy.style.cursor = 'inherit'; copy.style.flex = 'none';
-    return copy;
-  }
-  function offerLook(card, o) {
-    var codes = [].slice.call(card.querySelectorAll('strong,b,span')).filter(function (n) { return !n.children.length && (n.textContent.trim() === o.dep || n.textContent.trim() === o.arr); });
-    var dep = codes.filter(function (n) { return n.textContent.trim() === o.dep; }).pop(), n = dep;
-    var arr = codes.filter(function (n) { return n.textContent.trim() === o.arr; }).pop();
-    function flag(c) { var i = c && c.parentElement.querySelector('img'); return i ? freeze(i) : null; }
-    o.flagDep = flag(dep); o.flagArr = flag(arr);
+  /* ---------- пропонований рейс із картки ----------
+     Усередині значка на картці схована підказка з іншими номерами й маршрутами, тому
+     беремо лише перший напис значка, а маршрут - з двох кодів ICAO, виділених жирним. */
+  function readOffer(card, text) {
+    var codes = [].slice.call(card.querySelectorAll('strong,b')).filter(function (n) { return /^[A-Z]{4}$/.test(n.textContent.trim()); }).slice(-2);
+    if (codes.length < 2) return null;
+    var n = codes[0], word = '';
     while (n && n !== card && !n.previousElementSibling) n = n.parentElement;
-    var tag = n && n !== card && n.previousElementSibling;
-    if (tag && once(tag.textContent) === o.no) o.badge = freeze(tag);
+    if (n && n !== card) {
+      var walk = document.createTreeWalker(n.previousElementSibling, NodeFilter.SHOW_TEXT);
+      while (!word && walk.nextNode()) word = walk.currentNode.nodeValue.trim();
+    }
+    var no = (word.match(/^(FREE|\d{1,5}(?!\d))/) || (text.split(/за рейс:/)[1] || '').trim().match(/^(FREE|\d{1,4})/) || ['', ''])[1];
+    var time = (text.split('ТОП наліт')[0].match(/\(~[^)]*\)/g) || []).pop();
+    var money = text.match(/Гарантована премія\s*(\$\s?\d[\d\s.,]*\d|\$\s?\d)/), gift = text.match(/Гарантована премія[^:]*?\+\s*(\d+)/);
+    function flag(c) {
+      var i = c.parentElement.querySelector('img');
+      if (!i || !(i.currentSrc || i.src)) return null;
+      var f = el('img', 'ucfm-flag'); f.src = i.currentSrc || i.src; f.alt = i.alt;
+      return f;
+    }
+    return {
+      no: no, dep: codes[0].textContent.trim(), arr: codes[1].textContent.trim(), time: time ? time.slice(1, -1) : '',
+      money: money ? money[1].trim() : '', gift: gift ? gift[1] : '', flagDep: flag(codes[0]), flagArr: flag(codes[1])
+    };
   }
+  /* FREE - сірий з оранжевою рамкою, номер SCHEDULE - білий на зеленому */
   function badge(o) {
     var w = el('span', 'ucfm-badge');
-    w.appendChild(o.badge ? o.badge.cloneNode(true) : el('span', /^\d/.test(o.no) ? 'ucfm-sch' : 'ucfm-free', o.no));
+    if (o.no) w.appendChild(el('span', /^\d/.test(o.no) ? 'ucfm-sch' : 'ucfm-free', o.no));
     return w;
   }
 
@@ -144,14 +144,8 @@
       if (pin) { a.now = pin[1]; a.since = pin[2]; }
       else if (live) { a.now = live[1]; a.to = live[2]; }
       /* рейс, який зараз пропонує картка */
-      var offer = text.split(/за рейс:/)[1];
-      if (offer) {
-        var money = text.match(/Гарантована премія\s*(\$\s?\d[\d\s.,]*\d|\$\s?\d)/), gift = text.match(/Гарантована премія[^:]*?\+\s*(\d+)/);
-        var f = offer.match(/^\s*(.*?)\s*([A-Z]{4})\s*[-–—→]\s*([A-Z]{4})\s*(?:\(([^)]*)\))?/);
-        if (f) a.offer = { no: once(f[1]), dep: f[2], arr: f[3], time: f[4] || '', money: money ? money[1].trim() : '', gift: gift ? gift[1] : '' };
-        if (a.offer) offerLook(card, a.offer);
-        else a.offerText = offer.split('ТОП наліт')[0].trim();
-      }
+      a.offer = readOffer(card, text);
+      if (!a.offer) a.offerText = (text.split(/за рейс:/)[1] || '').split('ТОП наліт')[0].trim();
       /* фото з картки: найбільша картинка, щоб не взяти прапорець */
       var big = 0;
       card.querySelectorAll('img').forEach(function (i) {
@@ -582,8 +576,8 @@
     '.ucfm-e{color:#666}' +
     '.ucfm-svg{vertical-align:-4px;margin-right:3px}.ucfm-tag .ucfm-h,.ucfm-tag .ucfm-p{line-height:18px}' +
     '.ucfm-chip{position:absolute;left:-19px;top:-19px;width:38px;height:38px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#fff;border:2px solid #777;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)}.ucfm-chip svg{margin:0}' +
-    '.ucfm-badge{display:inline-block;vertical-align:middle;margin-right:3px}.ucfm-tag .ucfm-badge{zoom:.8}.ucfm-info img{margin-left:3px!important;vertical-align:middle}' +
-    '.ucfm-free,.ucfm-sch{display:inline-block;padding:1px 6px;border-radius:5px;border:2px solid #e08a1e;background:#8c8c8c;color:#fff;font:700 12px/15px Arial,Helvetica,sans-serif}.ucfm-sch{background:#4caf50;border-color:#3d9140}' +
+    '.ucfm-badge{display:inline-block;vertical-align:middle;margin-right:3px}.ucfm-tag .ucfm-badge{zoom:.8}.ucfm-flag{width:18px;height:12px;object-fit:cover;margin-left:3px;vertical-align:-1px}' +
+    '.ucfm-free,.ucfm-sch{display:inline-block;padding:1px 6px;border-radius:5px;border:2px solid #e08a1e;background:#8c8c8c;color:#fff;font:700 12px/15px Arial,Helvetica,sans-serif}.ucfm-sch{background:#4caf50;border-color:#4caf50}' +
     '.ucfm-tag .ucfm-r{line-height:17px}' +
     '.ucfm-lead{position:absolute;left:0;top:0;height:1px;background:#333;transform-origin:0 0}' +
     '.ucfm-small .ucfm-t{display:none}.ucfm-small .ucfm-tag{font-size:10px;line-height:12px;padding:0 3px}' +
