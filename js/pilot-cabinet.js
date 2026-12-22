@@ -3358,6 +3358,7 @@ const NEWSKY_AIRCRAFT_NAMES = {
   '695a82f03dc76275bad4fcbd': 'DonbassAero l A320 IAE based in UKCC UKOO l UR-DAB',
   '6a4f90ec5760ec7cdb612ec3': 'Aerosvit vs DonbassAero l A320 CFM based in UKBB l UR-DAH',
   '6a4f7c085760ec7cdb5fbade': 'Dniproavia l 737-600 based in UKDD l UR-DNC',
+  '6aa800e9ef75cc333072a8c2': 'Dniproavia l E145 based in UKDD l UR-DPB',
   '695a86b43dc76275bad5a644': 'Ukraine Int l E190 based in UKBB UKHH UKOO UKDD l UR-EMA',
   '695a67383dc76275bad0a952': 'Ukraine Int l 737-800F based in UKBB l UR-FAA',
   '69f0eb2ca5e61d69a7cfbe9e': 'Ukraine Int l 737-900 Dual Class based in UKBB l UR-PSI',

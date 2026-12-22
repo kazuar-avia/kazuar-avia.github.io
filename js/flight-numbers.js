@@ -300,6 +300,7 @@ window.UCAA_FLIGHT_NUMBERS = [
   {from:5230, to:5247, airline:"UCAA", aircraft:"777F (cargo) based in UKLL l UR-UCH"},
   {from:5250, to:5257, airline:"UCAA", aircraft:"737-900ER based in UKDE l UR-OZH"},
   {from:5260, to:5280, airline:"UCAA", aircraft:"A300-600 (cargo) based in UKHH l UR-LDC"},
+  {from:5281, to:5283, airline:"Dniproavia", aircraft:"E145 based in UKDD l UR-DPB"},
   {from:5173, to:5190, airline:"UCAA", aircraft:"Cessna 208 (pax) based in UKCM l UR-PAX"},
   {from:5195, to:5214, airline:"UCAA", aircraft:"Cessna 208 (cargo) based in UKCW l UR-VAN"},
   {from:8801, to:8810, airline:"Air Onix", aircraft:"737-600 based in UKFF l UR-KRD"}
