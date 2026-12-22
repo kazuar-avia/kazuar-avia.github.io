@@ -12,11 +12,21 @@
     'UR-LDC': ['UKKM'], 'UR-CRG': ['UKBB'], 'UR-PAX': ['UKLR'], 'UR-VAN': ['UKDE', 'UKCM'],
     'UR-ECA': ['UKOO'], 'UR-SUN': ['UKOO', 'UKLL'], 'UR-SUF': ['UKBB']
   };
+  /* Назви - як на карті головної сторінки; для решти береться англійська назва з fleet-map-airports.json */
+  var NAMES = {
+    UKBB: 'Бориспіль', UKCC: 'Донецьк', UKCM: 'Маріуполь', UKCW: 'Луганськ', UKDD: 'Дніпро', UKDE: 'Запоріжжя',
+    UKDR: 'Кривий Ріг', UKFF: 'Сімферополь', UKHH: 'Харків', UKHP: 'Полтава', UKHS: 'Суми', UKKE: 'Черкаси',
+    UKKG: 'Кропивницький', UKKK: 'Жуляни', UKKL: 'Чернігів', UKKM: 'Гостомель', UKKV: 'Житомир', UKLC: 'Луцьк',
+    UKLH: 'Хмельницький', UKLI: 'Івано-Франківськ', UKLL: 'Львів', UKLN: 'Чернівці', UKLR: 'Рівне', UKLT: 'Тернопіль',
+    UKLU: 'Ужгород', UKOH: 'Херсон', UKON: 'Миколаїв', UKOO: 'Одеса', UKWW: 'Вінниця'
+  };
+  /* Що видно при відкритті карти: [південь, захід], [північ, схід] */
+  var HOME_VIEW = [[43.9, 22.0], [52.6, 40.3]];
   var SECTION = 'WET LEASE';
   var CAL = '[aria-label^="Маршрутна сітка"],[title^="Маршрутна сітка"]';
   var LEAFLET = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min';
   var me = document.currentScript;
-  var AIRPORTS_URL = new URL('fleet-map-airports.json', me && me.src || location.href).href;
+  var AIRPORTS_URL = new URL('fleet-map-airports.json?v=4', me && me.src || location.href).href;
   var airportsPromise, leafletPromise;
 
   function el(tag, cls, text) {
@@ -64,6 +74,12 @@
       var live = text.match(/([A-Z]{4})\s*→\s*([A-Z]{4})/);
       if (pin) { a.now = pin[1]; a.since = pin[2]; }
       else if (live) { a.now = live[1]; a.to = live[2]; }
+      /* фото з картки: найбільша картинка, щоб не взяти прапорець */
+      var big = 0;
+      card.querySelectorAll('img').forEach(function (i) {
+        var area = i.offsetWidth * i.offsetHeight || 1;
+        if ((i.currentSrc || i.src) && area > big) { big = area; a.img = i.currentSrc || i.src; }
+      });
       out.push(a);
     });
     return out;
@@ -183,7 +199,7 @@
 
     function spot(code) {
       if (!code || !db[code]) return null;
-      return spots[code] || (spots[code] = { code: code, ll: db[code], here: [], home: [] });
+      return spots[code] || (spots[code] = { code: code, ll: db[code].slice(0, 2), name: NAMES[code] || db[code][2] || '', here: [], home: [] });
     }
     fleet.forEach(function (a) {
       var s = spot(a.now);
@@ -202,10 +218,16 @@
     all.forEach(function (s) {
       L.circleMarker(s.ll, { radius: 4, weight: 2, color: '#0645ad', fillColor: '#fff', fillOpacity: 1, interactive: false }).addTo(map);
       var tag = el('div', 'ucfm-tag');
-      tag.appendChild(el('b', '', s.code));
+      function title() {
+        var t = el('div', 'ucfm-name');
+        if (s.name) t.appendChild(el('span', '', s.name + ' '));
+        t.appendChild(el('b', '', s.code));
+        return t;
+      }
+      tag.appendChild(title());
       function line(a, cls, icon) {
         var d = el('div', cls);
-        d.appendChild(el('span', '', icon + ' '));
+        d.appendChild(el('span', 'ucfm-i', icon + ' '));
         d.appendChild(el('span', 'ucfm-t', shortType(a.type) + ' '));
         d.appendChild(el('span', '', a.reg));
         if (a.to && cls === 'ucfm-p') d.appendChild(el('span', '', ' → ' + a.to));
@@ -219,7 +241,7 @@
       s.tag = tag;
       s.marker = L.marker(s.ll, { icon: L.divIcon({ className: 'ucfm-icon', html: tag, iconSize: [0, 0] }), title: '', alt: s.code }).addTo(map);
       var pop = el('div', 'ucfm-pop');
-      pop.appendChild(el('b', '', s.code));
+      pop.appendChild(title());
       if (s.here.length) {
         pop.appendChild(el('div', 'ucfm-p', '✈\uFE0E Зараз тут:'));
         s.here.forEach(function (a) {
@@ -277,14 +299,19 @@
       if (arr.length) map.fitBounds(L.latLngBounds(arr.map(function (s) { return s.ll; })), { padding: [45, 45], maxZoom: 7, animate: false });
       layout();
     }
+    function goHome() {
+      if (map.getSize().x < 560) return fit(homes.length ? homes : all);
+      map.fitBounds(HOME_VIEW, { animate: false });
+      layout();
+    }
     var Ctl = L.Control.extend({
       options: { position: 'topleft' },
       onAdd: function () {
         var d = el('div', 'leaflet-bar');
-        [['⌂', 'Показати бази', homes], ['🌍', 'Показати всі літаки', all]].forEach(function (c) {
+        [['⌂', 'Показати Україну', goHome], ['🌍', 'Показати всі літаки', function () { fit(all); }]].forEach(function (c) {
           var b = el('a', 'ucfm-ctl', c[0]);
           b.href = '#'; b.title = c[1]; b.setAttribute('role', 'button'); b.setAttribute('aria-label', c[1]);
-          b.onclick = function (e) { e.preventDefault(); map.closePopup(); fit(c[2]); };
+          b.onclick = function (e) { e.preventDefault(); map.closePopup(); c[2](); };
           d.appendChild(b);
         });
         L.DomEvent.disableClickPropagation(d);
@@ -304,7 +331,15 @@
       if (a.atBase) l2.appendChild(el('span', 'ucfm-h', '⌂ ' + a.now + ' вдома'));
       else l2.appendChild(el('span', 'ucfm-p', '✈\uFE0E ' + (a.now || '—') + (a.to ? ' → ' + a.to + ' LIVE' : '')));
       if (!a.atBase) l2.appendChild(el('span', 'ucfm-e', '⌂ ' + (a.bases.join(', ') || '—')));
-      row.appendChild(l1); row.appendChild(l2);
+      var txt = el('span', 'ucfm-txt'), pic = el('span', 'ucfm-pic');
+      if (a.img) {
+        var im = el('img');
+        im.alt = ''; im.src = a.img;
+        im.onerror = function () { im.remove(); };
+        pic.appendChild(im);
+      }
+      txt.appendChild(l1); txt.appendChild(l2);
+      row.appendChild(pic); row.appendChild(txt);
       function hot(on) {
         lines[a.reg].forEach(function (p) {
           p.setStyle(on ? { weight: 5, opacity: 1, dashArray: null } : { weight: 2, opacity: .65, dashArray: '6 6' });
@@ -321,7 +356,7 @@
       list.appendChild(row);
     });
 
-    fit(homes.length ? homes : all);
+    goHome();
     return map;
   }
 
@@ -356,17 +391,20 @@
     '.ucfm-body{flex:1;min-height:0;display:flex;gap:8px;padding:10px}' +
     '.ucfm-map{position:relative;flex:1;min-width:0;border:1px solid #777;background:#f7f8f8;z-index:0}' +
     '.ucfm-note{padding:24px;text-align:center}' +
-    '.ucfm-list{flex:none;width:216px;overflow:auto;border:1px solid #777;padding:4px}' +
+    '.ucfm-list{flex:none;width:360px;overflow:auto;border:1px solid #777;padding:4px}' +
     '.ucfm-legend{font-size:12px;text-align:center;padding:3px;white-space:pre}' +
-    '.ucfm-row{display:block;width:100%;margin:0 0 4px;padding:5px 6px;border:1px solid #c9c9b0;background:#fff;color:#111;text-align:left;font:12px/1.35 Arial,Helvetica,sans-serif;cursor:pointer}' +
+    '.ucfm-row{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 4px;padding:4px 6px 4px 4px;border:1px solid #c9c9b0;background:#fff;color:#111;text-align:left;font:12px/1.35 Arial,Helvetica,sans-serif;cursor:pointer}' +
     '.ucfm-row:hover,.ucfm-row:focus-visible{background:#fff6cf}' +
+    '.ucfm-pic{flex:none;width:120px;height:40px;overflow:hidden;border-radius:3px;background:#dfe6e8}' +
+    '.ucfm-pic img{display:block;width:100%;height:100%;max-width:none;margin:0;border:0;object-fit:cover}' +
+    '.ucfm-txt{flex:1;min-width:0}' +
     '.ucfm-ok{background:#e9f5ea}' +
     '.ucfm-l1,.ucfm-l2{display:flex;justify-content:space-between;gap:6px}' +
     '.ucfm-l1 i{color:#444;text-align:right}' +
     '.ucfm-p{color:#9b1b6e;font-weight:700}.ucfm-h{color:#17692c;font-weight:700}' +
     '.ucfm-icon{overflow:visible}' +
     '.ucfm-tag{position:absolute;white-space:nowrap;background:#fff;border:1px solid #333;border-radius:3px;padding:1px 4px;font:11px/13px Arial,Helvetica,sans-serif;cursor:pointer}' +
-    '.ucfm-tag b{display:block;color:#0645ad}' +
+    '.ucfm-name{font-weight:700;color:#111}.ucfm-name b{color:#0645ad}.ucfm-i{font-weight:400}.ucfm-l1 b{white-space:nowrap}' +
     '.ucfm-e{color:#666}' +
     '.ucfm-lead{position:absolute;left:0;top:0;height:1px;background:#333;transform-origin:0 0}' +
     '.ucfm-small .ucfm-t{display:none}.ucfm-small .ucfm-tag{font-size:10px;line-height:12px;padding:0 3px}' +
