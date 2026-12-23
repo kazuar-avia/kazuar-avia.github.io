@@ -2820,6 +2820,195 @@
                         "elev": 22
                     }
                 }
+            },
+            {
+                "_id": "6b2b47aad962ff40f1ed519e",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "285",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 446,
+                    "cargo": 100,
+                    "weights": {
+                        "cargo": 7000
+                    }
+                },
+                "depTime": "2026-12-23T04:15:00.000Z",
+                "duration": 100,
+                "arrTime": "2026-12-23T05:55:00.000Z",
+                "depTimeAct": "2026-12-23T04:22:30.182Z",
+                "delay": 26,
+                "takeoffTimeAct": "2026-12-23T04:33:13.180Z",
+                "durationAct": 108,
+                "arrTimeAct": "2026-12-23T06:20:50.623Z",
+                "open": "2026-12-23T04:08:20.854Z",
+                "close": "2026-12-23T06:21:32.198Z",
+                "rating": 9.35,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 742,
+                        "fuel": 24012,
+                        "expenses": 77545,
+                        "penalties": 0,
+                        "revenue": 149730,
+                        "balance": 72185,
+                        "prices": {
+                            "ticketPrice": 135,
+                            "cargoUnitPrice": 150,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 446,
+                            "cargo": 100,
+                            "paxByClass": {
+                                "F": 85,
+                                "C": 297,
+                                "Y": 64
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 27429,
+                        "aircraft": 34100,
+                        "handling": 9516,
+                        "landing": 6500
+                    },
+                    "revenue": {
+                        "tickets": 134730,
+                        "cargo": 15000
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 6.76m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -32,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.92m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -15,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (860m from threshold beyond 808m max accepted)",
+                            "penalty": {
+                                "points": -18,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.18,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 321.34,
+                                        "windSpd": 5.39,
+                                        "windX": 5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.18G (200 ft/min, normal  conditions)<br/>Distance from threshold: 860m (accepted range: 201-808m)<br/>Average centerline deviation: 4.11m<br/>Max centerline deviation: 4.92m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.18,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 321.34,
+                                        "windSpd": 5.39,
+                                        "windX": 5.3
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-23T04:01:46.185Z",
+                "updatedAt": "2026-12-23T06:21:32.285Z",
+                "dep": {
+                    "icao": "ZGGG",
+                    "name": "Guangzhou Baiyun International Airport",
+                    "city": "Guangzhou (Huadu)",
+                    "location": {
+                        "lat": 23.392401,
+                        "lon": 113.299004,
+                        "elev": 50
+                    }
+                },
+                "arr": {
+                    "icao": "ZSHC",
+                    "name": "Hangzhou Xiaoshan International Airport",
+                    "city": "Hangzhou",
+                    "location": {
+                        "lat": 30.23609,
+                        "lon": 120.428865,
+                        "elev": 23
+                    }
+                },
+                "actArr": {
+                    "icao": "ZSHC",
+                    "name": "Hangzhou Xiaoshan International Airport",
+                    "city": "Hangzhou",
+                    "location": {
+                        "lat": 30.23609,
+                        "lon": 120.428865,
+                        "elev": 23
+                    }
+                }
             }
         ]
     },
