@@ -3294,6 +3294,219 @@
                         "elev": 23
                     }
                 }
+            },
+            {
+                "_id": "6b2b91d3d962ff40f1f0a549",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "556",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 446,
+                    "cargo": 78,
+                    "weights": {
+                        "cargo": 10452
+                    }
+                },
+                "depTime": "2026-12-23T09:30:00.000Z",
+                "duration": 390,
+                "arrTime": "2026-12-23T16:00:00.000Z",
+                "depTimeAct": "2026-12-23T09:41:59.551Z",
+                "delay": 59,
+                "takeoffTimeAct": "2026-12-23T09:51:50.542Z",
+                "durationAct": 427,
+                "arrTimeAct": "2026-12-23T16:58:52.479Z",
+                "open": "2026-12-23T09:41:48.564Z",
+                "close": "2026-12-23T16:59:31.491Z",
+                "rating": 0,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 2916,
+                        "fuel": 94673,
+                        "expenses": 180099,
+                        "penalties": 12500,
+                        "revenue": 394050,
+                        "balance": 201451,
+                        "prices": {
+                            "ticketPrice": 366,
+                            "cargoUnitPrice": 369,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 446,
+                            "cargo": 78,
+                            "paxByClass": {
+                                "F": 85,
+                                "C": 297,
+                                "Y": 64
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 108145,
+                        "aircraft": 58025,
+                        "handling": 6729,
+                        "landing": 7200
+                    },
+                    "revenue": {
+                        "tickets": 365268,
+                        "cargo": 28782
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 8.54m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -65,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 15
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Insufficient fuel reserves on landing (actual: 1411 kg, required: 4393 kg based on OFP)",
+                            "penalty": {
+                                "points": -600,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 35
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.25,
+                                        "rate": 1114
+                                    },
+                                    "weather": {
+                                        "windDir": 80,
+                                        "windSpd": 5.75,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 19.41m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -178,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "stall_end",
+                                "payload": {
+                                    "system": {
+                                        "fps": 31
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (191m from threshold before 200m min accepted)",
+                            "penalty": {
+                                "points": -7,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 35
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.25,
+                                        "rate": 1114
+                                    },
+                                    "weather": {
+                                        "windDir": 80,
+                                        "windSpd": 5.75,
+                                        "windX": 0.66
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Bad touchdown: 2.25G (1114 ft/min, normal  conditions)<br/>Distance from threshold: 191m (accepted range: 200-801m)<br/>Average centerline deviation: 9.80m<br/>Max centerline deviation: 19.41m",
+                            "penalty": {
+                                "points": -187,
+                                "cash": 12500
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 35
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.25,
+                                        "rate": 1114
+                                    },
+                                    "weather": {
+                                        "windDir": 80,
+                                        "windSpd": 5.75,
+                                        "windX": 0.66
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-23T09:18:11.939Z",
+                "updatedAt": "2026-12-23T16:59:31.631Z",
+                "dep": {
+                    "icao": "ZSHC",
+                    "name": "Hangzhou Xiaoshan International Airport",
+                    "city": "Hangzhou",
+                    "location": {
+                        "lat": 30.23609,
+                        "lon": 120.428865,
+                        "elev": 23
+                    }
+                },
+                "arr": {
+                    "icao": "VABB",
+                    "name": "Chhatrapati Shivaji Maharaj International Airport",
+                    "city": "Mumbai",
+                    "location": {
+                        "lat": 19.088699,
+                        "lon": 72.867897,
+                        "elev": 39
+                    }
+                },
+                "actArr": {
+                    "icao": "VABB",
+                    "name": "Chhatrapati Shivaji Maharaj International Airport",
+                    "city": "Mumbai",
+                    "location": {
+                        "lat": 19.088699,
+                        "lon": 72.867897,
+                        "elev": 39
+                    }
+                }
             }
         ]
     },
