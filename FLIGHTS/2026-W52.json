@@ -2703,6 +2703,186 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b2d3cb2d962ff40f10ed2d7",
+                "aircraft": {
+                    "_id": "695a7b183dc76275bad3a123",
+                    "name": "Boeing 737-800",
+                    "customName": "Ukraine Int l 737-800 based in UKOO UKDE UKOH l UR-PSO",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "294",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 144,
+                    "cargo": 32,
+                    "weights": {
+                        "cargo": 4352
+                    }
+                },
+                "depTime": "2026-12-24T16:00:00.000Z",
+                "duration": 120,
+                "arrTime": "2026-12-24T18:00:00.000Z",
+                "depTimeAct": "2026-12-24T16:06:50.101Z",
+                "delay": 9,
+                "takeoffTimeAct": "2026-12-24T16:15:58.315Z",
+                "durationAct": 113,
+                "arrTimeAct": "2026-12-24T18:08:43.321Z",
+                "open": "2026-12-24T15:46:54.277Z",
+                "close": "2026-12-24T18:09:33.997Z",
+                "rating": 3.4,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 711,
+                        "fuel": 4976,
+                        "expenses": 13133,
+                        "penalties": 150000,
+                        "revenue": 30848,
+                        "balance": -132285,
+                        "prices": {
+                            "ticketPrice": 172,
+                            "cargoUnitPrice": 190,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 144,
+                            "cargo": 32,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 144
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5626,
+                        "aircraft": 5500,
+                        "handling": 792,
+                        "landing": 1215
+                    },
+                    "revenue": {
+                        "tickets": 24768,
+                        "cargo": 6080
+                    },
+                    "violations": [
+                        {
+                            "title": "Wing/engine strike on landing (bank: 19.6, max: 14.4)",
+                            "penalty": {
+                                "points": -400,
+                                "cash": 150000
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 23
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 7.37m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -55,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Speeding when vacating runway (going 111KT, accepted max 50KT)",
+                            "penalty": {
+                                "points": -200,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.42G (169 ft/min, normal  conditions)<br/>Distance from threshold: 465m (accepted range: 198-793m)<br/>Average centerline deviation: 3.30m<br/>Max centerline deviation: 7.37m",
+                            "penalty": {
+                                "points": -5,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 169
+                                    },
+                                    "weather": {
+                                        "windDir": 209.96,
+                                        "windSpd": 5.21,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-24T15:39:30.616Z",
+                "updatedAt": "2026-12-24T18:09:34.114Z",
+                "dep": {
+                    "icao": "UKOH",
+                    "name": "Kherson International Airport",
+                    "city": "Kherson",
+                    "location": {
+                        "lat": 46.6758,
+                        "lon": 32.506401,
+                        "elev": 148
+                    }
+                },
+                "arr": {
+                    "icao": "LTAI",
+                    "name": "Antalya International Airport",
+                    "city": "Antalya",
+                    "location": {
+                        "lat": 36.898701,
+                        "lon": 30.800501,
+                        "elev": 177
+                    }
+                },
+                "actArr": {
+                    "icao": "LTAI",
+                    "name": "Antalya International Airport",
+                    "city": "Antalya",
+                    "location": {
+                        "lat": 36.898701,
+                        "lon": 30.800501,
+                        "elev": 177
+                    }
+                }
             }
         ]
     },
