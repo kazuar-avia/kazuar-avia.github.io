@@ -384,6 +384,185 @@
                         "elev": 312
                     }
                 }
+            },
+            {
+                "_id": "6b2d4925d962ff40f10fb531",
+                "aircraft": {
+                    "_id": "6a4f69f85760ec7cdb5e7cef",
+                    "name": "Boeing 737-800",
+                    "customName": "SkyUp l 737-800 based in UKOO UKBB l UR-SQC",
+                    "icao": "B738"
+                },
+                "type": "pax",
+                "flightNumber": "82J",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 158,
+                    "cargo": 37,
+                    "weights": {
+                        "cargo": 3108
+                    }
+                },
+                "depTime": "2026-12-24T16:45:00.000Z",
+                "duration": 135,
+                "arrTime": "2026-12-24T19:00:00.000Z",
+                "depTimeAct": "2026-12-24T16:33:55.374Z",
+                "delay": -22,
+                "takeoffTimeAct": "2026-12-24T16:34:37.370Z",
+                "durationAct": 123,
+                "arrTimeAct": "2026-12-24T18:38:04.367Z",
+                "open": "2026-12-24T16:32:42.363Z",
+                "close": "2026-12-24T18:40:08.401Z",
+                "rating": 9.3,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 838,
+                        "fuel": 4922,
+                        "expenses": 17943,
+                        "penalties": 0,
+                        "revenue": 29889,
+                        "balance": 11946,
+                        "prices": {
+                            "ticketPrice": 151,
+                            "cargoUnitPrice": 163,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 158,
+                            "cargo": 37,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 158
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5743,
+                        "aircraft": 6575,
+                        "handling": 3495,
+                        "landing": 2130
+                    },
+                    "revenue": {
+                        "tickets": 23858,
+                        "cargo": 6031
+                    },
+                    "violations": [
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1026mb instead of 1029.4mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 11
+                                    },
+                                    "weather": {
+                                        "windDir": 9.98,
+                                        "windSpd": 1.84,
+                                        "windX": 1.81
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 5.56m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -20,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 15
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.21,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 165.06,
+                                        "windSpd": 2.67,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.21G (200 ft/min, normal  conditions)<br/>Distance from threshold: 775m (accepted range: 202-810m)<br/>Average centerline deviation: 2.91m<br/>Max centerline deviation: 5.56m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 15
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.21,
+                                        "rate": 200
+                                    },
+                                    "weather": {
+                                        "windDir": 165.06,
+                                        "windSpd": 2.67,
+                                        "windX": -0.65
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-24T16:32:37.946Z",
+                "updatedAt": "2026-12-24T18:40:08.512Z",
+                "dep": {
+                    "icao": "KLAS",
+                    "name": "Harry Reid International Airport",
+                    "city": "Las Vegas",
+                    "location": {
+                        "lat": 36.083361,
+                        "lon": -115.151817,
+                        "elev": 2181
+                    }
+                },
+                "arr": {
+                    "icao": "KSEA",
+                    "name": "Seattle–Tacoma International Airport",
+                    "city": "Seattle",
+                    "location": {
+                        "lat": 47.447943,
+                        "lon": -122.310276,
+                        "elev": 433
+                    }
+                },
+                "actArr": {
+                    "icao": "KSEA",
+                    "name": "Seattle–Tacoma International Airport",
+                    "city": "Seattle",
+                    "location": {
+                        "lat": 47.447943,
+                        "lon": -122.310276,
+                        "elev": 433
+                    }
+                }
             }
         ]
     },
