@@ -5740,5 +5740,267 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "6ada7282f7e01a70891b2204",
+        "fullname": "Nikita Uk",
+        "avatar": "6ada7282f7e01a70891b22041792827486979",
+        "flights": [
+            {
+                "_id": "6b2cf1e7d962ff40f108e1e1",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "399Z",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 180,
+                    "cargo": 30,
+                    "weights": {
+                        "cargo": 1980
+                    }
+                },
+                "depTime": "2026-12-24T10:35:00.000Z",
+                "duration": 80,
+                "arrTime": "2026-12-24T11:55:00.000Z",
+                "depTimeAct": "2026-12-24T10:37:18.372Z",
+                "delay": -14,
+                "takeoffTimeAct": "2026-12-24T10:42:38.861Z",
+                "durationAct": 59,
+                "arrTimeAct": "2026-12-24T11:41:11.433Z",
+                "open": "2026-12-24T10:21:27.662Z",
+                "close": "2026-12-24T12:31:34.110Z",
+                "rating": 0,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 395,
+                        "fuel": 2508,
+                        "expenses": 9412,
+                        "penalties": 150000,
+                        "revenue": 26160,
+                        "balance": -133252,
+                        "prices": {
+                            "ticketPrice": 122,
+                            "cargoUnitPrice": 140,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 180,
+                            "cargo": 30,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 180
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 2836,
+                        "aircraft": 4375,
+                        "handling": 1634,
+                        "landing": 567
+                    },
+                    "revenue": {
+                        "tickets": 21960,
+                        "cargo": 4200
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 5.78m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -21,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "weather": {
+                                        "windDir": 160,
+                                        "windSpd": 13.14,
+                                        "windX": 1.47
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Wing/engine strike on landing (bank: 23.3, max: 14.7)",
+                            "penalty": {
+                                "points": -400,
+                                "cash": 150000
+                            },
+                            "entry": {
+                                "type": "bounce",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.59,
+                                        "rate": 1647
+                                    },
+                                    "weather": {
+                                        "windDir": 137.55,
+                                        "windSpd": 5.51,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 19.38m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -235,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 31
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Speeding when vacating runway (going 117KT, accepted max 50KT)",
+                            "penalty": {
+                                "points": -200,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "bounce",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.59,
+                                        "rate": 1647
+                                    },
+                                    "weather": {
+                                        "windDir": 137.55,
+                                        "windSpd": 5.51,
+                                        "windX": 4.12
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Short landing (111m from threshold before 169m min accepted)",
+                            "penalty": {
+                                "points": -51,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.2,
+                                        "rate": 832
+                                    },
+                                    "weather": {
+                                        "windDir": 137.51,
+                                        "windSpd": 3.39,
+                                        "windX": 2.34
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1315m from threshold beyond 679m max accepted)",
+                            "penalty": {
+                                "points": -223,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.2,
+                                        "rate": 832
+                                    },
+                                    "weather": {
+                                        "windDir": 137.51,
+                                        "windSpd": 3.39,
+                                        "windX": 2.34
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 111s when required",
+                            "penalty": {
+                                "points": -21,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-24T10:20:23.386Z",
+                "updatedAt": "2026-12-24T12:31:34.194Z",
+                "dep": {
+                    "icao": "EPWA",
+                    "name": "Warsaw Chopin Airport",
+                    "city": "Warsaw",
+                    "location": {
+                        "lat": 52.165699,
+                        "lon": 20.9671,
+                        "elev": 362
+                    }
+                },
+                "arr": {
+                    "icao": "UKKK",
+                    "name": "Igor Sikorsky Kyiv International Airport (Zhuliany)",
+                    "city": "Kyiv",
+                    "location": {
+                        "lat": 50.40194,
+                        "lon": 30.45194,
+                        "elev": 587
+                    }
+                },
+                "actArr": {
+                    "icao": "UKKK",
+                    "name": "Igor Sikorsky Kyiv International Airport (Zhuliany)",
+                    "city": "Kyiv",
+                    "location": {
+                        "lat": 50.40194,
+                        "lon": 30.45194,
+                        "elev": 587
+                    }
+                }
+            }
+        ]
     }
 ]
