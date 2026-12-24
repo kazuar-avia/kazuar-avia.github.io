@@ -3507,6 +3507,228 @@
                         "elev": 39
                     }
                 }
+            },
+            {
+                "_id": "6b2cdddad962ff40f107a3c4",
+                "aircraft": {
+                    "_id": "6a5248215760ec7cdb96211d",
+                    "name": "Airbus A319",
+                    "customName": "Windrose l A319 based in UKLU l UR-WRY",
+                    "icao": "A319"
+                },
+                "type": "pax",
+                "flightNumber": "7555",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 150,
+                    "cargo": 16,
+                    "weights": {
+                        "cargo": 2128
+                    }
+                },
+                "depTime": "2026-12-24T09:10:00.000Z",
+                "duration": 110,
+                "arrTime": "2026-12-24T11:00:00.000Z",
+                "depTimeAct": "2026-12-24T09:12:18.560Z",
+                "delay": 18,
+                "takeoffTimeAct": "2026-12-24T09:20:43.196Z",
+                "durationAct": 117,
+                "arrTimeAct": "2026-12-24T11:17:42.612Z",
+                "open": "2026-12-24T09:12:08.563Z",
+                "close": "2026-12-24T11:18:31.580Z",
+                "rating": 6.48,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 710,
+                        "fuel": 5074,
+                        "expenses": 16396,
+                        "penalties": 0,
+                        "revenue": 23132,
+                        "balance": 6736,
+                        "prices": {
+                            "ticketPrice": 138,
+                            "cargoUnitPrice": 152,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 150,
+                            "cargo": 16,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 150
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5797,
+                        "aircraft": 5987,
+                        "handling": 3190,
+                        "landing": 1422
+                    },
+                    "revenue": {
+                        "tickets": 20700,
+                        "cargo": 2432
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 11.63m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -88,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 19
+                                    },
+                                    "weather": {
+                                        "windDir": 289.99,
+                                        "windSpd": 6.81,
+                                        "windX": -5.38
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (912m from threshold beyond 823m max accepted)",
+                            "penalty": {
+                                "points": -31,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 14
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.53,
+                                        "rate": 453
+                                    },
+                                    "weather": {
+                                        "windDir": 12.31,
+                                        "windSpd": 0,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.53G (453 ft/min, normal  conditions)<br/>Distance from threshold: 912m (accepted range: 205-823m)<br/>Average centerline deviation: 1.92m<br/>Max centerline deviation: 3.46m",
+                            "penalty": {
+                                "points": -33,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 14
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.53,
+                                        "rate": 453
+                                    },
+                                    "weather": {
+                                        "windDir": 12.31,
+                                        "windSpd": 0,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No NAV lights for 106s when required",
+                            "penalty": {
+                                "points": -20,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.88G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -176,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 19
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Min G exceeded: -0.02G (min allowed: 0G)",
+                            "penalty": {
+                                "points": -4,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 20
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-24T08:54:50.358Z",
+                "updatedAt": "2026-12-24T11:18:31.659Z",
+                "dep": {
+                    "icao": "ZSPD",
+                    "name": "Shanghai Pudong International Airport",
+                    "city": "Shanghai (Pudong)",
+                    "location": {
+                        "lat": 31.1434,
+                        "lon": 121.805,
+                        "elev": 13
+                    }
+                },
+                "arr": {
+                    "icao": "ZBAA",
+                    "name": "Beijing Capital International Airport",
+                    "city": "Beijing",
+                    "location": {
+                        "lat": 40.077349,
+                        "lon": 116.596702,
+                        "elev": 116
+                    }
+                },
+                "actArr": {
+                    "icao": "ZBAA",
+                    "name": "Beijing Capital International Airport",
+                    "city": "Beijing",
+                    "location": {
+                        "lat": 40.077349,
+                        "lon": 116.596702,
+                        "elev": 116
+                    }
+                }
             }
         ]
     },
