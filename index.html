@@ -6604,6 +6604,29 @@ newSkyFlights = newSkyFlights.filter(flight => {
 
 }
 
+// Інші авіакомпанії NewSky — з публічної стрічки їхньої карти (без ключа).
+// Помилка тут не чіпає рейси UKL.
+const extraNewSkyAirlines = ["AEL", "VWS", "BER"]; // VWS і BER — тимчасово для тесту
+
+try {
+
+    const publicResponse = await fetch("https://newsky.app/api/flight/ongoing");
+    const publicData = await publicResponse.json();
+
+    (publicData.results || publicData).forEach(flight => {
+        const airlineCode = String(flight.airline?.icao || "").trim().toUpperCase();
+        if (!extraNewSkyAirlines.includes(airlineCode)) return;
+        if (shouldHideUkrAirlineRuRoute(airlineCode, flight.dep?.icao || "", flight.arr?.icao || "")) return;
+        flight.airline.name = flight.airline.name || flight.airline.fullname;
+        newSkyFlights.push(flight);
+    });
+
+} catch(e) {
+
+    console.error("NewSky public feed error:", e);
+
+}
+
         if (!isLatestVatsimTrafficLoad()) return;
       
         // =========================
@@ -7304,7 +7327,7 @@ const matchedNewSkyFlight =
             white-space:nowrap;
         ">
             <img
-                src="LOGOS/UKL.png"
+                src="LOGOS/${matchedNewSkyFlight.airline?.icao || "UKL"}.png"
                 style="
                     height:11px;
                     vertical-align:middle;
@@ -7313,7 +7336,7 @@ const matchedNewSkyFlight =
                 onerror="this.style.display='none';"
             >
             <span style="vertical-align:middle;">
-                UKL ${matchedNewSkyFlight.flightNumber}
+                ${matchedNewSkyFlight.airline?.icao || "UKL"} ${matchedNewSkyFlight.flightNumber}
             </span>
         </span>` : "";
 
@@ -7586,7 +7609,7 @@ else if (flight.type === "cargo") {
 
 <td class="logo-cell">
 <img
-src="LOGOS/UCL.png"
+src="${extraNewSkyAirlines.includes(flight.airline?.icao) ? getNewSkyLogoPath(flight) : "LOGOS/UCL.png"}"
 class="airline-logo"
 onerror="this.onerror=null; this.src='LOGOS/nologo.png';"
 >
@@ -7607,7 +7630,7 @@ ${formattedCallsign}
 <div class="flight-right-side">
 
 <span class="airline-name-new">
-Ukraine Classic Air Alliance
+${extraNewSkyAirlines.includes(flight.airline?.icao) ? flight.airline.name : "Ukraine Classic Air Alliance"}
 </span>
 
 <span class="aircraft-row">
