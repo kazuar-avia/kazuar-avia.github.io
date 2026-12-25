@@ -563,6 +563,156 @@
                         "elev": 433
                     }
                 }
+            },
+            {
+                "_id": "6b2e825dd962ff40f1201a7f",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "UCAA l MD-11F GE based in  UKKM l UR-UCG",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "572X",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 435,
+                    "weights": {
+                        "cargo": 35235
+                    }
+                },
+                "depTime": "2026-12-25T15:00:00.000Z",
+                "duration": 165,
+                "arrTime": "2026-12-25T17:45:00.000Z",
+                "depTimeAct": "2026-12-25T14:54:04.435Z",
+                "delay": -31,
+                "takeoffTimeAct": "2026-12-25T15:03:42.438Z",
+                "durationAct": 130,
+                "arrTimeAct": "2026-12-25T17:14:12.415Z",
+                "open": "2026-12-25T14:53:54.170Z",
+                "close": "2026-12-25T17:17:25.457Z",
+                "rating": 8.71,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1002,
+                        "fuel": 16335,
+                        "expenses": 45323,
+                        "penalties": 0,
+                        "revenue": 76995,
+                        "balance": 31672,
+                        "prices": {
+                            "ticketPrice": 169,
+                            "cargoUnitPrice": 177,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 435,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 18467,
+                        "aircraft": 23825,
+                        "handling": 196,
+                        "landing": 2835
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 76995
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 6.13m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -34,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 20
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Uncomfortable touchdown: 1.88G (638 ft/min, challenging  conditions)<br/>Distance from threshold: 376m (accepted range: 187-749m)<br/>Average centerline deviation: 4.33m<br/>Max centerline deviation: 6.35m",
+                            "penalty": {
+                                "points": -95,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 24
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.88,
+                                        "rate": 638
+                                    },
+                                    "weather": {
+                                        "windDir": 209.06,
+                                        "windSpd": 4.75,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-25T14:49:01.338Z",
+                "updatedAt": "2026-12-25T17:17:25.543Z",
+                "dep": {
+                    "icao": "EGSS",
+                    "name": "London Stansted Airport",
+                    "city": "London, Essex",
+                    "location": {
+                        "lat": 51.884998,
+                        "lon": 0.235,
+                        "elev": 348
+                    }
+                },
+                "arr": {
+                    "icao": "EFHK",
+                    "name": "Helsinki Vantaa Airport",
+                    "city": "Helsinki (Vantaa)",
+                    "location": {
+                        "lat": 60.318363,
+                        "lon": 24.963341,
+                        "elev": 179
+                    }
+                },
+                "actArr": {
+                    "icao": "EFHK",
+                    "name": "Helsinki Vantaa Airport",
+                    "city": "Helsinki (Vantaa)",
+                    "location": {
+                        "lat": 60.318363,
+                        "lon": 24.963341,
+                        "elev": 179
+                    }
+                }
             }
         ]
     },
