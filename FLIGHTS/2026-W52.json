@@ -5999,6 +5999,199 @@
                         "elev": 421
                     }
                 }
+            },
+            {
+                "_id": "6b2f493cd962ff40f12d8add",
+                "aircraft": {
+                    "_id": "6a5248215760ec7cdb96211d",
+                    "name": "Airbus A319",
+                    "customName": "Windrose l A319 based in UKLU l UR-WRY",
+                    "icao": "A319"
+                },
+                "type": "pax",
+                "flightNumber": "1770",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 141,
+                    "cargo": 15,
+                    "weights": {
+                        "cargo": 930
+                    }
+                },
+                "depTime": "2026-12-26T05:10:00.000Z",
+                "duration": 190,
+                "arrTime": "2026-12-26T08:20:00.000Z",
+                "depTimeAct": "2026-12-26T05:13:39.217Z",
+                "delay": -55,
+                "takeoffTimeAct": "2026-12-26T05:18:29.190Z",
+                "durationAct": 126,
+                "arrTimeAct": "2026-12-26T07:24:42.739Z",
+                "open": "2026-12-26T05:13:29.213Z",
+                "close": "2026-12-26T08:13:15.932Z",
+                "rating": 0,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 908,
+                        "fuel": 5645,
+                        "expenses": 15372,
+                        "penalties": 1000000,
+                        "revenue": 25719,
+                        "balance": -989653,
+                        "prices": {
+                            "ticketPrice": 164,
+                            "cargoUnitPrice": 173,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 141,
+                            "cargo": 15,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 141
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6449,
+                        "aircraft": 6224,
+                        "handling": 1277,
+                        "landing": 1422
+                    },
+                    "revenue": {
+                        "tickets": 23124,
+                        "cargo": 2595
+                    },
+                    "violations": [
+                        {
+                            "title": "Crashed on landing: Landing not on the runway",
+                            "penalty": {
+                                "points": -1000,
+                                "cash": 1000000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 71.25,
+                                        "rate": 63114
+                                    },
+                                    "weather": {
+                                        "windDir": 306.06,
+                                        "windSpd": 15.66,
+                                        "windX": 10
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on landing: 1013mb instead of 1034.7mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 71.25,
+                                        "rate": 63114
+                                    },
+                                    "weather": {
+                                        "windDir": 306.06,
+                                        "windSpd": 15.66,
+                                        "windX": 10.63
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Overspeed for 60 seconds",
+                            "penalty": {
+                                "points": -300,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 4.81G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -200,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Min G exceeded: -0.02G (min allowed: 0G)",
+                            "penalty": {
+                                "points": -4,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 20
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-26T04:57:32.235Z",
+                "updatedAt": "2026-12-26T08:13:16.011Z",
+                "dep": {
+                    "icao": "ZGNN",
+                    "name": "Nanning Wuxu International Airport",
+                    "city": "Nanning (Jiangnan)",
+                    "location": {
+                        "lat": 22.598071,
+                        "lon": 108.181922,
+                        "elev": 421
+                    }
+                },
+                "arr": {
+                    "icao": "ZBAA",
+                    "name": "Beijing Capital International Airport",
+                    "city": "Beijing",
+                    "location": {
+                        "lat": 40.077349,
+                        "lon": 116.596702,
+                        "elev": 116
+                    }
+                },
+                "actArr": null
             }
         ]
     },
