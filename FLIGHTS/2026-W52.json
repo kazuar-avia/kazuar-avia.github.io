@@ -8816,6 +8816,180 @@
                     },
                     "name": "Skadovsk Airfield"
                 }
+            },
+            {
+                "_id": "6b2ff6c5d962ff40f13aa5af",
+                "aircraft": {
+                    "_id": "6afa30efd962ff40f1c2268f",
+                    "name": "Antonov An-28",
+                    "customName": "An-28 pax",
+                    "icao": "AN28"
+                },
+                "type": "pax",
+                "flightNumber": "86S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 16,
+                    "cargo": 2,
+                    "weights": {
+                        "cargo": 240
+                    }
+                },
+                "depTime": "2026-12-26T17:45:00.000Z",
+                "duration": 45,
+                "arrTime": "2026-12-26T18:30:00.000Z",
+                "depTimeAct": "2026-12-26T17:37:53.310Z",
+                "delay": -23,
+                "takeoffTimeAct": "2026-12-26T17:39:47.313Z",
+                "durationAct": 27,
+                "arrTimeAct": "2026-12-26T18:06:43.351Z",
+                "open": "2026-12-26T17:18:03.900Z",
+                "close": "2026-12-26T18:16:55.394Z",
+                "rating": 9.46,
+                "simulator": "msfs",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 73,
+                        "fuel": 235,
+                        "expenses": 1862,
+                        "penalties": 0,
+                        "revenue": 1054,
+                        "balance": -808,
+                        "prices": {
+                            "ticketPrice": 58,
+                            "cargoUnitPrice": 63,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 16,
+                            "cargo": 2,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 16
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 266,
+                        "aircraft": 1135,
+                        "handling": 113,
+                        "landing": 348
+                    },
+                    "revenue": {
+                        "tickets": 928,
+                        "cargo": 126
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 10.05m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -54,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.42G (259 ft/min, challenging  conditions)<br/>Distance from threshold: 476m (accepted range: 156-626m)<br/>Average centerline deviation: 7.20m<br/>Max centerline deviation: 10.05m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 259
+                                    },
+                                    "weather": {
+                                        "windDir": 2.59,
+                                        "windSpd": 5.54,
+                                        "windX": 5
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 129 kg is lower than estimated minimum 235 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.42,
+                                        "rate": 259
+                                    },
+                                    "weather": {
+                                        "windDir": 2.59,
+                                        "windSpd": 5.54,
+                                        "windX": 5.59
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-26T17:17:57.082Z",
+                "updatedAt": "2026-12-26T18:16:55.472Z",
+                "dep": {
+                    "icao": "UKOS",
+                    "city": "Skadovsk",
+                    "location": {
+                        "lat": 46.131888,
+                        "lon": 32.902506,
+                        "elev": 7
+                    },
+                    "name": "Skadovsk Airfield"
+                },
+                "arr": {
+                    "icao": "UKFF",
+                    "city": "Simferopol",
+                    "location": {
+                        "lat": 45.0522,
+                        "lon": 33.975101,
+                        "elev": 639
+                    },
+                    "name": "Simferopol International Airport"
+                },
+                "actArr": {
+                    "icao": "UKFE",
+                    "city": "Yevpatoriya",
+                    "location": {
+                        "lat": 45.225601,
+                        "lon": 33.376701,
+                        "elev": 33
+                    },
+                    "name": "Yevpatoriya Airport"
+                }
             }
         ]
     },
