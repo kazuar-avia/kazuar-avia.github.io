@@ -7923,6 +7923,185 @@
                         "elev": 481
                     }
                 }
+            },
+            {
+                "_id": "6b2f9b02d962ff40f132054b",
+                "aircraft": {
+                    "_id": "6afa30efd962ff40f1c2268f",
+                    "name": "Antonov An-28",
+                    "customName": "An-28 pax",
+                    "icao": "AN28"
+                },
+                "type": "pax",
+                "flightNumber": "85D",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 14,
+                    "cargo": 1,
+                    "weights": {
+                        "cargo": 137
+                    }
+                },
+                "depTime": "2026-12-26T11:30:00.000Z",
+                "duration": 35,
+                "arrTime": "2026-12-26T12:05:00.000Z",
+                "depTimeAct": "2026-12-26T11:21:16.257Z",
+                "delay": -11,
+                "takeoffTimeAct": "2026-12-26T11:30:04.297Z",
+                "durationAct": 24,
+                "arrTimeAct": "2026-12-26T11:54:04.319Z",
+                "open": "2026-12-26T11:05:17.253Z",
+                "close": "2026-12-26T11:56:48.348Z",
+                "rating": 8.5,
+                "simulator": "msfs",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 59,
+                        "fuel": 209,
+                        "expenses": 1739,
+                        "penalties": 0,
+                        "revenue": 660,
+                        "balance": -1079,
+                        "prices": {
+                            "ticketPrice": 44,
+                            "cargoUnitPrice": 44,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 0.95
+                            }
+                        },
+                        "payload": {
+                            "pax": 14,
+                            "cargo": 1,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 14
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 237,
+                        "aircraft": 1195,
+                        "handling": 76,
+                        "landing": 231
+                    },
+                    "revenue": {
+                        "tickets": 616,
+                        "cargo": 44
+                    },
+                    "violations": [
+                        {
+                            "title": "Incorrect flaps for takeoff",
+                            "penalty": {
+                                "points": -150,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "weather": {
+                                        "windDir": 360,
+                                        "windSpd": 6.97,
+                                        "windX": -3.8
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.23G (163 ft/min, challenging  conditions)<br/>Distance from threshold: 61m (accepted range: 40-162m)<br/>Average centerline deviation: 1.74m<br/>Max centerline deviation: 2.18m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.23,
+                                        "rate": 163
+                                    },
+                                    "weather": {
+                                        "windDir": 356.44,
+                                        "windSpd": 7.31,
+                                        "windX": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 111 kg is lower than estimated minimum 209 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 33
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.23,
+                                        "rate": 163
+                                    },
+                                    "weather": {
+                                        "windDir": 356.44,
+                                        "windSpd": 7.31,
+                                        "windX": -1.22
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-26T10:46:26.738Z",
+                "updatedAt": "2026-12-26T11:56:48.428Z",
+                "dep": {
+                    "icao": "UKOH",
+                    "name": "Kherson International Airport",
+                    "city": "Kherson",
+                    "location": {
+                        "lat": 46.6758,
+                        "lon": 32.506401,
+                        "elev": 148
+                    }
+                },
+                "arr": {
+                    "icao": "UKOS",
+                    "city": "Skadovsk",
+                    "location": {
+                        "lat": 46.131888,
+                        "lon": 32.902506,
+                        "elev": 7
+                    },
+                    "name": "Skadovsk Airfield"
+                },
+                "actArr": {
+                    "icao": "UKOS",
+                    "city": "Skadovsk",
+                    "location": {
+                        "lat": 46.131888,
+                        "lon": 32.902506,
+                        "elev": 7
+                    },
+                    "name": "Skadovsk Airfield"
+                }
             }
         ]
     },
