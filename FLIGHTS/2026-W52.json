@@ -7482,6 +7482,180 @@
                         "elev": 5431
                     }
                 }
+            },
+            {
+                "_id": "6b2fc8d6d962ff40f13635da",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "561",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 166,
+                    "cargo": 5,
+                    "weights": {
+                        "cargo": 610
+                    }
+                },
+                "depTime": "2026-12-26T14:35:00.000Z",
+                "duration": 75,
+                "arrTime": "2026-12-26T15:50:00.000Z",
+                "depTimeAct": "2026-12-26T15:05:00.522Z",
+                "delay": 87,
+                "takeoffTimeAct": "2026-12-26T15:15:50.501Z",
+                "durationAct": 121,
+                "arrTimeAct": "2026-12-26T17:17:09.273Z",
+                "open": "2026-12-26T14:42:11.197Z",
+                "close": "2026-12-26T17:22:19.309Z",
+                "rating": 9.51,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 582,
+                        "fuel": 4619,
+                        "expenses": 17337,
+                        "penalties": 1328,
+                        "revenue": 20776,
+                        "balance": 2111,
+                        "prices": {
+                            "ticketPrice": 121,
+                            "cargoUnitPrice": 138,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 166,
+                            "cargo": 5,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 166
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 5390,
+                        "aircraft": 6550,
+                        "handling": 1497,
+                        "landing": 3900
+                    },
+                    "revenue": {
+                        "tickets": 20086,
+                        "cargo": 690
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 16 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 1328
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 7.65m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -41,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 9
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.43,
+                                        "rate": 332
+                                    },
+                                    "weather": {
+                                        "windDir": 240.01,
+                                        "windSpd": 8.43,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Average touchdown: 1.43G (332 ft/min, normal  conditions)<br/>Distance from threshold: 641m (accepted range: 198-795m)<br/>Average centerline deviation: 1.85m<br/>Max centerline deviation: 7.65m",
+                            "penalty": {
+                                "points": -8,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 9
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.43,
+                                        "rate": 332
+                                    },
+                                    "weather": {
+                                        "windDir": 240.01,
+                                        "windSpd": 8.43,
+                                        "windX": -3.2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-26T14:01:58.704Z",
+                "updatedAt": "2026-12-26T17:22:19.415Z",
+                "dep": {
+                    "icao": "KPIT",
+                    "name": "Pittsburgh International Airport",
+                    "city": "Pittsburgh",
+                    "location": {
+                        "lat": 40.491501,
+                        "lon": -80.232903,
+                        "elev": 1203
+                    }
+                },
+                "arr": {
+                    "icao": "KORD",
+                    "name": "Chicago O'Hare International Airport",
+                    "city": "Chicago",
+                    "location": {
+                        "lat": 41.9786,
+                        "lon": -87.9048,
+                        "elev": 680
+                    }
+                },
+                "actArr": {
+                    "icao": "KORD",
+                    "name": "Chicago O'Hare International Airport",
+                    "city": "Chicago",
+                    "location": {
+                        "lat": 41.9786,
+                        "lon": -87.9048,
+                        "elev": 680
+                    }
+                }
             }
         ]
     },
