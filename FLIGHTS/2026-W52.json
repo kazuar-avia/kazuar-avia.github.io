@@ -11601,6 +11601,200 @@
                         "elev": 781
                     }
                 }
+            },
+            {
+                "_id": "6b301cfbd962ff40f13e8755",
+                "aircraft": {
+                    "_id": "6a93e58eef75cc33306d7cbc",
+                    "name": "Airbus A350-1000",
+                    "customName": "Airbus A350-1000",
+                    "icao": "A35K"
+                },
+                "type": "pax",
+                "flightNumber": "2937",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 381,
+                    "cargo": 96,
+                    "weights": {
+                        "cargo": 7008
+                    }
+                },
+                "depTime": "2026-12-26T20:30:00.000Z",
+                "duration": 355,
+                "arrTime": "2026-12-27T02:25:00.000Z",
+                "depTimeAct": "2026-12-26T20:50:19.593Z",
+                "delay": -191,
+                "takeoffTimeAct": "2026-12-26T20:58:38.956Z",
+                "durationAct": 135,
+                "arrTimeAct": "2026-12-26T23:13:57.449Z",
+                "open": "2026-12-26T20:10:23.120Z",
+                "close": "2026-12-26T23:20:20.182Z",
+                "rating": 9.5,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 2501,
+                        "fuel": 30227,
+                        "expenses": 33465,
+                        "penalties": 1143,
+                        "revenue": 107675,
+                        "balance": 73067,
+                        "prices": {
+                            "ticketPrice": 416,
+                            "cargoUnitPrice": 415,
+                            "costScalars": {
+                                "timeAcceleration": 0.433,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 382,
+                            "cargo": 96,
+                            "paxByClass": {
+                                "F": 24,
+                                "C": 48,
+                                "Y": 310
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 14797,
+                        "aircraft": 14016,
+                        "handling": 2537,
+                        "landing": 2115
+                    },
+                    "revenue": {
+                        "tickets": 90424,
+                        "cargo": 17251
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 6 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 1143
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 43
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter incorrect on takeoff: 1012mb instead of 1024mb",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 45
+                                    },
+                                    "weather": {
+                                        "windDir": 20.01,
+                                        "windSpd": 11.04,
+                                        "windX": -10.19
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.41G (464 ft/min, challenging  conditions)<br/>Distance from threshold: 629m (accepted range: 193-776m)<br/>Average centerline deviation: 3.35m<br/>Max centerline deviation: 7.42m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.41,
+                                        "rate": 464
+                                    },
+                                    "weather": {
+                                        "windDir": 80,
+                                        "windSpd": 22.14,
+                                        "windX": 4
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (2.31x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 46
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.41,
+                                        "rate": 464
+                                    },
+                                    "weather": {
+                                        "windDir": 80,
+                                        "windSpd": 22.14,
+                                        "windX": 2.09
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-26T20:00:59.386Z",
+                "updatedAt": "2026-12-26T23:20:20.269Z",
+                "dep": {
+                    "icao": "LUKK",
+                    "name": "Chişinău International Airport",
+                    "city": "Chişinău",
+                    "location": {
+                        "lat": 46.92774,
+                        "lon": 28.931704,
+                        "elev": 399
+                    }
+                },
+                "arr": {
+                    "icao": "GCTS",
+                    "name": "Tenerife Sur Airport",
+                    "city": "Tenerife",
+                    "location": {
+                        "lat": 28.0445,
+                        "lon": -16.5725,
+                        "elev": 209
+                    }
+                },
+                "actArr": {
+                    "icao": "GCTS",
+                    "name": "Tenerife Sur Airport",
+                    "city": "Tenerife",
+                    "location": {
+                        "lat": 28.0445,
+                        "lon": -16.5725,
+                        "elev": 209
+                    }
+                }
             }
         ]
     },
