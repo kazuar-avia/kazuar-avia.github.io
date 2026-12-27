@@ -3887,6 +3887,180 @@
                         "elev": 961
                     }
                 }
+            },
+            {
+                "_id": "6b30f5d9d962ff40f14b1af4",
+                "aircraft": {
+                    "_id": "69847d4e9da57b990a58cf4f",
+                    "name": "Airbus A350-900",
+                    "customName": "Dry Lease l A350-900",
+                    "icao": "A359"
+                },
+                "type": "pax",
+                "flightNumber": "8031",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 333,
+                    "cargo": 47,
+                    "weights": {
+                        "cargo": 3619
+                    }
+                },
+                "depTime": "2026-12-27T11:55:00.000Z",
+                "duration": 60,
+                "arrTime": "2026-12-27T12:55:00.000Z",
+                "depTimeAct": "2026-12-27T12:17:24.715Z",
+                "delay": 31,
+                "takeoffTimeAct": "2026-12-27T12:23:39.594Z",
+                "durationAct": 62,
+                "arrTimeAct": "2026-12-27T13:25:37.744Z",
+                "open": "2026-12-27T12:14:47.728Z",
+                "close": "2026-12-27T13:29:31.082Z",
+                "rating": 8.59,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 359,
+                        "fuel": 6886,
+                        "expenses": 24813,
+                        "penalties": 1332,
+                        "revenue": 56783,
+                        "balance": 30638,
+                        "prices": {
+                            "ticketPrice": 115,
+                            "cargoUnitPrice": 134,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.7,
+                                "arr": 0.7,
+                                "fuel": 0.8,
+                                "ground": 0.7
+                            }
+                        },
+                        "payload": {
+                            "pax": 334,
+                            "cargo": 47,
+                            "paxByClass": {
+                                "F": 21,
+                                "C": 42,
+                                "Y": 271
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 6228,
+                        "aircraft": 14030,
+                        "handling": 2420,
+                        "landing": 2135
+                    },
+                    "revenue": {
+                        "tickets": 50485,
+                        "cargo": 6298
+                    },
+                    "violations": [
+                        {
+                            "title": "Flight delayed 8 minutes (max 15 minutes after scheduled is allowed)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 1332
+                            },
+                            "entry": {
+                                "type": "offblock",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 13.88m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -141,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.21,
+                                        "rate": 110
+                                    },
+                                    "weather": {
+                                        "windDir": 164.47,
+                                        "windSpd": 4.37,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.21G (110 ft/min, normal  conditions)<br/>Distance from threshold: 594m (accepted range: 197-790m)<br/>Average centerline deviation: 3.15m<br/>Max centerline deviation: 13.88m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.21,
+                                        "rate": 110
+                                    },
+                                    "weather": {
+                                        "windDir": 164.47,
+                                        "windSpd": 4.37,
+                                        "windX": 1.2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-27T11:26:17.705Z",
+                "updatedAt": "2026-12-27T13:29:31.161Z",
+                "dep": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "arr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                }
             }
         ]
     },
