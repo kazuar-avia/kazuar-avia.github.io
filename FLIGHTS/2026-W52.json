@@ -1007,6 +1007,222 @@
                         "elev": 202
                     }
                 }
+            },
+            {
+                "_id": "6b30f856d962ff40f14b58fa",
+                "aircraft": {
+                    "_id": "6a0b23a267cd7e249842bd81",
+                    "name": "Airbus A380",
+                    "customName": "Dry lease l Inibuilds A380-800 l 446 pax elite",
+                    "icao": "A388"
+                },
+                "type": "pax",
+                "flightNumber": "02E",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 446,
+                    "cargo": 90,
+                    "weights": {
+                        "cargo": 6930
+                    }
+                },
+                "depTime": "2026-12-27T12:00:00.000Z",
+                "duration": 505,
+                "arrTime": "2026-12-27T20:25:00.000Z",
+                "depTimeAct": "2026-12-27T11:53:41.605Z",
+                "delay": -335,
+                "takeoffTimeAct": "2026-12-27T11:54:45.632Z",
+                "durationAct": 175,
+                "arrTimeAct": "2026-12-27T14:49:53.599Z",
+                "open": "2026-12-27T11:53:32.627Z",
+                "close": "2026-12-27T14:59:48.436Z",
+                "rating": 7.33,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 3484,
+                        "fuel": 87845,
+                        "expenses": 88573,
+                        "penalties": 0,
+                        "revenue": 206847,
+                        "balance": 118274,
+                        "prices": {
+                            "ticketPrice": 460,
+                            "cargoUnitPrice": 464,
+                            "costScalars": {
+                                "timeAcceleration": 0.413,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 446,
+                            "cargo": 90,
+                            "paxByClass": {
+                                "F": 85,
+                                "C": 297,
+                                "Y": 64
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 41443,
+                        "aircraft": 31421,
+                        "handling": 8609,
+                        "landing": 7100
+                    },
+                    "revenue": {
+                        "tickets": 189600,
+                        "cargo": 17247
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 14.14m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -117,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 27
+                                    },
+                                    "weather": {
+                                        "windDir": 330,
+                                        "windSpd": 2.52,
+                                        "windX": -1.97
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (983m from threshold beyond 696m max accepted)",
+                            "penalty": {
+                                "points": -100,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.25,
+                                        "rate": 302
+                                    },
+                                    "weather": {
+                                        "windDir": 189.37,
+                                        "windSpd": 0.01,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.25G (302 ft/min, normal  conditions)<br/>Distance from threshold: 983m (accepted range: 173-696m)<br/>Average centerline deviation: 1.82m<br/>Max centerline deviation: 3.14m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.25,
+                                        "rate": 302
+                                    },
+                                    "weather": {
+                                        "windDir": 189.37,
+                                        "windSpd": 0.01,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Altimeter not STD (1013 mb / 29.92 inHg) on cruise",
+                            "penalty": {
+                                "points": -50,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        },
+                        {
+                            "title": "Time acceleration used (2.42x) - reduced revenue",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.25,
+                                        "rate": 302
+                                    },
+                                    "weather": {
+                                        "windDir": 189.37,
+                                        "windSpd": 0.01,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-27T11:36:54.700Z",
+                "updatedAt": "2026-12-27T14:59:48.542Z",
+                "dep": {
+                    "icao": "WSSS",
+                    "name": "Singapore Changi Airport",
+                    "city": "Singapore",
+                    "location": {
+                        "lat": 1.35019,
+                        "lon": 103.994003,
+                        "elev": 22
+                    }
+                },
+                "arr": {
+                    "icao": "YSSY",
+                    "name": "Sydney Kingsford Smith International Airport",
+                    "city": "Sydney (Mascot)",
+                    "location": {
+                        "lat": -33.946098,
+                        "lon": 151.177002,
+                        "elev": 21
+                    }
+                },
+                "actArr": {
+                    "icao": "YSSY",
+                    "name": "Sydney Kingsford Smith International Airport",
+                    "city": "Sydney (Mascot)",
+                    "location": {
+                        "lat": -33.946098,
+                        "lon": 151.177002,
+                        "elev": 21
+                    }
+                }
             }
         ]
     },
