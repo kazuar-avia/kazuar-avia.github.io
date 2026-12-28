@@ -424,5 +424,167 @@
                 }
             }
         ]
+    },
+    {
+        "pilot_id": "67af93e134cf96eb9a5b249d",
+        "fullname": "Andy Crown",
+        "avatar": "67af93e134cf96eb9a5b249d1791736723609",
+        "flights": [
+            {
+                "_id": "6b3253c5d962ff40f164f4b5",
+                "aircraft": {
+                    "_id": "6a4687cc5760ec7cdbae102b",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Dry Lease l 737-MAX8 160 pax 2 classes l XP11 ",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "102",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 160,
+                    "cargo": 27,
+                    "weights": {
+                        "cargo": 3078
+                    }
+                },
+                "depTime": "2026-12-28T12:44:00.000Z",
+                "duration": 195,
+                "arrTime": "2026-12-28T15:59:00.000Z",
+                "depTimeAct": "2026-12-28T12:43:20.862Z",
+                "delay": -14,
+                "takeoffTimeAct": "2026-12-28T12:51:34.855Z",
+                "durationAct": 174,
+                "arrTimeAct": "2026-12-28T15:45:24.539Z",
+                "open": "2026-12-28T12:22:58.759Z",
+                "close": "2026-12-28T15:49:21.946Z",
+                "rating": 9.99,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1278,
+                        "fuel": 7165,
+                        "expenses": 18363,
+                        "penalties": 0,
+                        "revenue": 48476,
+                        "balance": 30113,
+                        "prices": {
+                            "ticketPrice": 238,
+                            "cargoUnitPrice": 244,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 160,
+                            "cargo": 27,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 16,
+                                "Y": 144
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 8101,
+                        "aircraft": 6725,
+                        "handling": 2172,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 41888,
+                        "cargo": 6588
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 4.09m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -1,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 26
+                                    },
+                                    "weather": {
+                                        "windDir": 288.56,
+                                        "windSpd": 7.39,
+                                        "windX": 3.65
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.16G (71 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 29
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.16,
+                                        "rate": 71
+                                    },
+                                    "weather": {
+                                        "windDir": 220.35,
+                                        "windSpd": 3,
+                                        "windX": 2
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-28T12:19:17.873Z",
+                "updatedAt": "2026-12-28T15:49:22.027Z",
+                "dep": {
+                    "icao": "EGKK",
+                    "name": "London Gatwick Airport",
+                    "city": "London",
+                    "location": {
+                        "lat": 51.148744,
+                        "lon": -0.185739,
+                        "elev": 202
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
+            }
+        ]
     }
 ]
