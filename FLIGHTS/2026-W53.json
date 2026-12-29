@@ -878,6 +878,165 @@
                         "elev": 427
                     }
                 }
+            },
+            {
+                "_id": "6b3365cbd962ff40f177af58",
+                "aircraft": {
+                    "_id": "6980e9459da57b990a02e1bd",
+                    "name": "Boeing 737 MAX 8",
+                    "customName": "Ukraine Int l 737-MAX8 189 pax iFly l UR-MXA",
+                    "icao": "B38M"
+                },
+                "type": "pax",
+                "flightNumber": "102",
+                "free": false,
+                "schedule": true,
+                "charter": false,
+                "payload": {
+                    "pax": 189,
+                    "cargo": 5,
+                    "weights": {
+                        "cargo": 645
+                    }
+                },
+                "depTime": "2026-12-29T08:15:00.000Z",
+                "duration": 195,
+                "arrTime": "2026-12-29T11:30:00.000Z",
+                "depTimeAct": "2026-12-29T08:13:28.951Z",
+                "delay": -2,
+                "takeoffTimeAct": "2026-12-29T08:22:48.823Z",
+                "durationAct": 186,
+                "arrTimeAct": "2026-12-29T11:28:25.405Z",
+                "open": "2026-12-29T07:53:53.436Z",
+                "close": "2026-12-29T11:32:35.474Z",
+                "rating": 9.54,
+                "simulator": "xp",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1277,
+                        "fuel": 8159,
+                        "expenses": 20168,
+                        "penalties": 3082,
+                        "revenue": 46202,
+                        "balance": 22952,
+                        "prices": {
+                            "ticketPrice": 238,
+                            "cargoUnitPrice": 244,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.8
+                            }
+                        },
+                        "payload": {
+                            "pax": 189,
+                            "cargo": 5,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 189
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 9224,
+                        "aircraft": 7025,
+                        "handling": 2554,
+                        "landing": 1365
+                    },
+                    "revenue": {
+                        "tickets": 44982,
+                        "cargo": 1220
+                    },
+                    "violations": [
+                        {
+                            "title": "MLW exceeded: 534kg above maximum landing weight of 69308kg",
+                            "penalty": {
+                                "points": -46,
+                                "cash": 3082
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.11,
+                                        "rate": 48
+                                    },
+                                    "weather": {
+                                        "windDir": 240.17,
+                                        "windSpd": 7.21,
+                                        "windX": 6
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.11G (48 ft/min, challenging  conditions)",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.11,
+                                        "rate": 48
+                                    },
+                                    "weather": {
+                                        "windDir": 240.17,
+                                        "windSpd": 7.21,
+                                        "windX": 6.06
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-29T07:48:27.992Z",
+                "updatedAt": "2026-12-29T11:32:35.564Z",
+                "dep": {
+                    "icao": "EGKK",
+                    "name": "London Gatwick Airport",
+                    "city": "London",
+                    "location": {
+                        "lat": 51.148744,
+                        "lon": -0.185739,
+                        "elev": 202
+                    }
+                },
+                "arr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                },
+                "actArr": {
+                    "icao": "UKBB",
+                    "name": "Boryspil International Airport",
+                    "city": "Boryspil",
+                    "location": {
+                        "lat": 50.345001,
+                        "lon": 30.894699,
+                        "elev": 427
+                    }
+                }
             }
         ]
     },
