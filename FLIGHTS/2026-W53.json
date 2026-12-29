@@ -1527,6 +1527,176 @@
                     },
                     "name": "Western Sydney International (Nancy-Bird Walton) Airport"
                 }
+            },
+            {
+                "_id": "6b33ec64d962ff40f181b759",
+                "aircraft": {
+                    "_id": "6a8b4263ef75cc3330af7d4b",
+                    "name": "McDonnell Douglas MD-11 Freighter",
+                    "customName": "UCAA l MD-11F GE based in  UKKM l UR-UCG",
+                    "icao": "MD11"
+                },
+                "type": "cargo",
+                "flightNumber": "78Z",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 0,
+                    "cargo": 383,
+                    "weights": {
+                        "cargo": 52854
+                    }
+                },
+                "depTime": "2026-12-29T17:40:00.000Z",
+                "duration": 65,
+                "arrTime": "2026-12-29T18:45:00.000Z",
+                "depTimeAct": "2026-12-29T17:33:27.074Z",
+                "delay": -19,
+                "takeoffTimeAct": "2026-12-29T17:38:15.102Z",
+                "durationAct": 47,
+                "arrTimeAct": "2026-12-29T18:25:42.082Z",
+                "open": "2026-12-29T17:29:36.659Z",
+                "close": "2026-12-29T18:28:04.133Z",
+                "rating": 0,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 313,
+                        "fuel": 7101,
+                        "expenses": 31952,
+                        "penalties": 1000000,
+                        "revenue": 51322,
+                        "balance": -980630,
+                        "prices": {
+                            "ticketPrice": 115,
+                            "cargoUnitPrice": 134,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 0.9,
+                                "arr": 0.9,
+                                "fuel": 1,
+                                "ground": 0.9
+                            }
+                        },
+                        "payload": {
+                            "pax": 0,
+                            "cargo": 383,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 0
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 8028,
+                        "aircraft": 19468,
+                        "handling": 172,
+                        "landing": 4284
+                    },
+                    "revenue": {
+                        "tickets": 0,
+                        "cargo": 51322
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 9.33m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -27,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "takeoff",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "weather": {
+                                        "windDir": 219.99,
+                                        "windSpd": 6.72,
+                                        "windX": -0.26
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Crashed on landing: Total hull loss",
+                            "penalty": {
+                                "points": -1000,
+                                "cash": 1000000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 21
+                                    },
+                                    "touchDown": {
+                                        "gForce": 7.08,
+                                        "rate": 2088
+                                    },
+                                    "weather": {
+                                        "windDir": 235,
+                                        "windSpd": 7.42,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Max G exceeded: 2.48G (max allowed: 2G)",
+                            "penalty": {
+                                "points": -96,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "gforce_range",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-29T17:22:44.038Z",
+                "updatedAt": "2026-12-29T18:28:04.218Z",
+                "dep": {
+                    "icao": "EGSS",
+                    "name": "London Stansted Airport",
+                    "city": "London, Essex",
+                    "location": {
+                        "lat": 51.884998,
+                        "lon": 0.235,
+                        "elev": 348
+                    }
+                },
+                "arr": {
+                    "icao": "ELLX",
+                    "name": "Luxembourg-Findel International Airport",
+                    "city": "Luxembourg",
+                    "location": {
+                        "lat": 49.626845,
+                        "lon": 6.212134,
+                        "elev": 1234
+                    }
+                },
+                "actArr": {
+                    "icao": "ELLX",
+                    "name": "Luxembourg-Findel International Airport",
+                    "city": "Luxembourg",
+                    "location": {
+                        "lat": 49.626845,
+                        "lon": 6.212134,
+                        "elev": 1234
+                    }
+                }
             }
         ]
     },
