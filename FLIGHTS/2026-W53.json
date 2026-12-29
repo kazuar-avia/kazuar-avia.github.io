@@ -1338,6 +1338,195 @@
                         "elev": 41
                     }
                 }
+            },
+            {
+                "_id": "6b33957bd962ff40f17a2614",
+                "aircraft": {
+                    "_id": "6a4f7c085760ec7cdb5fbade",
+                    "name": "Boeing 737-600",
+                    "customName": "Dniproavia l 737-600 based in UKDD l UR-DNC",
+                    "icao": "B736"
+                },
+                "type": "pax",
+                "flightNumber": "82D",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 113,
+                    "cargo": 22,
+                    "weights": {
+                        "cargo": 1518
+                    }
+                },
+                "depTime": "2026-12-29T11:25:00.000Z",
+                "duration": 180,
+                "arrTime": "2026-12-29T14:25:00.000Z",
+                "depTimeAct": "2026-12-29T11:16:38.092Z",
+                "delay": 130,
+                "takeoffTimeAct": "2026-12-29T11:20:04.110Z",
+                "durationAct": 315,
+                "arrTimeAct": "2026-12-29T16:34:40.057Z",
+                "open": "2026-12-29T11:14:50.099Z",
+                "close": "2026-12-29T16:37:25.711Z",
+                "rating": 9.7,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1107,
+                        "fuel": 9975,
+                        "expenses": 23385,
+                        "penalties": 0,
+                        "revenue": 24184,
+                        "balance": 799,
+                        "prices": {
+                            "ticketPrice": 178,
+                            "cargoUnitPrice": 185,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 113,
+                            "cargo": 22,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 113
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 11395,
+                        "aircraft": 10288,
+                        "handling": 802,
+                        "landing": 900
+                    },
+                    "revenue": {
+                        "tickets": 20114,
+                        "cargo": 4070
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 4.86m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -14,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 28
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Off centerline landing (deviation 4.99m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -16,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 30
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.20G (182 ft/min, normal  conditions)<br/>Distance from threshold: 555m (accepted range: 203-816m)<br/>Average centerline deviation: 4.02m<br/>Max centerline deviation: 4.99m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 31
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.2,
+                                        "rate": 182
+                                    },
+                                    "weather": {
+                                        "windDir": 223,
+                                        "windSpd": 2.75,
+                                        "windX": 0
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Fuel used 5828 kg is lower than estimated minimum 9975 kg.",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 31
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.2,
+                                        "rate": 182
+                                    },
+                                    "weather": {
+                                        "windDir": 223,
+                                        "windSpd": 2.75,
+                                        "windX": 0.81
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-29T11:11:55.996Z",
+                "updatedAt": "2026-12-29T16:37:25.794Z",
+                "dep": {
+                    "icao": "YBCS",
+                    "name": "Cairns International Airport",
+                    "city": "Cairns",
+                    "location": {
+                        "lat": -16.878921,
+                        "lon": 145.74948,
+                        "elev": 10
+                    }
+                },
+                "arr": {
+                    "icao": "YSWS",
+                    "city": "Sydney",
+                    "location": {
+                        "lat": -33.883461,
+                        "lon": 150.712981,
+                        "elev": 262
+                    },
+                    "name": "Western Sydney International (Nancy-Bird Walton) Airport"
+                },
+                "actArr": {
+                    "icao": "YSWS",
+                    "city": "Sydney",
+                    "location": {
+                        "lat": -33.883461,
+                        "lon": 150.712981,
+                        "elev": 262
+                    },
+                    "name": "Western Sydney International (Nancy-Bird Walton) Airport"
+                }
             }
         ]
     },
