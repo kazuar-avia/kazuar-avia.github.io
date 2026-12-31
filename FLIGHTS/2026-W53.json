@@ -439,6 +439,189 @@
                         "elev": 642
                     }
                 }
+            },
+            {
+                "_id": "6b36067ad962ff40f1a606c5",
+                "aircraft": {
+                    "_id": "69847d4e9da57b990a58cf4f",
+                    "name": "Airbus A350-900",
+                    "customName": "Dry Lease l A350-900",
+                    "icao": "A359"
+                },
+                "type": "pax",
+                "flightNumber": "6311",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 352,
+                    "cargo": 48,
+                    "weights": {
+                        "cargo": 6528
+                    }
+                },
+                "depTime": "2026-12-31T08:15:00.000Z",
+                "duration": 165,
+                "arrTime": "2026-12-31T11:00:00.000Z",
+                "depTimeAct": "2026-12-31T08:23:07.796Z",
+                "delay": 16,
+                "takeoffTimeAct": "2026-12-31T08:29:22.812Z",
+                "durationAct": 167,
+                "arrTimeAct": "2026-12-31T11:16:17.901Z",
+                "open": "2026-12-31T08:18:26.804Z",
+                "close": "2026-12-31T11:20:30.356Z",
+                "rating": 8.54,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": "vatsim"
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 1105,
+                        "fuel": 14312,
+                        "expenses": 41843,
+                        "penalties": 0,
+                        "revenue": 89076,
+                        "balance": 47233,
+                        "prices": {
+                            "ticketPrice": 174,
+                            "cargoUnitPrice": 181,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 0.7,
+                                "fuel": 1,
+                                "ground": 0.85
+                            }
+                        },
+                        "payload": {
+                            "pax": 352,
+                            "cargo": 48,
+                            "paxByClass": {
+                                "F": 22,
+                                "C": 44,
+                                "Y": 286
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 16180,
+                        "aircraft": 21040,
+                        "handling": 2488,
+                        "landing": 2135
+                    },
+                    "revenue": {
+                        "tickets": 80388,
+                        "cargo": 8688
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline landing (deviation 11.57m from centerline, perfect score under 8m in challenging conditions)",
+                            "penalty": {
+                                "points": -63,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 1
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.12,
+                                        "rate": 126
+                                    },
+                                    "weather": {
+                                        "windDir": 174.68,
+                                        "windSpd": 15.29,
+                                        "windX": 8
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Long landing (1027m from threshold beyond 790m max accepted)",
+                            "penalty": {
+                                "points": -83,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 1
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.12,
+                                        "rate": 126
+                                    },
+                                    "weather": {
+                                        "windDir": 174.68,
+                                        "windSpd": 15.29,
+                                        "windX": 7.94
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Great touchdown: 1.12G (126 ft/min, challenging  conditions)<br/>Distance from threshold: 1027m (accepted range: 197-790m)<br/>Average centerline deviation: 3.16m<br/>Max centerline deviation: 11.57m",
+                            "penalty": {
+                                "points": 0,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 1
+                                    },
+                                    "touchDown": {
+                                        "gForce": 1.12,
+                                        "rate": 126
+                                    },
+                                    "weather": {
+                                        "windDir": 174.68,
+                                        "windSpd": 15.29,
+                                        "windX": 7.94
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2026-12-31T07:38:34.762Z",
+                "updatedAt": "2026-12-31T11:20:30.448Z",
+                "dep": {
+                    "icao": "EFRO",
+                    "name": "Rovaniemi Airport",
+                    "city": "Rovaniemi",
+                    "location": {
+                        "lat": 66.563327,
+                        "lon": 25.829751,
+                        "elev": 642
+                    }
+                },
+                "arr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                },
+                "actArr": {
+                    "icao": "UKLL",
+                    "name": "Lviv International Airport",
+                    "city": "Lviv",
+                    "location": {
+                        "lat": 49.8125,
+                        "lon": 23.9561,
+                        "elev": 1071
+                    }
+                }
             }
         ]
     },
