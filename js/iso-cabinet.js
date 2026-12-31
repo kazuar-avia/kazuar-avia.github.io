@@ -1858,6 +1858,7 @@
   // запис на сервер (тільки свій кабінет, з токеном входу) → {ok, error}
   async function pushAccount(id, note, viewQuote = [], catalogFrozen = 0) {
     if (!id || id !== state.auth || !localStorage.getItem(TOKEN_KEY)) return {ok: false, error: 'Потрібно увійти.'};
+    if (!window.UCAAFlightData?.isHistoryComplete()) return {ok: false, error: 'Історія польотів ще не завантажена повністю. Оновіть сторінку.'};
     const prev = ACC.data[id];
     const doc = toDoc(id, prev, note);
     const res = await api(`/cabinet/${encodeURIComponent(id)}`, {doc, baseUpdated: prev?.updated || null, viewQuote, catalogFrozen});
@@ -2492,6 +2493,7 @@
   // Файл пілота завжди з актуальною зарплатою й пиріжками: новий політ → зарплата/пиріжки змінились → оновлюємо файл (з записом в історії)
   const moneySyncAt = {};
   function syncMoney() {
+    if (!window.UCAAFlightData?.isHistoryComplete()) return;
     const id = profilePilotId(), doc = id && ACC.data[id];
     if (!doc || !isMine() || state.editing || state.loadedFor !== id || !pieStrong() || !baseUsd()) return;   // переписати може тільки сам пілот
     const m = doc.money || {}, sal = baseUsd(), pies = basePies();
@@ -4720,6 +4722,7 @@
   };
   async function spinIn(back, w, dry = false, free = false) {
     if (wheel.busy) return;
+    if (!dry && !window.UCAAFlightData?.isHistoryComplete()) { toast('⚠ Історія польотів ще не завантажена повністю. Оновіть сторінку.'); return; }
     const id = profilePilotId();
     if (!dry && !(id in ACC.data)) { toast('⚠ Кабінет ще не завантажився — спробуйте за хвилину.'); return; }
     const body = back.querySelector('.wbody');

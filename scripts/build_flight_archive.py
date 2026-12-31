@@ -14,13 +14,12 @@ import os
 import math
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 # скрипт лежить у scripts/ репозиторію сайту → корінь репозиторію на рівень вище (можна перевизначити FLIGHTS_DIR)
 SITE = Path(__file__).resolve().parent.parent
 FLIGHTS = Path(os.environ.get("FLIGHTS_DIR") or SITE / "FLIGHTS")
-START_WEEK = 2
 
 
 # ---------- JS-семантика ----------
@@ -153,7 +152,9 @@ def normalize_airport(airport):
     return out
 
 
-def normalize_flight(flight, pilot, week):
+def normalize_flight(flight, pilot, week_key):
+    week = int(week_key[-2:])
+    id_week = week if week_key.startswith("2026-") else week_key
     totals = js_or(get(flight, "result", "totals"), {})
     duration = num_or0(flight.get("durationAct"))
     completed = duration > 0 and truthy(js_or(flight.get("arrTimeAct"), flight.get("close")))
@@ -164,10 +165,11 @@ def normalize_flight(flight, pilot, week):
     violations = get(flight, "result", "violations")
     fid = flight.get("_id")
     if not truthy(fid):
-        fid = f"{week}-{js_str(pilot.get('pilot_id'))}-{js_str(flight.get('flightNumber'))}-{js_str(flight.get('depTime'))}"
+        fid = f"{id_week}-{js_str(pilot.get('pilot_id'))}-{js_str(flight.get('flightNumber'))}-{js_str(flight.get('depTime'))}"
     return {
         "id": js_str(fid),
         "sourceWeek": week,
+        "sourceWeekKey": week_key,
         "status": "completed" if completed else "failed",
         "pilot": {
             "id": js_str(pilot.get("pilot_id")),
@@ -233,80 +235,98 @@ def normalize_flight(flight, pilot, week):
     }
 
 
-def week_files(year=None):
-    year = year or current_iso_week()[0]
-    out = {}
-    for f in FLIGHTS.glob(f"{year}-W*.json"):
-        m = re.fullmatch(r"(\d{4})-W(\d{2})\.json", f.name)
-        if m:
-            out[int(m.group(2))] = f
-    return dict(sorted(out.items()))
+def week_key(day):
+    year, week, _ = day.isocalendar()
+    return f"{year}-W{week:02d}"
 
 
-def build(through_week):
+def monday(key):
+    match = re.fullmatch(r"(\d{4})-W(\d{2})", key)
+    if not match:
+        raise ValueError(f"Invalid ISO week: {key}")
+    return date.fromisocalendar(int(match[1]), int(match[2]), 1)
+
+
+def week_files():
+    files = {}
+    for f in FLIGHTS.glob("*-W*.json"):
+        if re.fullmatch(r"\d{4}-W\d{2}\.json", f.name):
+            monday(f.stem)
+            files[f.stem] = f
+    return dict(sorted(files.items()))
+
+
+def build(through, files=None):
     flights = {}
-    for week, f in week_files().items():
-        if week < START_WEEK or week > through_week:
+    for key, f in (week_files() if files is None else files).items():
+        if key > through:
             continue
         data = json.loads(f.read_text(encoding="utf-8"))
-        for pilot in data if isinstance(data, list) else []:
+        if not isinstance(data, list):
+            raise ValueError(f"Invalid weekly file: {f}")
+        for pilot in data:
             for flight in pilot.get("flights") or []:
-                nf = normalize_flight(flight, pilot, week)
-                flights[nf["id"]] = nf  # як Map у браузері: пізніший тиждень перезаписує
+                nf = normalize_flight(flight, pilot, key)
+                flights[nf["id"]] = nf
     return list(flights.values())
 
 
-def current_iso_week():
-    y, w, _ = datetime.now(timezone.utc).isocalendar()
-    return y, w
+def rebuild(now=None):
+    now = now or datetime.now(timezone.utc)
+    live = week_key(now)
+    lag = int(os.environ.get("ARCHIVE_LAG_WEEKS") or 2)
+    if lag < 1:
+        raise ValueError("ARCHIVE_LAG_WEEKS must be positive")
+    through = week_key(monday(live) - timedelta(weeks=lag))
+    files = week_files()
+    selected = [key for key in files if key <= through]
+    archive_path, manifest_path = FLIGHTS / "archive.json", FLIGHTS / "manifest.json"
+    old = old_man = None
+    if archive_path.exists() or manifest_path.exists():
+        # Never replace a valid archive with a partial rebuild or a mismatched generation.
+        old = json.loads(archive_path.read_text(encoding="utf-8"))
+        old_man = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if old["generatedAt"] != old_man["generatedAt"] or len(old["flights"]) != old_man["archiveFlights"]:
+            raise ValueError("Existing archive/manifest mismatch")
+        old_through = old_man.get("archiveThrough") or f'{old_man["year"]}-W{old_man["archiveThroughWeek"]:02d}'
+        if through < old_through:
+            raise ValueError("Refusing to move archive cutoff backwards")
+        historical = set(old_man.get("archivedWeeks") or [])
+        historical.update(f.get("sourceWeekKey") or f'{old_man["year"]}-W{int(f["sourceWeek"]):02d}' for f in old["flights"])
+        if historical - set(selected):
+            raise ValueError(f"Missing historical weekly files: {sorted(historical - set(selected))}")
+    flights = build(through, files)
+    if old is not None and set(f["id"] for f in old["flights"]) - set(f["id"] for f in flights):
+        raise ValueError("Refusing to remove archived flight IDs; verify weekly sources")
+    if old_man and old_man.get("archiveThrough") == through and old_man.get("liveWeekKey") == live and old_man.get("archivedWeeks") == selected and old["flights"] == flights:
+        print(f"Без змін: архів до {through} ({len(flights)} рейсів).")
+        return
+    generated = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+    archive = {"schemaVersion": 2, "generatedAt": generated, "throughWeek": int(through[-2:]), "throughWeekKey": through, "flights": flights}
+    manifest = {"schemaVersion": 2, "generatedAt": generated, "year": int(live[:4]), "archiveFile": "archive.json",
+                "archiveThroughWeek": int(through[-2:]), "archiveThrough": through, "archivedWeeks": selected,
+                "archiveFlights": len(flights), "liveWeek": int(live[-2:]), "liveWeekKey": live, "liveFile": live + ".json"}
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    for path, data in ((archive_path, archive), (manifest_path, manifest)):
+        tmp = path.with_suffix(".json.tmp")
+        tmp.write_text(dump(data), encoding="utf-8")
+        tmp.replace(path)
+    print(f"Готово: архів до {through}, польотів: {len(flights)}. Live-тиждень: {live}.")
 
 
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--check":
-        through = int(sys.argv[2])
+        through = sys.argv[2]
+        if through.isdigit():
+            through = f"{datetime.now(timezone.utc).isocalendar().year}-W{int(through):02d}"
+        monday(through)
         built = {f["id"]: f for f in build(through)}
         old = json.loads((FLIGHTS / "archive.json").read_text(encoding="utf-8"))
         old_map = {f["id"]: f for f in old["flights"]}
-        same = sum(1 for k, v in old_map.items() if k in built and built[k] == v)
-        diff = [k for k, v in old_map.items() if k in built and built[k] != v]
-        print(f"старий архів: {len(old_map)}, зібрано: {len(built)}, однакових: {same}, різних: {len(diff)}, "
+        print(f"старий архів: {len(old_map)}, зібрано: {len(built)}, "
               f"нема в новому: {len(set(old_map) - set(built))}, нема в старому: {len(set(built) - set(old_map))}")
-        if diff:
-            a, b = old_map[diff[0]], built[diff[0]]
-            for key in a:
-                if a[key] != b.get(key):
-                    print("перша різниця:", diff[0], key, "\n  старе:", json.dumps(a[key], ensure_ascii=False)[:400],
-                          "\n  нове: ", json.dumps(b.get(key), ensure_ascii=False)[:400])
-                    break
         return
-
-    year, live_week = current_iso_week()
-    # Запас 1 тиждень: в архів — до ПОЗАМИНУЛОГО тижня. Минулий сайт качає окремо (як live),
-    # щоб рейс «вилетів у неділю — сів у понеділок», дописаний ботом у старий тиждень пізніше, не загубився.
-    lag = int(os.environ.get("ARCHIVE_LAG_WEEKS") or 2)
-    through = live_week - lag
-    if through < START_WEEK:   # початок року — архівувати ще нічого (сайт качає тижні як є)
-        print(f"W{live_week:02d}: архівувати нічого, пропускаю.")
-        return
-    flights = build(through)
-    # нічого не змінилось (ті самі тижні й рейси) — файли не чіпаємо, щоб бот не комітив 11 МБ щотижня даремно
-    try:
-        old = json.loads((FLIGHTS / "archive.json").read_text(encoding="utf-8"))
-        old_man = json.loads((FLIGHTS / "manifest.json").read_text(encoding="utf-8"))
-        if old.get("throughWeek") == through and old.get("flights") == flights and old_man.get("liveWeek") == live_week:
-            print(f"Без змін: архів уже W{START_WEEK:02d}-W{through:02d} ({len(flights)} рейсів).")
-            return
-    except (OSError, ValueError):
-        pass
-    generated = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
-    archive = {"schemaVersion": 1, "generatedAt": generated, "throughWeek": through, "flights": flights}
-    manifest = {"schemaVersion": 1, "generatedAt": generated, "year": year, "archiveFile": "archive.json",
-                "archiveThroughWeek": through, "archiveFlights": len(flights), "liveWeek": live_week,
-                "liveFile": f"{year}-W{live_week:02d}.json"}
-    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
-    (FLIGHTS / "archive.json").write_text(dump(archive), encoding="utf-8")
-    (FLIGHTS / "manifest.json").write_text(dump(manifest), encoding="utf-8")
-    print(f"Готово: архів W{START_WEEK:02d}-W{through:02d}, польотів: {len(flights)}. Live-тиждень: W{live_week:02d}.")
+    rebuild()
 
 
 if __name__ == "__main__":

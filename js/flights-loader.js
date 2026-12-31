@@ -1,15 +1,12 @@
 (function () {
-  const START_WEEK = 2;
-  const MAX_WEEK = 53;
-  const YEAR = 2026;
+  const weeks = window.UCAAFlightWeeks;
 
   // id рейсу NewSky → правильний борт (як aircraft у normalizeFlight)
   const FLIGHT_AIRCRAFT_FIXES = {
     // 12.12.2026 Kazuar Avia, № 335 UKDD → UKLN: виконано на UR-LUF, а в NewSky записано на SkyUp UR-SQE
     '6b1d86eb5516042e48955110': {id: '6b218472d962ff40f14df0f9', icao: 'B737', name: 'Boeing 737-700', fleetName: 'Boeing 737-700'}
   };
-  const padWeek = week => String(week).padStart(2, '0');
-  const fileUrl = week => `FLIGHTS/${YEAR}-W${padWeek(week)}.json`;
+
 
   function routeType(dep, arr) {
     const depUA = String(dep || '').startsWith('UK');
@@ -54,15 +51,18 @@
     };
   }
 
-  function normalizeFlight(flight, pilot, week) {
+  function normalizeFlight(flight, pilot, weekKey) {
+    const week = Number(weekKey.slice(-2));
+    const idWeek = weekKey.startsWith("2026-") ? week : weekKey;
     const totals = flight.result?.totals || {};
     const durationMinutes = Number(flight.durationAct) || 0;
     const completed = durationMinutes > 0 && Boolean(flight.arrTimeAct || flight.close);
     const dep = flight.dep || {};
     const arr = flight.arr || {};
     return {
-      id: String(flight._id || `${week}-${pilot.pilot_id}-${flight.flightNumber}-${flight.depTime}`),
+      id: String(flight._id || `${idWeek}-${pilot.pilot_id}-${flight.flightNumber}-${flight.depTime}`),
       sourceWeek: week,
+      sourceWeekKey: weekKey,
       status: completed ? 'completed' : 'failed',
       pilot: {
         id: String(pilot.pilot_id),
@@ -139,6 +139,8 @@
   }
 
   let loadPromise = null;
+  let historyComplete = false;
+  let generation = 0;
 
   async function fetchJson(url, options) {
     const response = await fetch(url, options);
@@ -198,68 +200,40 @@
     });
   }
 
-  async function collectAirportLocationsFromPostArchiveWeeks(year, airportLocations, onProgress, startWeek, skipWeeks = new Set()) {
-    for (let week = Math.max(START_WEEK, Number(startWeek) || START_WEEK); week <= MAX_WEEK; week += 1) {
-      if (skipWeeks.has(week)) continue;
-      onProgress?.(`Перевірка координат W${padWeek(week)}…`);
-      const weekData = await fetchOptionalJson(`FLIGHTS/${year}-W${padWeek(week)}.json?v=${Date.now()}`, {cache:'no-store'});
-      if (!weekData) continue;
-      collectAirportLocations(weekData, airportLocations);
-    }
-  }
-
-  function currentIsoWeek(date = new Date()) {
-    const value = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
-    const day = value.getUTCDay() || 7;
-    value.setUTCDate(value.getUTCDate() + 4 - day);
-    const year = value.getUTCFullYear();
-    const yearStart = new Date(Date.UTC(year, 0, 1));
-    const week = Math.ceil((((value - yearStart) / 86400000) + 1) / 7);
-    return {year, week};
-  }
-
   async function loadBundle(onProgress) {
     onProgress?.('Завантаження переліку польотів…');
     const manifest = await fetchJson(`FLIGHTS/manifest.json?v=${Date.now()}`, {cache: 'no-store'});
     onProgress?.(`Завантаження архіву до W${manifest.archiveThroughWeek}…`);
     const archiveData = await fetchJson(`FLIGHTS/${manifest.archiveFile}?v=${encodeURIComponent(manifest.generatedAt)}`, {cache: 'default'});
-    const year = Number(manifest.year) || YEAR;
-    const nowWeek = currentIsoWeek();
-    const liveWeek = nowWeek.year === year ? nowWeek.week : Number(manifest.liveWeek || manifest.archiveThroughWeek + 1);
-    const baseArchiveFlights = Array.isArray(archiveData.flights) ? archiveData.flights : [];
-    const knownArchiveWeeks = new Set(baseArchiveFlights.map(flight => Number(flight.sourceWeek)).filter(Number.isFinite));
+    const {liveWeekKey, weekKeys} = weeks.weekPlan(manifest, archiveData);
+    const liveWeek = Number(liveWeekKey.slice(-2));
+    const baseArchiveFlights = archiveData.flights.map(flight => ({
+      ...flight,
+      sourceWeekKey: flight.sourceWeekKey || `${manifest.year}-W${String(flight.sourceWeek).padStart(2, '0')}`
+    }));
     const supplementalArchiveFlights = [];
     const airportLocations = new Map();
     collectAirportLocationsFromFlights(baseArchiveFlights, airportLocations);
-
-    // Тижні після архіву і live-тиждень качаються одночасно,
-    // а обробляються по черзі (W40, W41, ...), як і раніше.
-    const firstPostArchiveWeek = Number(manifest.archiveThroughWeek) + 1;
-    const postArchiveWeeks = [];
-    for (let week = firstPostArchiveWeek; week < liveWeek; week += 1) postArchiveWeeks.push(week);
-    onProgress?.(postArchiveWeeks.length
-      ? `Завантаження W${padWeek(postArchiveWeeks[0])}–W${padWeek(liveWeek)}…`
-      : `Перевірка live W${padWeek(liveWeek)}…`);
-    const postArchiveRequests = postArchiveWeeks.map(week =>
-      fetchOptionalJson(`FLIGHTS/${year}-W${padWeek(week)}.json?v=${encodeURIComponent(manifest.generatedAt || '')}`, {cache:'default'})
-    );
-    const liveRequest = fetchOptionalJson(`FLIGHTS/${year}-W${padWeek(liveWeek)}.json?v=${Date.now()}`, {cache:'no-store'});
-    const postArchiveData = await Promise.all(postArchiveRequests);
-    postArchiveWeeks.forEach((week, index) => {
-      const weekData = postArchiveData[index];
-      if (!weekData) return;
+    onProgress?.(`Завантаження ${weekKeys[0]}–${liveWeekKey}…`);
+    const data = await Promise.all(weekKeys.map(key =>
+      fetchOptionalJson(`FLIGHTS/${key}.json?v=${Date.now()}`, {cache:'no-store'})
+    ));
+    let complete = true;
+    weekKeys.slice(0, -1).forEach((key, index) => {
+      const weekData = data[index];
+      if (weekData === null) { complete = false; return; }
+      if (!Array.isArray(weekData)) throw new Error('Invalid flight week: ' + key);
       collectAirportLocations(weekData, airportLocations);
-      supplementalArchiveFlights.push(...normalizeWeek(weekData, week));
-      knownArchiveWeeks.add(week);
+      supplementalArchiveFlights.push(...normalizeWeek(weekData, key));
     });
-
-    const liveData = await liveRequest;
+    const liveData = data[data.length - 1];
+    if (liveData !== null && !Array.isArray(liveData)) throw new Error('Invalid flight week: ' + liveWeekKey);
     collectAirportLocations(liveData || [], airportLocations);
     const archiveUnique = new Map();
     baseArchiveFlights.forEach(flight => archiveUnique.set(flight.id, flight));
     supplementalArchiveFlights.forEach(flight => archiveUnique.set(flight.id, flight));
     const archiveFlights = [...archiveUnique.values()];
-    const currentFlights = normalizeWeek(liveData || [], liveWeek);
+    const currentFlights = normalizeWeek(liveData || [], liveWeekKey);
     const unique = new Map();
     archiveFlights.forEach(flight => unique.set(flight.id, flight));
     currentFlights.forEach(flight => unique.set(flight.id, flight));
@@ -318,19 +292,29 @@
       airportLocations: Object.fromEntries([...airportLocations.entries()]),
       weeks: [...new Set([...archiveFlights.map(flight => Number(flight.sourceWeek)), liveWeek])].filter(Number.isFinite).sort((a,b) => a-b),
       currentWeek: liveWeek,
+      currentWeekKey: liveWeekKey,
+      weekKeys: [...new Set([...archiveFlights.map(flight => flight.sourceWeekKey), liveWeekKey])].sort(),
+      historyComplete: complete,
       latest
     };
   }
 
-  function loadWeeklyFlights(onProgress) {
-    if (!loadPromise) loadPromise = loadBundle(onProgress);
-    return loadPromise;
-  }
-
   function reloadWeeklyFlights(onProgress) {
-    loadPromise = loadBundle(onProgress);
+    historyComplete = false;
+    const request = ++generation;
+    loadPromise = loadBundle(onProgress).then(bundle => {
+      if (request === generation) historyComplete = bundle.historyComplete;
+      return bundle;
+    }).catch(error => {
+      if (request === generation) loadPromise = null;
+      throw error;
+    });
     return loadPromise;
   }
 
-  window.UCAAFlightData = {loadWeeklyFlights, reloadWeeklyFlights};
+  function loadWeeklyFlights(onProgress) {
+    return loadPromise || reloadWeeklyFlights(onProgress);
+  }
+
+  window.UCAAFlightData = {loadWeeklyFlights, reloadWeeklyFlights, isHistoryComplete: () => historyComplete};
 })();

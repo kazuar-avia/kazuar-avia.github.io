@@ -204,7 +204,14 @@ test('Railway standalone bonus script runs without the currency module and prese
   fs.mkdirSync(path.join(fixtureRoot,'COMPANY'));
   const script = path.join(fixtureRoot,'scripts','update-guaranteed-bonuses.js');
   fs.copyFileSync(path.join(root,'scripts','update-guaranteed-bonuses.js'),script);
-  for (const name of ['aircraft-difficulty-coefficients.js','pilot-pay-policy.js']) fs.copyFileSync(path.join(root,'js',name),path.join(fixtureRoot,'js',name));
+  for (const name of ['aircraft-difficulty-coefficients.js','pilot-pay-policy.js','flight-weeks.js']) fs.copyFileSync(path.join(root,'js',name),path.join(fixtureRoot,'js',name));
+  const weeks = require('../js/flight-weeks.js');
+  const liveWeekKey = weeks.weekKey();
+  fs.mkdirSync(path.join(fixtureRoot,'FLIGHTS'));
+  fs.writeFileSync(path.join(fixtureRoot,'FLIGHTS','manifest.json'),JSON.stringify({
+    archiveFile:'archive.json',archiveThrough:weeks.shiftWeek(liveWeekKey,-1),liveWeekKey,archiveFlights:0
+  }));
+  fs.writeFileSync(path.join(fixtureRoot,'FLIGHTS','archive.json'),JSON.stringify({flights:[]}));
   const ledgerFile = path.join(fixtureRoot,'COMPANY','pies-ledger.json');
   const ledgerText = JSON.stringify(initialLedger());
   fs.writeFileSync(ledgerFile,ledgerText);

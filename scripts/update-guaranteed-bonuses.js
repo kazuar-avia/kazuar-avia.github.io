@@ -14,7 +14,6 @@ const TOP_POOL_CURRENT_FILE = path.join(COMPANY_DIR, 'top-pool-current.json');
 const TOP_POOLS_DIR = path.join(COMPANY_DIR, 'TOP-POOLS');
 const LIVE_URL = 'https://newsky.app/api/airline-api/flights/ongoing';
 const LIVE_DETAIL_URL = 'https://newsky.app/api/airline-api/flight/';
-const DEFAULT_TOKEN = 'UKR_uSTNynarbU8B8A61nvDLqmSl7Ji8xK';
 
 const args = new Set(process.argv.slice(2));
 const argValue = name => {
@@ -185,31 +184,26 @@ function normalizeCompletedRawFlight(raw, pilot = {}, week = null) {
 }
 
 function loadCompletedFlights() {
-  const flights = [];
+  const flightWeeks = require(path.join(path.dirname(FLIGHTS_DIR), 'js', 'flight-weeks.js'));
+  const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
+  const manifest = read(path.join(FLIGHTS_DIR, 'manifest.json'));
+  const archive = read(path.join(FLIGHTS_DIR, manifest.archiveFile || 'archive.json'));
+  const {weekKeys, liveWeekKey} = flightWeeks.weekPlan(manifest, archive, typeof parseNowArg === 'function' ? parseNowArg() : new Date());
   const byId = new Map();
-  const addFlight = flight => {
-    if (!flight?.id) return;
-    byId.set(String(flight.id), flight);
-  };
-  const archive = readJson(path.join(FLIGHTS_DIR, 'archive.json'), {flights: []});
-  array(archive.flights).forEach(addFlight);
-
-  const manifest = readJson(path.join(FLIGHTS_DIR, 'manifest.json'), {});
-  const year = Number(manifest.year) || new Date().getUTCFullYear();
-  const nowWeek = currentIsoWeek();
-  const liveWeek = nowWeek.year === year ? nowWeek.week : Number(manifest.liveWeek || manifest.archiveThroughWeek + 1);
-  const firstWeek = Number(manifest.archiveThroughWeek || archive.throughWeek || 0) + 1;
-  for (let week = firstWeek; week <= liveWeek; week += 1) {
-    const weekFile = path.join(FLIGHTS_DIR, `${year}-W${String(week).padStart(2, '0')}.json`);
-    if (!fs.existsSync(weekFile)) continue;
-    const raw = readJson(weekFile, []);
-    const pilots = Array.isArray(raw) ? raw : array(raw.results || raw.pilots);
-    pilots.forEach(pilot => {
-      array(pilot.flights || pilot.reports).forEach(item => {
-        const normalized = normalizeCompletedRawFlight(item, pilot, week);
-        addFlight(normalized);
-      });
-    });
+  const add = flight => { if (flight?.id) byId.set(String(flight.id), flight); };
+  archive.flights.forEach(add);
+  for (const key of weekKeys) {
+    const weekFile = path.join(FLIGHTS_DIR, key + '.json');
+    if (!fs.existsSync(weekFile)) {
+      if (key !== liveWeekKey) throw new Error('Missing closed flight week: ' + key);
+      continue;
+    }
+    const raw = read(weekFile);
+    if (!Array.isArray(raw)) throw new Error('Invalid flight week: ' + key);
+    raw.forEach(pilot => array(pilot.flights || pilot.reports).forEach(item => {
+      const normalized = normalizeCompletedRawFlight(item, pilot, Number(key.slice(-2)));
+      if (normalized) add({...normalized, sourceWeekKey: key});
+    }));
   }
   return [...byId.values()];
 }
@@ -711,7 +705,8 @@ async function loadLiveFlights() {
     return list.map(normalizeLiveFlight).filter(item => item.id);
   }
   if (args.has('--skip-live')) return [];
-  const token = process.env.NEWSKY_AIRLINE_TOKEN || DEFAULT_TOKEN;
+  const token = process.env.NEWSKY_AIRLINE_TOKEN;
+  if (!token) throw new Error('NEWSKY_AIRLINE_TOKEN is required for live NewSky data');
   const response = await fetch(LIVE_URL, {headers: {Authorization: `Bearer ${token}`}});
   if (!response.ok) throw new Error(`Live API failed: ${response.status} ${response.statusText}`);
   const raw = await response.json();

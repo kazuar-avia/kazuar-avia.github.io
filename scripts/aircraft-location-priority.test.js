@@ -37,6 +37,8 @@ function cabinet(matchingPosition = 'LTAI') {
     liveryRouteProposalData: (kind, number, origin, destination) =>
       ({kind, number, origin, destination}),
     liveryScheduleRouteFrom: () => route,
+    LIVERY_DEMAND_MAX_WAIT_DAYS: 2,
+    liveryNearestScheduleFromIcao: () => ({route, offset: 0}),
     liveryScheduleTimingLabel: () => 'сьогодні',
     liveryAppendNearestScheduleTooltip: value => value,
     liveryRangeSafeFreeProposal: (origin, destination) =>
