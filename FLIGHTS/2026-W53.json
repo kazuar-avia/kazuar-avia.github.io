@@ -3473,6 +3473,169 @@
                         "elev": 13
                     }
                 }
+            },
+            {
+                "_id": "6b37c023d962ff40f1c30d4b",
+                "aircraft": {
+                    "_id": "695a66383dc76275bad0826f",
+                    "name": "Airbus A320",
+                    "customName": "Dry Lease l A320 CFM FENIX msfs2024",
+                    "icao": "A320"
+                },
+                "type": "pax",
+                "flightNumber": "22S",
+                "free": true,
+                "schedule": false,
+                "charter": false,
+                "payload": {
+                    "pax": 177,
+                    "cargo": 9,
+                    "weights": {
+                        "cargo": 1161
+                    }
+                },
+                "depTime": "2027-01-01T15:15:00.000Z",
+                "duration": 135,
+                "arrTime": "2027-01-01T17:30:00.000Z",
+                "depTimeAct": "2027-01-01T15:07:26.196Z",
+                "delay": -137,
+                "takeoffTimeAct": "2027-01-01T15:09:52.186Z",
+                "durationAct": 4,
+                "arrTimeAct": "2027-01-01T15:13:28.649Z",
+                "open": "2027-01-01T15:06:01.191Z",
+                "close": "2027-01-01T16:16:22.622Z",
+                "rating": 0,
+                "simulator": "msfs2024",
+                "network": {
+                    "name": null
+                },
+                "emergency": false,
+                "result": {
+                    "totals": {
+                        "distance": 9,
+                        "fuel": 452,
+                        "expenses": 8015,
+                        "penalties": 1000000,
+                        "revenue": 6288,
+                        "balance": -1001727,
+                        "prices": {
+                            "ticketPrice": 34,
+                            "cargoUnitPrice": 30,
+                            "costScalars": {
+                                "timeAcceleration": 1,
+                                "dep": 1,
+                                "arr": 1,
+                                "fuel": 1,
+                                "ground": 1
+                            }
+                        },
+                        "payload": {
+                            "pax": 177,
+                            "cargo": 9,
+                            "paxByClass": {
+                                "F": 0,
+                                "C": 0,
+                                "Y": 177
+                            }
+                        }
+                    },
+                    "expenses": {
+                        "fuel": 517,
+                        "aircraft": 3575,
+                        "handling": 2483,
+                        "landing": 1440
+                    },
+                    "revenue": {
+                        "tickets": 6018,
+                        "cargo": 270
+                    },
+                    "violations": [
+                        {
+                            "title": "Off centerline takeoff (deviation 6.08m from centerline, perfect score under 4m in normal conditions)",
+                            "penalty": {
+                                "points": -24,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "position",
+                                "payload": {
+                                    "system": {
+                                        "fps": 1
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "Crashed on landing: Landing not on the runway",
+                            "penalty": {
+                                "points": -1000,
+                                "cash": 1000000
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": {
+                                        "fps": 37
+                                    },
+                                    "touchDown": {
+                                        "gForce": 2.64,
+                                        "rate": 2
+                                    },
+                                    "weather": {
+                                        "windDir": 245.02,
+                                        "windSpd": 9.4,
+                                        "windX": 9
+                                    }
+                                }
+                            }
+                        },
+                        {
+                            "title": "No BEACON lights for 52s when required",
+                            "penalty": {
+                                "points": -6,
+                                "cash": 0
+                            },
+                            "entry": {
+                                "type": "landing",
+                                "payload": {
+                                    "system": null
+                                }
+                            }
+                        }
+                    ]
+                },
+                "createdAt": "2027-01-01T15:02:59.654Z",
+                "updatedAt": "2027-01-01T16:16:22.700Z",
+                "dep": {
+                    "icao": "YMML",
+                    "name": "Melbourne Airport",
+                    "city": "Melbourne",
+                    "location": {
+                        "lat": -37.670732,
+                        "lon": 144.837898,
+                        "elev": 434
+                    }
+                },
+                "arr": {
+                    "icao": "YBBN",
+                    "name": "Brisbane International Airport",
+                    "city": "Brisbane",
+                    "location": {
+                        "lat": -27.384199142456055,
+                        "lon": 153.11700439453125,
+                        "elev": 13
+                    }
+                },
+                "actArr": {
+                    "icao": "YMML",
+                    "name": "Melbourne Airport",
+                    "city": "Melbourne",
+                    "location": {
+                        "lat": -37.670732,
+                        "lon": 144.837898,
+                        "elev": 434
+                    }
+                }
             }
         ]
     },
